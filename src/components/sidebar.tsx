@@ -3,16 +3,23 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { ChevronDown, LayoutGrid, Search, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  LayoutGrid,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  X,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { ComponentGroup } from '@/lib/catalog';
 import { componentHref } from '@/lib/site';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-/** One spring for everything that slides along the rail, so the hover light and the current marker move alike. */
 const SLIDE = { type: 'spring', stiffness: 520, damping: 40, mass: 0.8 } as const;
-/** The current row: the hero's coral running into peach, flat, with a hairline. */
-const CURRENT = 'bg-[linear-gradient(100deg,rgba(246,152,138,0.4),rgba(248,220,200,0.14))] ring-1 ring-inset ring-[#f8dcc8]/25';
+const CURRENT = 'bg-white/[0.09] ring-1 ring-inset ring-white/[0.14] shadow-[0_1px_2px_rgba(0,0,0,0.25)]';
 
 /** Which component's page this is (null on the index). */
 function useCurrent() {
@@ -32,12 +39,17 @@ function reveal(box: HTMLElement, el: HTMLElement, smooth: boolean) {
 
 /* ------------------------------------------------------------------ The rail */
 
-/**
- * The left rail, from `lg`. A filter box on top (press / anywhere), then every component under its category. Two lights
- * move along it as one element each: a soft one that follows the pointer or the keyboard, and the coral marker for the
- * page you're on. Categories fold away; while you filter they all open. Arrow keys walk the list.
- */
-export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: number }) {
+export function Sidebar({
+  groups,
+  total,
+  collapsed = false,
+  onToggleCollapse,
+}: {
+  groups: ComponentGroup[];
+  total: number;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
+}) {
   const current = useCurrent();
   const [hover, setHover] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -56,25 +68,40 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
     [groups, q],
   );
   const count = shown.reduce((n, g) => n + g.items.length, 0);
+  const allClosed = groups.length > 0 && groups.every((g) => closed.has(g.category));
 
-  // "/" jumps to the filter, from anywhere that isn't already a place to type.
+  const toggleAllGroups = () => {
+    if (allClosed) {
+      setClosed(new Set());
+    } else {
+      setClosed(new Set(groups.map((g) => g.category)));
+    }
+  };
+
+  // "/" jumps to the filter, expanding the rail if collapsed.
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       e.preventDefault();
-      input.current?.focus();
+      if (collapsed && onToggleCollapse) {
+        onToggleCollapse();
+        window.setTimeout(() => input.current?.focus(), 60);
+      } else {
+        input.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [collapsed, onToggleCollapse]);
 
-  // A long list scrolls inside the rail; bring the page you're on into view.
+  // Bring active item into view.
   useEffect(() => {
+    if (collapsed) return;
     const el = box.current?.querySelector<HTMLElement>('[aria-current="page"]');
     if (box.current && el) reveal(box.current, el, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, [current]);
+  }, [collapsed, current]);
 
   const rows = () => [input.current, ...(box.current?.querySelectorAll<HTMLElement>('[data-row]') ?? [])].filter((e): e is HTMLElement => !!e);
   const onKeyDown = (e: KeyboardEvent) => {
@@ -115,7 +142,7 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
     return ['nav-fade'];
   };
 
-  /** One row: its label, and the lights. */
+  /** One row: its label, and the active/hover pill. */
   const row = (id: string, href: string, on: boolean, inner: ReactNode, indent = false) => (
     <Link
       href={href}
@@ -124,17 +151,65 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
       aria-current={on ? 'page' : undefined}
       onPointerEnter={() => setHover(id)}
       onFocus={() => setHover(id)}
-      className={`group/row relative flex items-center gap-2 rounded-[10px] py-[7px] pr-2.5 text-[14px] leading-none outline-none transition-colors duration-300 ${
-        indent ? 'pl-3.5' : 'pl-2.5'
+      className={`group/row relative flex items-center gap-2 rounded-[9px] py-[7px] pr-2.5 text-[13.5px] leading-none outline-none transition-colors duration-200 ${
+        indent ? 'pl-3' : 'pl-2.5'
       } ${on ? 'font-medium text-ink' : 'text-ink-2 hover:text-ink focus-visible:text-ink'}`}
     >
       {hover === id && !on && (
-        <motion.span layoutId="rail-hover" transition={SLIDE} aria-hidden className="absolute inset-0 rounded-[10px] bg-ink/[0.06]" />
+        <motion.span layoutId="rail-hover" transition={SLIDE} aria-hidden className="absolute inset-0 rounded-[9px] bg-white/[0.05]" />
       )}
-      {on && <motion.span layoutId="rail-current" transition={SLIDE} aria-hidden className={`absolute inset-0 rounded-[10px] ${CURRENT}`} />}
+      {on && (
+        <motion.span layoutId="rail-current" transition={SLIDE} aria-hidden className={`absolute inset-0 rounded-[9px] ${CURRENT}`} />
+      )}
+      {on && indent && (
+        <span aria-hidden className="relative z-10 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+      )}
       {inner}
     </Link>
   );
+
+  // Compressed icon rail on desktop
+  if (collapsed) {
+    return (
+      <aside
+        aria-label="Collapsed components rail"
+        className="vt-rail sticky top-[5.25rem] hidden h-fit flex-col items-center gap-1.5 rounded-2xl border border-line bg-surface/85 p-1.5 lg:flex"
+      >
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label="Expand sidebar"
+          title="Expand sidebar"
+          className="grid size-8 place-items-center rounded-xl text-ink-2 transition-colors hover:bg-white/[0.07] hover:text-ink"
+        >
+          <PanelLeftOpen size={16} aria-hidden />
+        </button>
+        <Link
+          href="/components"
+          aria-label="All components"
+          title="All components"
+          aria-current={current === null ? 'page' : undefined}
+          className={`grid size-8 place-items-center rounded-xl transition-colors ${
+            current === null ? 'bg-white/[0.1] text-ink ring-1 ring-white/15' : 'text-ink-3 hover:bg-white/[0.06] hover:text-ink'
+          }`}
+        >
+          <LayoutGrid size={15} aria-hidden />
+        </Link>
+        <button
+          type="button"
+          aria-label="Search components"
+          title="Search components (/)"
+          onClick={() => {
+            onToggleCollapse?.();
+            window.setTimeout(() => input.current?.focus(), 60);
+          }}
+          className="grid size-8 place-items-center rounded-xl text-ink-3 transition-colors hover:bg-white/[0.06] hover:text-ink"
+        >
+          <Search size={15} aria-hidden />
+        </button>
+      </aside>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -145,88 +220,109 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHover(null);
         }}
         onKeyDown={onKeyDown}
-        className="vt-rail sticky top-[5.5rem] hidden max-h-[calc(100dvh-7rem)] flex-col lg:flex"
+        className="vt-rail sticky top-[5.25rem] hidden max-h-[calc(100dvh-6.75rem)] flex-col rounded-2xl border border-line bg-surface/85 p-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.22)] lg:flex"
       >
-        <label className="group/filter relative mb-3 block shrink-0">
-          <span className="sr-only">Filter components</span>
-          <Search size={15} aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-3 transition-colors duration-300 group-focus-within/filter:text-ink-2" />
-          <input
-            ref={input}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter"
-            autoComplete="off"
-            spellCheck={false}
-            className="h-10 w-full rounded-[12px] bg-ink/[0.05] pr-10 pl-9 text-[14px] text-ink ring-1 ring-line outline-none transition-[background-color,box-shadow] duration-300 ring-inset placeholder:text-ink-3 hover:bg-ink/[0.07] focus:bg-ink/[0.07] focus:ring-primary/60"
-          />
-          <span className="absolute top-1/2 right-2 grid -translate-y-1/2 place-items-center">
-            <AnimatePresence initial={false} mode="popLayout">
+        {/* Top bar: filter + collapse all dropdowns + collapse sidebar */}
+        <div className="mb-2.5 flex shrink-0 items-center gap-1.5">
+          <label className="group/filter relative block min-w-0 flex-1">
+            <span className="sr-only">Filter components</span>
+            <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-3 transition-colors group-focus-within/filter:text-ink-2" />
+            <input
+              ref={input}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter"
+              autoComplete="off"
+              spellCheck={false}
+              className="h-8.5 w-full rounded-[10px] bg-bg/70 pr-7 pl-8 text-[13px] text-ink ring-1 ring-line outline-none transition-[background-color,box-shadow] duration-200 ring-inset placeholder:text-ink-3 hover:bg-bg focus:bg-bg focus:ring-primary/60"
+            />
+            <span className="absolute top-1/2 right-1.5 grid -translate-y-1/2 place-items-center">
               {query ? (
-                <motion.button
-                  key="clear"
+                <button
                   type="button"
                   aria-label="Clear filter"
                   onClick={() => {
                     setQuery('');
                     input.current?.focus();
                   }}
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.6 }}
-                  transition={{ duration: 0.2, ease: EASE }}
-                  className="grid size-6 place-items-center rounded-md text-ink-3 transition-colors hover:bg-ink/10 hover:text-ink"
+                  className="grid size-5 place-items-center rounded text-ink-3 transition-colors hover:bg-white/10 hover:text-ink"
                 >
-                  <X size={14} aria-hidden />
-                </motion.button>
+                  <X size={13} aria-hidden />
+                </button>
               ) : (
-                <motion.kbd
-                  key="hint"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="rounded-md px-1.5 py-0.5 font-sans text-[11px] text-ink-3 ring-1 ring-line"
-                >
+                <kbd className="rounded px-1 py-0.5 font-mono text-[10px] text-ink-3 ring-1 ring-line">
                   /
-                </motion.kbd>
+                </kbd>
               )}
-            </AnimatePresence>
-          </span>
-        </label>
+            </span>
+          </label>
+
+          <button
+            type="button"
+            onClick={toggleAllGroups}
+            disabled={!!q}
+            aria-label={allClosed ? 'Expand all categories' : 'Collapse all categories'}
+            title={allClosed ? 'Expand all categories' : 'Collapse all categories'}
+            className="grid size-8.5 shrink-0 place-items-center rounded-[10px] border border-line bg-bg/50 text-ink-3 transition-colors hover:border-line-2 hover:text-ink disabled:opacity-40"
+          >
+            {allClosed ? <ChevronsUpDown size={14} aria-hidden /> : <ChevronsDownUp size={14} aria-hidden />}
+          </button>
+
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+              className="grid size-8.5 shrink-0 place-items-center rounded-[10px] border border-line bg-bg/50 text-ink-3 transition-colors hover:border-line-2 hover:text-ink"
+            >
+              <PanelLeftClose size={14} aria-hidden />
+            </button>
+          )}
+        </div>
 
         <div
           ref={box}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6 [mask-image:linear-gradient(transparent,#000_10px,#000_calc(100%-28px),transparent)] [scrollbar-width:none]"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {row(
             'all',
             '/components',
             current === null,
             <>
-              <span className="grid size-5 place-items-center text-ink-3 transition-colors duration-300 group-hover/row:text-ink">
-                <LayoutGrid size={15} strokeWidth={1.75} aria-hidden />
+              <span className="relative z-10 grid size-4.5 place-items-center text-ink-3 transition-colors group-hover/row:text-ink">
+                <LayoutGrid size={14} strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="relative">All components</span>
-              <span className="tabular relative ml-auto text-[12.5px] font-normal text-ink-3">{q ? count : total}</span>
+              <span className="relative z-10">All components</span>
+              <span className="tabular relative z-10 ml-auto rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-medium text-ink-2">
+                {q ? count : total}
+              </span>
             </>,
           )}
 
           {shown.map(({ category, items }) => {
             const isOpen = q ? true : !closed.has(category);
             return (
-              <div key={category} className="mt-4">
+              <div key={category} className="mt-3.5">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggle(category)}
                   disabled={!!q}
-                  className="group/cat flex w-full items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-left text-[12.5px] font-medium text-ink-3 transition-colors duration-300 hover:text-ink-2 disabled:cursor-default disabled:hover:text-ink-3"
+                  className="group/cat flex w-full items-center gap-1.5 rounded-[8px] px-2 py-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-2 transition-colors hover:bg-white/[0.04] hover:text-ink disabled:cursor-default disabled:hover:bg-transparent"
                 >
-                  <motion.span initial={false} animate={{ rotate: isOpen ? 0 : -90 }} transition={{ duration: 0.35, ease: EASE }} className="grid">
+                  <motion.span
+                    initial={false}
+                    animate={{ rotate: isOpen ? 0 : -90 }}
+                    transition={{ duration: 0.28, ease: EASE }}
+                    className="grid text-ink-3 group-hover/cat:text-ink"
+                  >
                     <ChevronDown size={13} aria-hidden />
                   </motion.span>
-                  {category}
-                  <span className="tabular ml-auto font-normal">{items.length}</span>
+                  <span>{category}</span>
+                  <span className="tabular ml-auto rounded-full bg-white/[0.05] px-1.5 py-0.5 text-[10.5px] font-medium text-ink-3">
+                    {items.length}
+                  </span>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -234,25 +330,19 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ height: { duration: 0.42, ease: EASE }, opacity: { duration: 0.25 } }}
-                      className="overflow-hidden"
+                      transition={{ height: { duration: 0.3, ease: EASE }, opacity: { duration: 0.2 } }}
+                      className="ml-3 overflow-hidden border-l border-line pl-2"
                     >
-                      {items.map(({ name, title }, i) => (
-                        <motion.li
-                          key={name}
-                          initial={{ opacity: 0, x: -6 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.35, delay: 0.05 + i * 0.035, ease: EASE }}
-                          className="pt-0.5"
-                        >
+                      {items.map(({ name, title }) => (
+                        <li key={name} className="pt-0.5">
                           {row(
                             name,
                             componentHref(name),
                             current === name,
-                            <span className="relative transition-transform duration-300 ease-[var(--ease-out)] group-hover/row:translate-x-0.5">{title}</span>,
+                            <span className="relative z-10 truncate">{title}</span>,
                             true,
                           )}
-                        </motion.li>
+                        </li>
                       ))}
                     </motion.ul>
                   )}
@@ -262,7 +352,7 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
           })}
 
           {shown.length === 0 && (
-            <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE }} className="px-2.5 pt-3 text-[13.5px] leading-relaxed text-ink-3">
+            <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: EASE }} className="px-2.5 pt-3 text-[13px] leading-relaxed text-ink-3">
               Nothing called “{query.trim()}”.{' '}
               <button type="button" onClick={() => setQuery('')} className="text-ink-2 underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink">
                 Clear
@@ -277,10 +367,6 @@ export function Sidebar({ groups, total }: { groups: ComponentGroup[]; total: nu
 
 /* ---------------------------------------------------------------- The phone bar */
 
-/**
- * Below `lg` the rail becomes one row of pills that sticks under the header. The marker slides to the page you're on,
- * and the row scrolls so that pill is in the middle.
- */
 export function SidebarBar({ groups, total }: { groups: ComponentGroup[]; total: number }) {
   const current = useCurrent();
   const row = useRef<HTMLUListElement>(null);
