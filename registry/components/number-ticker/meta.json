@@ -1,0 +1,17 @@
+{
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "category": "Feedback & Data",
+  "order": 19,
+  "description": "Per-digit mechanical odometer that rolls each numeral column independently with spring physics and zero layout shift.",
+  "blurb": "Mechanical per-digit odometer with spring-rolling numeral columns.",
+  "note": "step the figures up or down, or randomize to watch every column roll",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "number-ticker.tsx"
+  ],
+  "demo": "demo.tsx"
+}
