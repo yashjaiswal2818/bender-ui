@@ -218,12 +218,12 @@ export function CommandPalette({
       role="dialog"
       aria-label="Command palette"
       className={cn(
-        "w-full max-w-[480px] overflow-hidden rounded-2xl border border-zinc-200/90 bg-white text-zinc-900 shadow-[0_20px_50px_rgba(0,0,0,0.14)] dark:border-white/12 dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]",
+        "w-full max-w-[430px] overflow-hidden rounded-2xl border border-zinc-200/90 bg-white text-zinc-900 shadow-[0_20px_50px_rgba(0,0,0,0.14)] ring-1 ring-inset ring-white/[0.05] dark:border-white/12 dark:bg-zinc-900/95 dark:text-zinc-100 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]",
         className
       )}
     >
       {/* Search bar */}
-      <div className="flex items-center gap-2.5 border-b border-zinc-200/80 px-3.5 py-3 dark:border-white/10">
+      <div className="flex items-center gap-2.5 border-b border-zinc-200/80 px-3.5 py-2.5 dark:border-white/10">
         <Search className="h-4 w-4 shrink-0 text-zinc-400" />
         <input
           ref={inputRef}
@@ -266,7 +266,7 @@ export function CommandPalette({
       <div
         id={`${baseId}-listbox`}
         role="listbox"
-        className="max-h-[280px] overflow-y-auto p-1.5"
+        className="max-h-[260px] overflow-y-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {grouped.length === 0 ? (
           <div className="px-3 py-8 text-center text-[13px] text-zinc-500 dark:text-zinc-400">
@@ -290,7 +290,7 @@ export function CommandPalette({
                     onPointerEnter={() => setActiveIndex(flatIndex)}
                     onClick={() => execute(item)}
                     className={cn(
-                      "relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13.5px] transition-colors",
+                      "relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left text-[13px] transition-colors",
                       isActive
                         ? "text-zinc-950 dark:text-white"
                         : "text-zinc-600 dark:text-zinc-300"
@@ -305,7 +305,7 @@ export function CommandPalette({
                             : { type: "spring", stiffness: 520, damping: 38 }
                         }
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 -z-0 rounded-xl bg-zinc-100 dark:bg-white/[0.08]"
+                        className="pointer-events-none absolute inset-0 -z-0 rounded-lg bg-zinc-100 dark:bg-white/[0.08]"
                       />
                     )}
                     <span className="relative z-10 flex min-w-0 items-center gap-2.5">

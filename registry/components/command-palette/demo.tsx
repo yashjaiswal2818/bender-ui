@@ -2,13 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import {
-  CreditCard,
   FileText,
   FolderPlus,
   Home,
   Link2,
   Settings,
-  Users,
 } from "lucide-react";
 import { CommandPalette, type CommandItem } from "./command-palette";
 
@@ -20,17 +18,17 @@ export default function CommandPaletteDemo() {
     () => [
       {
         id: "new-project",
-        label: "Create new project",
+        label: "New project",
         group: "Actions",
-        icon: <FolderPlus className="h-4 w-4" />,
+        icon: <FolderPlus className="h-3.5 w-3.5" />,
         shortcut: ["N"],
-        keywords: ["add", "workspace"],
+        keywords: ["create", "workspace"],
       },
       {
         id: "copy-link",
         label: "Copy page URL",
         group: "Actions",
-        icon: <Link2 className="h-4 w-4" />,
+        icon: <Link2 className="h-3.5 w-3.5" />,
         shortcut: ["⌘", "C"],
         keywords: ["share", "clipboard"],
       },
@@ -38,35 +36,21 @@ export default function CommandPaletteDemo() {
         id: "dashboard",
         label: "Go to Dashboard",
         group: "Navigation",
-        icon: <Home className="h-4 w-4" />,
+        icon: <Home className="h-3.5 w-3.5" />,
         shortcut: ["G", "H"],
       },
       {
         id: "docs",
-        label: "Open Documentation",
+        label: "Documentation",
         group: "Navigation",
-        icon: <FileText className="h-4 w-4" />,
+        icon: <FileText className="h-3.5 w-3.5" />,
         shortcut: ["G", "D"],
       },
       {
-        id: "team",
-        label: "Manage Team",
-        group: "Workspace",
-        icon: <Users className="h-4 w-4" />,
-        keywords: ["members", "invite"],
-      },
-      {
-        id: "billing",
-        label: "Billing & Invoices",
-        group: "Workspace",
-        icon: <CreditCard className="h-4 w-4" />,
-        keywords: ["plan", "card"],
-      },
-      {
         id: "settings",
-        label: "Workspace Settings",
-        group: "Workspace",
-        icon: <Settings className="h-4 w-4" />,
+        label: "Settings",
+        group: "Navigation",
+        icon: <Settings className="h-3.5 w-3.5" />,
         shortcut: ["⌘", ","],
       },
     ],
@@ -74,28 +58,28 @@ export default function CommandPaletteDemo() {
   );
 
   return (
-    <div className="dark flex flex-col items-center justify-center gap-5 px-4 py-8 sm:px-8">
+    <div className="dark flex flex-col items-center justify-center gap-4 px-2 py-2">
       <CommandPalette
         mode="inline"
         items={items}
         onCommand={(item) => setLastAction(item.label)}
       />
 
-      <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] text-ink-3">
+      <div className="flex flex-wrap items-center justify-center gap-3 text-[12px] text-ink-3">
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-tile px-3 py-1.5 font-medium text-ink-2 transition-colors hover:text-ink"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-tile px-2.5 py-1 font-medium text-ink-2 transition-colors hover:text-ink"
         >
-          Open as modal
-          <kbd className="rounded border border-line-2 bg-surface px-1.5 py-0.5 font-mono text-[10.5px] text-ink-3">
+          Open modal
+          <kbd className="rounded border border-line-2 bg-surface px-1 py-0.5 font-mono text-[10px] text-ink-3">
             ⌘K
           </kbd>
         </button>
 
         {lastAction && (
           <span className="text-ink-2">
-            Selected: <strong className="font-medium text-ink">{lastAction}</strong>
+            Ran <strong className="font-medium text-ink">{lastAction}</strong>
           </span>
         )}
       </div>
