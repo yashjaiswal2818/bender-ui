@@ -52,7 +52,7 @@ export function Showcase({
         role="tabpanel"
         aria-label="Preview"
         hidden={tab !== 'preview'}
-        className="relative flex min-h-[290px] w-full items-center justify-center bg-[radial-gradient(rgba(255,255,255,0.055)_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-7"
+        className="relative flex min-h-[400px] w-full items-center justify-center bg-[radial-gradient(rgba(255,255,255,0.055)_1px,transparent_1px)] [background-size:20px_20px] p-5 sm:min-h-[460px] sm:p-8"
       >
         <div
           aria-hidden
