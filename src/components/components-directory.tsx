@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { Component } from '@/lib/catalog';
 import { ComponentCard } from './component-card';
 
-const CATEGORY_ORDER = ['All', 'Controls', 'Navigation', 'Sections', 'Visual & Data'];
+const CATEGORY_ORDER = ['All', 'Controls', 'Navigation', 'Sections', 'Feedback & Data'];
 
 export function ComponentsDirectory({ components }: { components: Component[] }) {
   const [category, setCategory] = useState<string>('All');
