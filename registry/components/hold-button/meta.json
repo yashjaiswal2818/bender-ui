@@ -1,0 +1,17 @@
+{
+  "name": "hold-button",
+  "title": "Hold Button",
+  "category": "Controls",
+  "order": 13,
+  "description": "Press and hold to complete an action. Sweeps a contrasting fill across the label and springs back if released early.",
+  "blurb": "Press-and-hold confirmation button with liquid fill sweep.",
+  "note": "press and hold the button — or release early to see the recoil",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "hold-button.tsx"
+  ],
+  "demo": "demo.tsx"
+}
