@@ -304,11 +304,11 @@ export function HoldButton({
                 ? { scale: 0.965 }
                 : { scale: 1 }
         }
-        transition={{
-          type: "spring",
-          stiffness: 500,
-          damping: 28,
-        }}
+        transition={
+          confirmed
+            ? { duration: 0.26, ease: [0.16, 1, 0.3, 1] }
+            : { type: "spring", stiffness: 500, damping: 28 }
+        }
         className={cn(
           "relative inline-flex h-[46px] min-w-[208px] select-none items-center justify-center overflow-hidden rounded-full border px-6 transition-colors focus-visible:outline-none focus-visible:ring-2",
           styles.ring,
