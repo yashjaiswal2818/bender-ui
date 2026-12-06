@@ -12,7 +12,7 @@ export function ComponentCard({ c, wide = false, position, priority = false }: {
       transitionTypes={['nav-forward']}
       className={`group flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-2 ${wide ? 'lg:col-span-2' : ''}`}
     >
-      <div className={`relative aspect-[16/9] overflow-hidden bg-tile ${wide ? 'lg:aspect-[2.75/1]' : ''}`}>
+      <div className="relative aspect-square overflow-hidden bg-tile">
         <img
           src={previewSrc(c.name)}
           width={1000}
