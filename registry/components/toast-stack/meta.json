@@ -1,0 +1,17 @@
+{
+  "name": "toast-stack",
+  "title": "Toast Stack",
+  "category": "Feedback & Data",
+  "order": 18,
+  "description": "Depth-stacked notification cards that fan out smoothly on hover, with inline actions, semantic tones, and spring exit transitions.",
+  "blurb": "Expandable depth-stacked notifications that fan out on hover.",
+  "note": "hover the stack to expand it, dismiss a card, or trigger new toasts",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "toast-stack.tsx"
+  ],
+  "demo": "demo.tsx"
+}
