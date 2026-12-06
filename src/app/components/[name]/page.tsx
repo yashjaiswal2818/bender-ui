@@ -42,47 +42,50 @@ export default async function ComponentPage({ params }: Props) {
     <PageTransition transitionKey={c.name}>
       <article>
         <div className="pb-(--band-y)">
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[13.5px] text-ink-3">
-            <Link href="/components" transitionTypes={['nav-back']} className="transition-colors hover:text-ink">
-              Components
-            </Link>
-          <span aria-hidden>/</span>
-          <span className="text-ink-2">{c.category}</span>
-        </nav>
+          <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div>
+              <nav aria-label="Breadcrumb" className="mb-1.5 flex items-center gap-2 text-[12.5px] text-ink-3">
+                <Link href="/components" transitionTypes={['nav-back']} className="transition-colors hover:text-ink">
+                  Components
+                </Link>
+                <span aria-hidden>/</span>
+                <span className="text-ink-2">{c.category}</span>
+              </nav>
+              <h1 className="display text-[clamp(1.8rem,3.2vw,2.45rem)]">{c.title}</h1>
+            </div>
 
-        <header>
-          <h1 className="display rise text-[clamp(2.6rem,5vw,4rem)]">{c.title}</h1>
-          <p className="rise mt-3 max-w-[62ch] text-[16px] leading-relaxed text-ink-2" style={{ '--d': '0.08s' } as React.CSSProperties}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <PromptButton
+                name={c.name}
+                title={c.title}
+                description={c.description}
+                dependencies={c.dependencies}
+                usesCn={source.usesCn}
+                files={source.files}
+                demo={source.demo}
+                api={source.api}
+              />
+              <JumpLink to="install" className="group inline-flex items-center gap-1 text-[13.5px] font-medium text-ink-2 transition-colors hover:text-ink">
+                Install
+                <ArrowDown size={14} aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5" />
+              </JumpLink>
+              <JumpLink to="props" className="group inline-flex items-center gap-1 text-[13.5px] font-medium text-ink-2 transition-colors hover:text-ink">
+                Props
+                <ArrowDown size={14} aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5" />
+              </JumpLink>
+            </div>
+          </header>
+
+          <div className="mt-5">
+            <Showcase note={c.note} demo={source.demo} palette={CODE_PALETTE}>
+              <Demo />
+            </Showcase>
+          </div>
+
+          <p className="mt-4 max-w-[68ch] text-[14.5px] leading-relaxed text-ink-3">
             {c.description}
           </p>
-          <div className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ '--d': '0.14s' } as React.CSSProperties}>
-            <PromptButton
-              name={c.name}
-              title={c.title}
-              description={c.description}
-              dependencies={c.dependencies}
-              usesCn={source.usesCn}
-              files={source.files}
-              demo={source.demo}
-              api={source.api}
-            />
-            <JumpLink to="install" className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:text-ink">
-              Install
-              <ArrowDown size={15} aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5" />
-            </JumpLink>
-            <JumpLink to="props" className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:text-ink">
-              Props
-              <ArrowDown size={15} aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5" />
-            </JumpLink>
-          </div>
-        </header>
-
-        <div className="mt-8">
-          <Showcase note={c.note} demo={source.demo} palette={CODE_PALETTE}>
-            <Demo />
-          </Showcase>
         </div>
-      </div>
 
       <section id="install" aria-labelledby="install-title" className="border-t border-line-2 py-(--band-y)">
         <h2 id="install-title" className="display mb-5 text-[2.2rem]">
