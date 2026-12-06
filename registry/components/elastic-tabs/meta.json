@@ -2,7 +2,7 @@
   "name": "elastic-tabs",
   "title": "Elastic Tabs",
   "category": "Navigation",
-  "order": 15,
+  "order": 8,
   "description": "Segmented tab bar with a gliding hover pill, spring-driven active indicator, and full arrow-key navigation.",
   "blurb": "Segmented tab bar with ghost hover pill and spring indicator.",
   "note": "hover and click across tabs, or compare crisp, bouncy, and liquid springs",

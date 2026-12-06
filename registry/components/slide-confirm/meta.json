@@ -2,7 +2,7 @@
   "name": "slide-confirm",
   "title": "Slide Confirm",
   "category": "Controls",
-  "order": 12,
+  "order": 1,
   "description": "Drag a handle across the track to confirm destructive or irreversible actions without a modal.",
   "blurb": "Slide-to-confirm track with spring drag and inverted fill.",
   "note": "drag the handle across, or switch presets below",
