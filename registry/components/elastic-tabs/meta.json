@@ -1,0 +1,17 @@
+{
+  "name": "elastic-tabs",
+  "title": "Elastic Tabs",
+  "category": "Navigation",
+  "order": 15,
+  "description": "Segmented tab bar with a gliding hover pill, spring-driven active indicator, and full arrow-key navigation.",
+  "blurb": "Segmented tab bar with ghost hover pill and spring indicator.",
+  "note": "hover and click across tabs, or compare crisp, bouncy, and liquid springs",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "elastic-tabs.tsx"
+  ],
+  "demo": "demo.tsx"
+}
