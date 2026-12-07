@@ -2,7 +2,7 @@
   "name": "command-palette",
   "title": "Command Palette",
   "category": "Navigation",
-  "order": 7,
+  "order": 8,
   "description": "Keyboard-first command menu with instant filtering, gliding active row highlight, shortcut badges, and inline or modal modes.",
   "blurb": "Keyboard-first command menu with gliding highlight and ⌘K trigger.",
   "note": "type to filter, use arrow keys, or press ⌘K to open as a modal",
