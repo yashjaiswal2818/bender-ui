@@ -1,0 +1,17 @@
+{
+  "name": "dynamic-island",
+  "title": "Dynamic Island",
+  "category": "Feedback & Data",
+  "order": 22,
+  "description": "Live activity capsule that morphs its geometry across idle status, countdown timer, incoming call, and media transport states.",
+  "blurb": "Live status capsule morphing across idle, timer, call, and audio states.",
+  "note": "switch between Idle, Timer, Call, and Player to watch the capsule morph",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "dynamic-island.tsx"
+  ],
+  "demo": "demo.tsx"
+}
