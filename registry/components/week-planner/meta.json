@@ -1,0 +1,17 @@
+{
+  "name": "week-planner",
+  "title": "Week Planner",
+  "category": "Sections",
+  "order": 55,
+  "description": "Dark workspace weekly schedule with color-coded tracks, live current-time line, filter pills, and an event detail inspector.",
+  "blurb": "Color-coded workspace week calendar with live time line and inspector.",
+  "note": "filter by track to watch blocks reflow; click any block to inspect it",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "week-planner.tsx"
+  ],
+  "demo": "demo.tsx"
+}
