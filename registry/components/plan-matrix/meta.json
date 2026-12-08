@@ -1,0 +1,17 @@
+{
+  "name": "plan-matrix",
+  "title": "Plan Matrix",
+  "category": "Sections",
+  "order": 28,
+  "description": "Semantic feature comparison table with Monthly/Yearly billing toggle, a differences-only filter, and highlighted or flat column styles.",
+  "blurb": "Feature comparison table with billing toggle and differences-only filter.",
+  "note": "switch Monthly/Yearly or toggle Differences only to compare tiers",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "plan-matrix.tsx"
+  ],
+  "demo": "demo.tsx"
+}

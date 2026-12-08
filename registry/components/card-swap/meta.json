@@ -2,7 +2,7 @@
   "name": "card-swap",
   "title": "Card Swap",
   "category": "Sections",
-  "order": 26,
+  "order": 35,
   "description": "Layered card deck where clicking or flinging the front card sends it cleanly to the back while the stack behind steps forward.",
   "blurb": "Flingable 3D card deck that cycles front cards to the back.",
   "note": "drag or click the front card to cycle the stack, or toggle autoplay",

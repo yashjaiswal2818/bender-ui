@@ -2,7 +2,7 @@
   "name": "compare-slider",
   "title": "Compare Slider",
   "category": "Sections",
-  "order": 27,
+  "order": 36,
   "description": "Before-and-after split curtain driven by clip-path spring drag, with keyboard slider support and a center detent tick.",
   "blurb": "Before-and-after split comparison slider with spring clip-path drag.",
   "note": "drag the handle left and right, or focus and use arrow keys",

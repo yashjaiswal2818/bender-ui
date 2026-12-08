@@ -2,7 +2,7 @@
   "name": "inbox-popover",
   "title": "Inbox Popover",
   "category": "Feedback & Data",
-  "order": 35,
+  "order": 45,
   "description": "Header notification bell and popover with All/Unread filter tabs, one-click mark all read, and animated row archiving.",
   "blurb": "Header notification center with All/Unread tabs and animated archive.",
   "note": "click a notification to mark read, filter Unread, or archive rows",

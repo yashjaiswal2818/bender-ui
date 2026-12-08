@@ -2,7 +2,7 @@
   "name": "copy-snippet",
   "title": "Copy Snippet",
   "category": "Feedback & Data",
-  "order": 38,
+  "order": 48,
   "description": "Tabbed CLI command and masked secret token bar with gliding active tab indicator, reveal toggle, and accessible clipboard feedback.",
   "blurb": "Tabbed CLI command and secret key bar with one-click copy.",
   "note": "switch package managers, reveal the API key tab, or click Copy",

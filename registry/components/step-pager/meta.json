@@ -2,7 +2,7 @@
   "name": "step-pager",
   "title": "Step Pager",
   "category": "Navigation",
-  "order": 16,
+  "order": 20,
   "description": "Multi-step onboarding and checkout wizard with morphing progress pills, directional spring slides, and completion feedback.",
   "blurb": "Multi-step setup wizard with morphing pills and directional slides.",
   "note": "step through the wizard or click any progress dot at the top right",

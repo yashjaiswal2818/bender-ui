@@ -2,7 +2,7 @@
   "name": "confirm-dialog",
   "title": "Confirm Dialog",
   "category": "Controls",
-  "order": 7,
+  "order": 8,
   "description": "Destructive confirmation dialog with optional type-to-confirm phrase safeguard, spring modal overlay, and Esc/backdrop light dismiss.",
   "blurb": "Destructive confirm modal with type-to-unlock phrase safeguard.",
   "note": "type acme-prod to unlock the delete button, or open it as a modal",

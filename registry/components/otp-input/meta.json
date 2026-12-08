@@ -2,7 +2,7 @@
   "name": "otp-input",
   "title": "OTP Input",
   "category": "Controls",
-  "order": 8,
+  "order": 9,
   "description": "Segmented verification code input with a gliding spring focus ring, digit pop-in, full paste support, and error shake feedback.",
   "blurb": "Segmented verification code input with gliding spring focus ring.",
   "note": "type digits, paste a 6-digit code, or test valid and error states",

@@ -1,0 +1,17 @@
+{
+  "name": "magnetic-button",
+  "title": "Magnetic Button",
+  "category": "Controls",
+  "order": 4,
+  "description": "Cursor-attracted CTA button where the outer shell and inner label pull toward the pointer at dual parallax depths and spring back cleanly.",
+  "blurb": "Dual-depth magnetic CTA button with spring inertia.",
+  "note": "move your cursor around either button to feel the dual-depth pull",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "magnetic-button.tsx"
+  ],
+  "demo": "demo.tsx"
+}

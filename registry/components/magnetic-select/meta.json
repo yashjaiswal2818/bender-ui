@@ -2,7 +2,7 @@
   "name": "magnetic-select",
   "title": "Magnetic Select",
   "category": "Controls",
-  "order": 5,
+  "order": 6,
   "description": "Tactile chip selector where pressing a pill swells it and nudges neighboring chips aside with spring layout reflow.",
   "blurb": "Tactile tag selector that swells on press and nudges neighbors.",
   "note": "press and hold or click any chip to feel neighboring pills step aside",

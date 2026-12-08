@@ -1,0 +1,16 @@
+{
+  "name": "split-flap",
+  "title": "Split Flap",
+  "category": "Feedback & Data",
+  "order": 44,
+  "description": "Mechanical Solari-style departure board with 3D half-card flip transitions, center split crease, and synthesized flap clacks.",
+  "blurb": "Mechanical airport split-flap board with 3D flip transitions.",
+  "note": "switch destinations below to hear and watch every tile cascade",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "split-flap.tsx"
+  ],
+  "demo": "demo.tsx"
+}

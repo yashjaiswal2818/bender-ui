@@ -1,0 +1,16 @@
+{
+  "name": "keycap-deck",
+  "title": "Keycap Deck",
+  "category": "Controls",
+  "order": 12,
+  "description": "Sculpted 3D mechanical keycaps that physically depress on click or real keyboard presses, with synthesized switch thock audio.",
+  "blurb": "Tactile 3D mechanical keycaps wired to live clicks and keyboard input.",
+  "note": "click a keycap or press K, C, or Enter on your physical keyboard",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "keycap-deck.tsx"
+  ],
+  "demo": "demo.tsx"
+}

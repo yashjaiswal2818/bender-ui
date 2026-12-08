@@ -2,7 +2,7 @@
   "name": "file-dropzone",
   "title": "File Dropzone",
   "category": "Controls",
-  "order": 10,
+  "order": 13,
   "description": "Drag-and-drop upload surface with spring hover lift, accessible progress tracking, size validation, and animated queue items.",
   "blurb": "Drag-and-drop file upload box with animated progress queue.",
   "note": "drop any file onto the target, click browse, or add a sample file",

@@ -2,7 +2,7 @@
   "name": "scrub-ruler",
   "title": "Scrub Ruler",
   "category": "Feedback & Data",
-  "order": 37,
+  "order": 47,
   "description": "Precision horizontal tick-mark ruler dragged beneath a fixed center needle, with mechanical watch detents and keyboard control.",
   "blurb": "Precision horizontal tick-mark dial with mechanical watch detents.",
   "note": "drag left or right across the ruler, or double-click to recenter",

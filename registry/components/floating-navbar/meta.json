@@ -1,0 +1,17 @@
+{
+  "name": "floating-navbar",
+  "title": "Floating Navbar",
+  "category": "Navigation",
+  "order": 16,
+  "description": "Responsive site header that morphs between a full-width bar and a floating glass pill with gliding active links and a mobile drawer.",
+  "blurb": "Responsive header morphing between full bar and floating pill.",
+  "note": "click links to glide the active pill, or switch variants below",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "floating-navbar.tsx"
+  ],
+  "demo": "demo.tsx"
+}

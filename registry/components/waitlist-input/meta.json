@@ -1,0 +1,17 @@
+{
+  "name": "waitlist-input",
+  "title": "Waitlist Input",
+  "category": "Controls",
+  "order": 10,
+  "description": "Email capture bar with post-interaction validation, morphing submission state, live subscriber counter, and pill, card, or minimal styles.",
+  "blurb": "Early-access email capture with post-interaction validation and variants.",
+  "note": "enter an email to join, or switch between Pill, Card, and Minimal",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "waitlist-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}

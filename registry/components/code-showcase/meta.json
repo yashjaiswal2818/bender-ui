@@ -1,0 +1,17 @@
+{
+  "name": "code-showcase",
+  "title": "Code Showcase",
+  "category": "Sections",
+  "order": 27,
+  "description": "Multi-file developer API code window with gliding file tabs, highlighted focus lines, token coloring, and accessible copy feedback.",
+  "blurb": "Multi-file developer code window with highlighted lines and copy bar.",
+  "note": "switch files, copy the snippet, or toggle Window vs Minimal chrome",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "code-showcase.tsx"
+  ],
+  "demo": "demo.tsx"
+}

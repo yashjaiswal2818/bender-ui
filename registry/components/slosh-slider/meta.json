@@ -2,7 +2,7 @@
   "name": "slosh-slider",
   "title": "Slosh Slider",
   "category": "Controls",
-  "order": 4,
+  "order": 5,
   "description": "Range slider that stretches elastically when pulled past either edge and tilts its value badge with drag velocity.",
   "blurb": "Range slider with edge rubber-banding and velocity-tilted badge.",
   "note": "drag past either edge to feel the elastic overdrag stretch",

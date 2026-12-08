@@ -1,0 +1,17 @@
+{
+  "name": "beam-flow",
+  "title": "Beam Flow",
+  "category": "Sections",
+  "order": 31,
+  "description": "Animated SVG signal-beam diagram connecting source nodes through a central hub to an edge destination with hover path focus.",
+  "blurb": "Animated SVG signal-beam architecture diagram with hover focus.",
+  "note": "hover any source, hub, or edge node to highlight its signal beam",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "beam-flow.tsx"
+  ],
+  "demo": "demo.tsx"
+}

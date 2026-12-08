@@ -1,0 +1,16 @@
+{
+  "name": "product-footer",
+  "title": "Product Footer",
+  "category": "Sections",
+  "order": 29,
+  "description": "Landing page footer with inline changelog subscription, operational status pill, legal bar, and columns or compact layouts.",
+  "blurb": "Editorial product footer with newsletter signup and status indicator.",
+  "note": "switch between Columns and Compact layouts or test the newsletter bar",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "product-footer.tsx"
+  ],
+  "demo": "demo.tsx"
+}

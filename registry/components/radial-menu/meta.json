@@ -2,7 +2,7 @@
   "name": "radial-menu",
   "title": "Radial Menu",
   "category": "Navigation",
-  "order": 14,
+  "order": 18,
   "description": "Circular action hub whose nodes bloom radially along a polar ring with staggered springs, arrow-key cycling, and tactile hover ticks.",
   "blurb": "Circular pop-out action menu with polar spring bloom.",
   "note": "hover the orbiting icons, click to trigger, or toggle the center hub",

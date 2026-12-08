@@ -1,0 +1,17 @@
+{
+  "name": "holo-card",
+  "title": "Holo Card",
+  "category": "Sections",
+  "order": 30,
+  "description": "Pointer-tracked 3D perspective card with an iridescent holographic foil layer and specular glare for passes, tickets, and hero cards.",
+  "blurb": "3D perspective tilt card with iridescent holographic foil sheen.",
+  "note": "glide your pointer across the card to tilt the 3D surface and foil",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "holo-card.tsx"
+  ],
+  "demo": "demo.tsx"
+}
