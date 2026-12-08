@@ -1,0 +1,16 @@
+{
+  "name": "text-morph",
+  "title": "Text Morph",
+  "category": "Controls",
+  "order": 60,
+  "description": "Character-by-character spring text morphing primitive where shared letters physically glide to their new positions.",
+  "blurb": "Character-level spring morphing where shared letters glide smoothly.",
+  "note": "the headline cycles on its own (hover to pause); click the word or the button",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "text-morph.tsx"
+  ],
+  "demo": "demo.tsx"
+}
