@@ -1,0 +1,17 @@
+{
+  "name": "swipe-actions",
+  "title": "Swipe Actions",
+  "category": "Feedback & Data",
+  "order": 66,
+  "description": "Mail-style swipeable rows: actions are revealed under the finger, a long swipe lets the primary action swallow the others and commit, and releases are velocity-aware. Keyboard users reach the same actions by tabbing into a row.",
+  "blurb": "Swipe-to-reveal rows with a full-swipe commit and undo.",
+  "note": "swipe a row left or right; pull far to archive in one move, then undo",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "swipe-actions.tsx"
+  ],
+  "demo": "demo.tsx"
+}
