@@ -1,0 +1,17 @@
+{
+  "name": "activity-heatmap",
+  "title": "Activity Heatmap",
+  "category": "Feedback & Data",
+  "order": 58,
+  "description": "16-week telemetry heatmap with four live chromatic themes, spring cell hover states, streak stats, and zero-shift date readout.",
+  "blurb": "16-week telemetry heatmap with four chromatic palettes and streak stats.",
+  "note": "hover cells for the daily count; switch palettes to watch the colour wave through",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "activity-heatmap.tsx"
+  ],
+  "demo": "demo.tsx"
+}
