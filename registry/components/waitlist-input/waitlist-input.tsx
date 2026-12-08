@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useId, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import React, { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  useAnimationControls,
+  useReducedMotion,
+} from "motion/react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +34,30 @@ export interface WaitlistInputProps {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const AVATARS = [
-  { initials: "AK", bg: "from-rose-500 to-orange-500" },
-  { initials: "ML", bg: "from-amber-400 to-orange-500" },
-  { initials: "SR", bg: "from-sky-400 to-indigo-500" },
+  { initials: "AK", tone: "bg-zinc-700 text-zinc-100" },
+  { initials: "ML", tone: "bg-zinc-600 text-zinc-100" },
+  { initials: "SR", tone: "bg-zinc-500 text-zinc-950" },
 ];
+
+function RollingCount({ value, reduce }: { value: number; reduce: boolean }) {
+  const [shown, setShown] = useState(value);
+  const prev = useRef(value);
+  useEffect(() => {
+    if (reduce) {
+      setShown(value);
+      prev.current = value;
+      return;
+    }
+    const c = animate(prev.current, value, {
+      duration: 0.8,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setShown(Math.round(v)),
+    });
+    prev.current = value;
+    return () => c.stop();
+  }, [value, reduce]);
+  return <span className="tabular-nums">{shown.toLocaleString("en-US")}</span>;
+}
 
 export function WaitlistInput({
   variant = "pill",
@@ -44,15 +71,18 @@ export function WaitlistInput({
   const reduce = Boolean(useReducedMotion());
   const uid = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const shake = useAnimationControls();
 
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "joined">("idle");
   const [count, setCount] = useState(initialCount);
 
   const isValid = EMAIL_RE.test(email.trim());
   const showError = touched && email.trim().length > 0 && !isValid;
   const errorId = `${uid}-err`;
+  const pill = variant === "pill";
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -60,9 +90,9 @@ export function WaitlistInput({
     const cleaned = email.trim();
     if (!EMAIL_RE.test(cleaned)) {
       inputRef.current?.focus();
+      if (!reduce) void shake.start({ x: [0, -7, 6, -4, 3, 0], transition: { duration: 0.42, ease: "easeOut" } });
       return;
     }
-
     setStatus("submitting");
     try {
       await onJoin?.(cleaned);
@@ -73,21 +103,34 @@ export function WaitlistInput({
     }
   };
 
-  const innerForm = (
-    <form
+  const field = (
+    <motion.form
       onSubmit={handleSubmit}
       noValidate
+      animate={shake}
       className={cn(
-        "flex w-full items-center gap-1.5 transition-colors",
-        variant === "pill" &&
-          "rounded-full bg-white p-1.5 dark:bg-[#0d0f18]",
-        variant === "card" &&
-          "rounded-xl border border-rose-200/80 bg-zinc-50 p-1 focus-within:border-rose-400/70 dark:border-white/12 dark:bg-[#090b12]/90 dark:focus-within:border-rose-400/50",
-        variant === "minimal" &&
-          "rounded-xl border border-rose-300/60 bg-white/80 p-1 focus-within:border-rose-400 dark:border-rose-400/25 dark:bg-[#0d0f18]/70 dark:focus-within:border-rose-400/60",
-        showError && "border-rose-500 dark:border-rose-500"
+        "relative flex w-full items-center gap-1.5",
+        pill ? "rounded-full p-1.5" : "rounded-[14px] p-1",
+        variant === "minimal"
+          ? "bg-transparent shadow-[inset_0_-1px_0_rgba(255,255,255,0.12)]"
+          : "bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_8px_24px_-8px_rgba(0,0,0,0.12)] dark:bg-zinc-950 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_0_1px_rgba(255,255,255,0.09),0_16px_40px_-12px_rgba(0,0,0,0.7)]"
       )}
     >
+      {/* Focus bloom */}
+      <motion.span
+        aria-hidden="true"
+        className={cn("pointer-events-none absolute -inset-[3px]", pill ? "rounded-full" : "rounded-[17px]")}
+        initial={false}
+        animate={{
+          opacity: focused || showError ? 1 : 0,
+          scale: focused || showError ? 1 : 0.98,
+          boxShadow: showError
+            ? "0 0 0 3px rgba(244,63,94,0.28)"
+            : "0 0 0 3px rgba(255,255,255,0.09), 0 0 24px 2px rgba(255,255,255,0.06)",
+        }}
+        transition={{ duration: 0.25 }}
+      />
+
       <input
         ref={inputRef}
         type="email"
@@ -97,146 +140,163 @@ export function WaitlistInput({
         aria-label="Email address"
         aria-invalid={showError ? "true" : "false"}
         aria-describedby={showError ? errorId : undefined}
-        onBlur={() => setTouched(true)}
-        onChange={(e) => {
-          setEmail(e.target.value);
-          if (status === "joined") setStatus("idle");
+        onFocus={() => setFocused(true)}
+        onBlur={() => {
+          setFocused(false);
+          setTouched(true);
         }}
+        onChange={(e) => setEmail(e.target.value)}
         placeholder={placeholder}
-        className="h-9 min-w-0 flex-1 bg-transparent px-3 text-[13.5px] text-zinc-950 placeholder:text-zinc-400 focus:outline-none disabled:opacity-60 dark:text-white dark:placeholder:text-zinc-500"
+        className="relative h-9 min-w-0 flex-1 bg-transparent px-3 text-[14px] text-zinc-950 placeholder:text-zinc-400 focus:outline-none disabled:text-zinc-500 dark:text-white dark:placeholder:text-zinc-600"
       />
 
-      <button
+      <motion.button
         type="submit"
-        disabled={status === "submitting"}
+        layout
+        disabled={status !== "idle"}
+        whileTap={reduce || status !== "idle" ? undefined : { scale: 0.96 }}
+        style={{ borderRadius: pill ? 999 : 10 }}
         className={cn(
-          "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-4 text-[13px] font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-wait",
-          variant === "pill" ? "rounded-full" : "rounded-lg",
+          "relative inline-flex h-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden px-4 text-[13px] font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 disabled:cursor-default",
           status === "joined"
-            ? "bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[0_4px_16px_rgba(16,185,129,0.4)]"
-            : "bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 shadow-[0_4px_18px_rgba(244,63,94,0.4),inset_0_1px_0_rgba(255,255,255,0.28)]"
+            ? "bg-emerald-400 text-emerald-950"
+            : "bg-zinc-900 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] dark:bg-zinc-50 dark:text-zinc-950 dark:shadow-[inset_0_-1px_0_rgba(0,0,0,0.12)]"
         )}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          {status === "submitting" ? (
-            <motion.span
-              key="loading"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="inline-flex items-center gap-1.5"
-            >
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Joining</span>
-            </motion.span>
-          ) : status === "joined" ? (
-            <motion.span
-              key="joined"
-              initial={reduce ? false : { scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.14 }}
-              className="inline-flex items-center gap-1.5"
-            >
-              <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-              <span>On the list</span>
-            </motion.span>
-          ) : (
-            <motion.span
-              key="idle"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="inline-flex items-center gap-1.5"
-            >
-              <span>{buttonLabel}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </motion.span>
-          )}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={status}
+            initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -12, filter: "blur(4px)", transition: { duration: 0.12 } }}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            {status === "submitting" ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                Joining
+              </>
+            ) : status === "joined" ? (
+              <>
+                <motion.span
+                  initial={reduce ? false : { scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", bounce: 0.5, visualDuration: 0.4, delay: 0.05 }}
+                >
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                </motion.span>
+                You&apos;re in
+              </>
+            ) : (
+              <>
+                {buttonLabel}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </>
+            )}
+          </motion.span>
         </AnimatePresence>
-      </button>
-    </form>
+      </motion.button>
+    </motion.form>
   );
 
-  const formRow =
-    variant === "pill" ? (
+  return (
+    <MotionConfig transition={reduce ? { duration: 0 } : { type: "spring", bounce: 0.2, visualDuration: 0.35 }}>
       <div
         className={cn(
-          "rounded-full p-[1.5px] shadow-[0_12px_34px_rgba(244,63,94,0.16)] transition-shadow focus-within:shadow-[0_14px_38px_rgba(244,63,94,0.28)]",
-          showError
-            ? "bg-rose-500"
-            : "bg-gradient-to-r from-amber-400/70 via-rose-500/75 to-violet-500/70"
+          "relative w-full max-w-[440px]",
+          variant === "card" &&
+            "overflow-hidden rounded-[22px] bg-white p-6 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_20px_50px_-16px_rgba(0,0,0,0.15)] dark:bg-[#0c0c0e] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_1px_rgba(255,255,255,0.07),0_30px_80px_-24px_rgba(0,0,0,0.8)]",
+          className
         )}
       >
-        {innerForm}
-      </div>
-    ) : (
-      innerForm
-    );
-
-  return (
-    <div
-      className={cn(
-        "relative w-full max-w-[430px]",
-        variant === "card" &&
-          "overflow-hidden rounded-2xl border border-rose-200/80 bg-white p-5 shadow-[0_16px_40px_rgba(244,63,94,0.1)] dark:border-rose-400/20 dark:bg-[#0e1019] dark:shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_32px_rgba(244,63,94,0.1)]",
-        className
-      )}
-    >
-      {variant === "card" && (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-12 h-40 w-56 rounded-full bg-gradient-to-br from-rose-500/20 via-amber-500/15 to-transparent blur-2xl"
-          />
-          <div className="relative z-10 mb-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wide text-rose-600 ring-1 ring-rose-500/25 dark:text-rose-300 dark:ring-rose-400/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-              Wave 4 · Open
-            </span>
-            <h3 className="mt-2 font-display text-[16.5px] font-semibold tracking-[-0.015em] text-zinc-950 dark:text-white">
-              {heading}
-            </h3>
-            <p className="mt-0.5 text-[12.5px] text-zinc-500 dark:text-zinc-400">
-              Monthly release notes and early invite waves. No spam.
-            </p>
-          </div>
-        </>
-      )}
-
-      <div className="relative z-10">{formRow}</div>
-
-      {/* Reserved fixed-height feedback line so layout never jumps */}
-      <div className="relative z-10 mt-3 flex h-5 items-center justify-between px-1 text-[12px]">
-        {showError ? (
-          <span id={errorId} className="font-medium text-rose-500">
-            Enter a valid email address
-          </span>
-        ) : (
-          <div className="flex items-center gap-2">
-            <div aria-hidden="true" className="flex -space-x-1.5">
-              {AVATARS.map((a) => (
-                <span
-                  key={a.initials}
-                  className={cn(
-                    "grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br font-mono text-[8.5px] font-bold text-white ring-2 ring-white dark:ring-[#0e1019]",
-                    a.bg
-                  )}
-                >
-                  {a.initials}
+        {variant === "card" && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 rounded-full bg-white/[0.06] blur-3xl"
+            />
+            <div className="relative mb-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] px-2.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-zinc-500 ring-1 ring-inset ring-black/[0.06] dark:bg-white/[0.04] dark:text-zinc-400 dark:ring-white/[0.08]">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                  <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </span>
-              ))}
+                Wave 4 · open
+              </span>
+              <h3 className="mt-3 font-display text-[22px] font-semibold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50">
+                {heading}
+              </h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Monthly release notes and early invites. Nothing else.
+              </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] tabular-nums text-zinc-500 dark:text-zinc-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
-              {count.toLocaleString()} developers waiting
-            </span>
-          </div>
+          </>
         )}
-        <span role="status" className="sr-only">
-          {status === "joined" ? "You are on the waitlist." : ""}
-        </span>
+
+        <div className="relative">{field}</div>
+
+        {/* Fixed-height feedback line: no layout jump */}
+        <div className="relative mt-3 h-5 px-1 text-[12px]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {showError ? (
+              <motion.span
+                key="err"
+                id={errorId}
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="absolute inset-x-1 font-medium text-rose-400"
+              >
+                That email doesn&apos;t look quite right
+              </motion.span>
+            ) : status === "joined" ? (
+              <motion.span
+                key="joined"
+                initial={{ opacity: 0, y: 6, filter: "blur(3px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                className="absolute inset-x-1 flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400"
+              >
+                You&apos;re
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  #<RollingCount value={count} reduce={reduce} />
+                </span>
+                in line. We&apos;ll write when your wave opens.
+              </motion.span>
+            ) : (
+              <motion.div
+                key="proof"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                className="absolute inset-x-1 flex items-center gap-2"
+              >
+                <div aria-hidden="true" className="flex -space-x-1.5">
+                  {AVATARS.map((a) => (
+                    <span
+                      key={a.initials}
+                      className={cn(
+                        "grid h-5 w-5 place-items-center rounded-full text-[7.5px] font-bold ring-2 ring-white dark:ring-zinc-950",
+                        a.tone
+                      )}
+                    >
+                      {a.initials}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-zinc-500">
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    <RollingCount value={count} reduce={reduce} />
+                  </span>{" "}
+                  developers already waiting
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <span role="status" className="sr-only">
+            {status === "joined" ? "You are on the waitlist." : ""}
+          </span>
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }
