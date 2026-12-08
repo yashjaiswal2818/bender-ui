@@ -5,7 +5,7 @@
   "order": 12,
   "description": "Sculpted 3D mechanical keycaps that physically depress on click or real keyboard presses, with synthesized switch thock audio.",
   "blurb": "Tactile 3D mechanical keycaps wired to live clicks and keyboard input.",
-  "note": "click a keycap or press K, C, or Enter on your physical keyboard",
+  "note": "click the caps or press ⌘ K, ⌘ ⇧ P, Enter or Esc on your own keyboard",
   "dependencies": [
     "motion"
   ],

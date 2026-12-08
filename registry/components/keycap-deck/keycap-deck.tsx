@@ -30,20 +30,18 @@ export interface KeycapDeckProps {
   sound?: boolean;
   /** Called whenever any keycap is pressed */
   onKeyPress?: (item: KeycapItem) => void;
+  /** Called with the ids of every key currently held down (for chords) */
+  onPressedChange?: (ids: string[]) => void;
   /** Additional CSS classes */
   className?: string;
 }
 
-function playSwitchThock(
-  ctxRef: React.MutableRefObject<AudioContext | null>,
-  down: boolean
-) {
+function playSwitchThock(ctxRef: React.MutableRefObject<AudioContext | null>, down: boolean) {
   if (typeof window === "undefined") return;
   try {
     const AudioCtx =
       window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
     if (!ctxRef.current) ctxRef.current = new AudioCtx();
     const ctx = ctxRef.current;
@@ -53,15 +51,11 @@ function playSwitchThock(
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "triangle";
-    const startFreq = down ? 260 : 390;
-    const endFreq = down ? 110 : 210;
-    osc.frequency.setValueAtTime(startFreq, now);
-    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.032);
-
+    osc.frequency.setValueAtTime(down ? 260 : 390, now);
+    osc.frequency.exponentialRampToValueAtTime(down ? 110 : 210, now + 0.032);
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.linearRampToValueAtTime(down ? 0.2 : 0.1, now + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
-
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
@@ -71,34 +65,51 @@ function playSwitchThock(
   }
 }
 
-const ACCENT_SURFACE: Record<
+const PALETTE: Record<
   NonNullable<KeycapItem["accent"]>,
-  { cap: string; base: string }
+  { skirt: string; wall: string; top: string; legend: string; glow: string }
 > = {
   default: {
-    cap: "border-white/15 bg-gradient-to-b from-zinc-800 to-zinc-900 text-zinc-100",
-    base: "bg-zinc-950 border-white/10",
+    skirt: "linear-gradient(180deg,#34343a 0%,#232327 55%,#1b1b1f 100%)",
+    wall: "#0d0d0f",
+    top: "radial-gradient(120% 90% at 50% 20%,#3a3a40 0%,#2a2a2f 60%,#232327 100%)",
+    legend: "text-zinc-100",
+    glow: "rgba(255,255,255,0.0)",
   },
   coral: {
-    cap: "border-rose-300/35 bg-gradient-to-b from-rose-500 to-rose-600 text-white",
-    base: "bg-rose-900 border-rose-400/20",
+    skirt: "linear-gradient(180deg,#fb7185 0%,#e11d48 60%,#be123c 100%)",
+    wall: "#5f0f24",
+    top: "radial-gradient(120% 90% at 50% 20%,#fda4af 0%,#f43f5e 55%,#e11d48 100%)",
+    legend: "text-white",
+    glow: "rgba(244,63,94,0.55)",
   },
   cobalt: {
-    cap: "border-sky-300/35 bg-gradient-to-b from-blue-500 to-blue-600 text-white",
-    base: "bg-blue-900 border-blue-400/20",
+    skirt: "linear-gradient(180deg,#60a5fa 0%,#2563eb 60%,#1d4ed8 100%)",
+    wall: "#102a6b",
+    top: "radial-gradient(120% 90% at 50% 20%,#93c5fd 0%,#3b82f6 55%,#2563eb 100%)",
+    legend: "text-white",
+    glow: "rgba(59,130,246,0.55)",
   },
 };
+
+const DEPTH = 6;
 
 export function KeycapDeck({
   keys,
   listenToKeyboard = true,
   sound = true,
   onKeyPress,
+  onPressedChange,
   className,
 }: KeycapDeckProps) {
   const reduce = Boolean(useReducedMotion());
   const audioRef = useRef<AudioContext | null>(null);
   const [pressedIds, setPressedIds] = useState<Set<string>>(() => new Set());
+
+  useEffect(() => {
+    onPressedChange?.([...pressedIds]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pressedIds]);
 
   const pressDown = useCallback(
     (item: KeycapItem) => {
@@ -133,32 +144,30 @@ export function KeycapDeck({
 
     const findMatch = (evKey: string) => {
       const lower = evKey.toLowerCase();
-      return keys.find((k) =>
-        (k.matchKeys ?? [k.label]).some((m) => m.toLowerCase() === lower)
-      );
+      return keys.find((k) => (k.matchKeys ?? [k.label]).some((m) => m.toLowerCase() === lower));
     };
 
     const onDown = (e: globalThis.KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) {
-        return;
-      }
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const found = findMatch(e.key);
-      if (found && !e.repeat) {
-        pressDown(found);
-      }
+      if (found && !e.repeat) pressDown(found);
     };
-
     const onUp = (e: globalThis.KeyboardEvent) => {
       const found = findMatch(e.key);
       if (found) releaseUp(found.id);
+      // macOS swallows keyup for other keys while ⌘ is held; release everything with it.
+      if (e.key === "Meta") setPressedIds(new Set());
     };
+    const onBlur = () => setPressedIds(new Set());
 
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
+    window.addEventListener("blur", onBlur);
     return () => {
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
+      window.removeEventListener("blur", onBlur);
     };
   }, [keys, listenToKeyboard, pressDown, releaseUp]);
 
@@ -167,22 +176,30 @@ export function KeycapDeck({
       role="group"
       aria-label="Interactive mechanical keycaps"
       className={cn(
-        "inline-flex flex-wrap items-center justify-center gap-2.5 rounded-[22px] border border-white/10 bg-zinc-950/90 p-3.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6),0_16px_40px_rgba(0,0,0,0.45)]",
+        "relative inline-flex flex-wrap items-end justify-center gap-2 rounded-[22px] p-3 pb-3.5",
+        "bg-[linear-gradient(180deg,#18181b,#0e0e10)] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),inset_0_-1px_0_rgba(0,0,0,0.6),0_0_0_1px_rgba(0,0,0,0.6),0_24px_60px_-16px_rgba(0,0,0,0.85)]",
         className
       )}
     >
+      {/* Plate recess */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[6px] rounded-[17px] bg-[#09090b] shadow-[inset_0_2px_6px_rgba(0,0,0,0.9),inset_0_0_0_1px_rgba(255,255,255,0.03)]"
+      />
+
       {keys.map((item) => {
         const isDown = pressedIds.has(item.id);
-        const palette = ACCENT_SURFACE[item.accent ?? "default"];
+        const p = PALETTE[item.accent ?? "default"];
+        const press = !reduce && isDown;
 
         return (
-          <div
-            key={item.id}
-            className={cn(
-              "relative rounded-[14px] border pb-[6px]",
-              palette.base
-            )}
-          >
+          <div key={item.id} className="relative" style={{ paddingBottom: DEPTH }}>
+            {/* Key wall / shadow under the cap */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 rounded-[12px]"
+              style={{ top: DEPTH, background: p.wall, boxShadow: "0 6px 12px -2px rgba(0,0,0,0.8)" }}
+            />
             <motion.button
               type="button"
               aria-label={item.sub ? `${item.label} ${item.sub}` : item.label}
@@ -191,24 +208,59 @@ export function KeycapDeck({
               onPointerUp={() => releaseUp(item.id)}
               onPointerLeave={() => releaseUp(item.id)}
               onPointerCancel={() => releaseUp(item.id)}
-              animate={{
-                y: !reduce && isDown ? 5 : 0,
+              onKeyDown={(e) => {
+                if ((e.key === " " || e.key === "Enter") && !e.repeat) pressDown(item);
               }}
-              transition={{ type: "spring", stiffness: 620, damping: 32 }}
+              onKeyUp={(e) => {
+                if (e.key === " " || e.key === "Enter") releaseUp(item.id);
+              }}
+              animate={{ y: press ? DEPTH - 1 : 0 }}
+              transition={
+                press
+                  ? { type: "spring", stiffness: 1400, damping: 40 }
+                  : { type: "spring", stiffness: 700, damping: 22 }
+              }
               className={cn(
-                "relative flex h-[54px] cursor-pointer select-none flex-col items-center justify-center rounded-[12px] border px-4 font-mono shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
-                item.wide ? "min-w-[82px]" : "min-w-[56px]",
-                palette.cap
+                "group relative block cursor-pointer select-none rounded-[12px] p-[5px] pb-[9px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400",
+                item.wide ? "w-[86px]" : "w-[60px]"
               )}
+              style={{
+                background: p.skirt,
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -2px 3px rgba(0,0,0,0.35)",
+              }}
             >
-              <span className="text-[16px] font-semibold leading-none">
-                {item.label}
-              </span>
-              {item.sub && (
-                <span className="mt-1 text-[9.5px] uppercase tracking-[0.06em] opacity-65">
-                  {item.sub}
+              {/* Sculpted dish */}
+              <span
+                className="relative flex h-[44px] flex-col items-center justify-center rounded-[8px]"
+                style={{
+                  background: p.top,
+                  boxShadow:
+                    "inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.35)",
+                }}
+              >
+                <span className={cn("font-mono text-[15px] font-semibold leading-none", p.legend)}>
+                  {item.label}
                 </span>
-              )}
+                {item.sub && (
+                  <span className={cn("mt-1 font-mono text-[8.5px] uppercase tracking-[0.14em] opacity-60", p.legend)}>
+                    {item.sub}
+                  </span>
+                )}
+              </span>
+
+              {/* Under-glow when pressed */}
+              <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[12px]"
+                animate={{ opacity: isDown ? 1 : 0 }}
+                transition={{ duration: isDown ? 0.05 : 0.35 }}
+                style={{
+                  boxShadow:
+                    item.accent && item.accent !== "default"
+                      ? `0 0 24px 2px ${p.glow}`
+                      : "inset 0 0 0 1px rgba(255,255,255,0.12)",
+                }}
+              />
             </motion.button>
           </div>
         );

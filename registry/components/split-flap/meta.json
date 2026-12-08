@@ -5,7 +5,7 @@
   "order": 44,
   "description": "Mechanical Solari-style departure board with 3D half-card flip transitions, center split crease, and synthesized flap clacks.",
   "blurb": "Mechanical airport split-flap board with 3D flip transitions.",
-  "note": "switch destinations below to hear and watch every tile cascade",
+  "note": "the board pages itself every few seconds; hover to hold, dots to jump",
   "dependencies": [
     "motion"
   ],
