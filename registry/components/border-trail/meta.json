@@ -1,0 +1,17 @@
+{
+  "name": "border-trail",
+  "title": "Border Trail",
+  "category": "Controls",
+  "order": 62,
+  "description": "Precision CSS offset-path light beam that glides cleanly along the exact rounded perimeter of any card or container.",
+  "blurb": "Restrained edge-glint beam gliding along any rounded card border.",
+  "note": "switch the cadence to see the beams speed up across both surfaces",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "border-trail.tsx"
+  ],
+  "demo": "demo.tsx"
+}
