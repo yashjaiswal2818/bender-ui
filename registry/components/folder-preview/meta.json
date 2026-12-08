@@ -2,7 +2,7 @@
   "name": "folder-preview",
   "title": "Folder Preview",
   "category": "Sections",
-  "order": 16,
+  "order": 28,
   "description": "Layered folder pocket that fans its inner file sheets out in a spring arc on hover or click, with selectable file cards.",
   "blurb": "Layered folder pocket that fans out selectable file sheets on hover.",
   "note": "hover or click the folder to pin it open and pick a file sheet",

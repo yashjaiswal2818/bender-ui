@@ -2,7 +2,7 @@
   "name": "spotlight-card",
   "title": "Spotlight Card",
   "category": "Sections",
-  "order": 15,
+  "order": 23,
   "description": "Cursor-tracking radial spotlight card that illuminates both the surface and its 1px border hairline with zero React re-renders.",
   "blurb": "Cursor-tracking radial spotlight card with illuminated border hairline.",
   "note": "glide your pointer across the three cards to see the border and surface spotlight",

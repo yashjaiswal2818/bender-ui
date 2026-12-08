@@ -1,0 +1,17 @@
+{
+  "name": "bento-metrics",
+  "title": "Bento Metrics",
+  "category": "Sections",
+  "order": 22,
+  "description": "Asymmetric product metrics bento grid with an interactive daily throughput chart, regional edge latency switcher, and uptime card.",
+  "blurb": "Interactive product metrics bento grid with live bar hover and regions.",
+  "note": "hover any bar in the chart or click a region code to inspect latency",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "bento-metrics.tsx"
+  ],
+  "demo": "demo.tsx"
+}

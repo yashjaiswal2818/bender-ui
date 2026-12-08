@@ -1,0 +1,17 @@
+{
+  "name": "status-button",
+  "title": "Status Button",
+  "category": "Controls",
+  "order": 3,
+  "description": "Fluid-width pill button that morphs smoothly between idle, loading, success, and error states with slot-sliding labels and error shake.",
+  "blurb": "Fluid-width async button morphing across idle, loading, success, and error.",
+  "note": "click the button to run the full save flow, or inspect any state below",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "status-button.tsx"
+  ],
+  "demo": "demo.tsx"
+}

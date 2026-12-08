@@ -2,7 +2,7 @@
   "name": "spring-accordion",
   "title": "Spring Accordion",
   "category": "Navigation",
-  "order": 12,
+  "order": 19,
   "description": "Accessible accordion with spring height expansion, rotating plus indicator, and single or multi-open modes.",
   "blurb": "Accessible FAQ and drawer accordion with spring height expansion.",
   "note": "click any row to expand, or switch between single and multiple open",

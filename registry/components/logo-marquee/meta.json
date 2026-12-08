@@ -1,0 +1,16 @@
+{
+  "name": "logo-marquee",
+  "title": "Logo Marquee",
+  "category": "Sections",
+  "order": 24,
+  "description": "Seamless infinite customer logo strip with soft edge masks, hover pause, reduced-motion fallback, and an accessible pause control.",
+  "blurb": "Seamless infinite logo proof strip with edge fades and hover pause.",
+  "note": "hover the strip to pause it, or use the Pause control at the top right",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "logo-marquee.tsx"
+  ],
+  "demo": "demo.tsx"
+}

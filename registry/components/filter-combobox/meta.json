@@ -1,0 +1,17 @@
+{
+  "name": "filter-combobox",
+  "title": "Filter Combobox",
+  "category": "Controls",
+  "order": 6,
+  "description": "Searchable multi-select dropdown with animated inline tag chips, gliding row highlight, and full keyboard navigation.",
+  "blurb": "Searchable multi-select filter combobox with animated tag chips.",
+  "note": "type to filter, pick tags, or press Backspace to pop the last chip",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "filter-combobox.tsx"
+  ],
+  "demo": "demo.tsx"
+}

@@ -2,7 +2,7 @@
   "name": "morph-popover",
   "title": "Morph Popover",
   "category": "Controls",
-  "order": 5,
+  "order": 9,
   "description": "Trigger pill that morphs in place into an inline form card with shared-layout spring transitions, Esc dismiss, and Cmd+Enter submit.",
   "blurb": "Trigger button that morphs seamlessly into an inline form card.",
   "note": "click the pill to morph it open, type a note, or press Esc to collapse",

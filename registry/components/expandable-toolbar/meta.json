@@ -2,7 +2,7 @@
   "name": "expandable-toolbar",
   "title": "Expandable Toolbar",
   "category": "Navigation",
-  "order": 9,
+  "order": 15,
   "description": "Floating workspace toolbar with roving arrow-key navigation that expands contextual panels inline above the bar.",
   "blurb": "Floating toolbar that expands contextual trays inline above the bar.",
   "note": "switch between Comment, Share, and Display, or press Esc to collapse",

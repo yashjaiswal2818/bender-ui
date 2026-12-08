@@ -1,0 +1,17 @@
+{
+  "name": "changelog-feed",
+  "title": "Changelog Feed",
+  "category": "Sections",
+  "order": 25,
+  "description": "Filterable product release timeline with version badges, category pills, animated layout filtering, and expandable release notes.",
+  "blurb": "Filterable product changelog timeline with expandable release notes.",
+  "note": "filter by Feature, Improvement, or Fix, and expand any release",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "changelog-feed.tsx"
+  ],
+  "demo": "demo.tsx"
+}

@@ -2,7 +2,7 @@
   "name": "magnetic-dock",
   "title": "Magnetic Dock",
   "category": "Navigation",
-  "order": 11,
+  "order": 18,
   "description": "Floating dock whose icons scale smoothly by pointer distance without shifting the surrounding layout.",
   "blurb": "Floating dock with proximity magnification and spring lift.",
   "note": "glide your pointer across the icons, or adjust magnification below",
