@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
   CodeShowcase,
@@ -52,34 +53,44 @@ export default function CodeShowcaseDemo() {
   const [variant, setVariant] = useState<CodeShowcaseVariant>("window");
 
   return (
-    <div className="dark flex w-full flex-col items-center justify-center gap-6 px-3 py-4 sm:px-6">
+    <div className="dark flex w-full flex-col items-center justify-center gap-6 px-3 py-8 sm:px-6">
       <CodeShowcase files={FILES} variant={variant} />
 
       <div
-        role="group"
+        role="radiogroup"
         aria-label="Code window chrome"
-        className="inline-flex items-center rounded-xl border border-line bg-tile p-1"
+        className="inline-flex items-center rounded-full bg-zinc-950 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_0_0_1px_rgba(255,255,255,0.08)]"
       >
         {(
           [
             { id: "window", label: "Window" },
             { id: "minimal", label: "Minimal" },
           ] as const
-        ).map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            onClick={() => setVariant(v.id)}
-            className={cn(
-              "cursor-pointer rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-              variant === v.id
-                ? "bg-surface text-ink ring-1 ring-line-2"
-                : "text-ink-3 hover:text-ink"
-            )}
-          >
-            {v.label}
-          </button>
-        ))}
+        ).map((v) => {
+          const active = variant === v.id;
+          return (
+            <button
+              key={v.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => setVariant(v.id)}
+              className={cn(
+                "relative cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-zinc-400",
+                active ? "text-zinc-950" : "text-zinc-400 hover:text-zinc-200"
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="code-showcase-variant"
+                  transition={{ type: "spring", bounce: 0.2, visualDuration: 0.3 }}
+                  className="absolute inset-0 rounded-full bg-zinc-100"
+                />
+              )}
+              <span className="relative">{v.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
