@@ -1,0 +1,17 @@
+{
+  "name": "dynamic-toolbar",
+  "title": "Dynamic Toolbar",
+  "category": "Navigation",
+  "order": 61,
+  "description": "Spring-animated floating toolbar that expands seamlessly from a compact action pill into a live search bar with outside-click dismissal.",
+  "blurb": "Compact floating toolbar that springs smoothly into a search bar.",
+  "note": "open search, type to filter, use ↑ ↓ and Enter; Esc collapses",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "dynamic-toolbar.tsx"
+  ],
+  "demo": "demo.tsx"
+}
