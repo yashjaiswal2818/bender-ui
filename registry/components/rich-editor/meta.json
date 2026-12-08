@@ -1,0 +1,17 @@
+{
+  "name": "rich-editor",
+  "title": "Rich Editor",
+  "category": "Controls",
+  "order": 56,
+  "description": "Workspace note editor with a floating glass formatting toolbar, multi-tone highlight swatches, callout toggle, and live word telemetry.",
+  "blurb": "Floating-toolbar note editor with live highlights and word count.",
+  "note": "toggle bold, italic, code, callout, or highlight swatches and edit the text",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "rich-editor.tsx"
+  ],
+  "demo": "demo.tsx"
+}
