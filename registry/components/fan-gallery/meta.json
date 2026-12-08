@@ -1,0 +1,17 @@
+{
+  "name": "fan-gallery",
+  "title": "Fan Gallery",
+  "category": "Sections",
+  "order": 57,
+  "description": "Spring-fanned photo deck with matte frames: hover parts the fan, the focused card lifts and reveals its caption, and arrow keys step through.",
+  "blurb": "Spring-fanned matte photo deck with hover-parting and keyboard navigation.",
+  "note": "hover to part the fan, click a card or use \u2190 \u2192 to bring it forward",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "fan-gallery.tsx"
+  ],
+  "demo": "demo.tsx"
+}
