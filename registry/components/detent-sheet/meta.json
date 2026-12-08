@@ -1,0 +1,17 @@
+{
+  "name": "detent-sheet",
+  "title": "Detent Sheet",
+  "category": "Navigation",
+  "order": 65,
+  "description": "iOS-style bottom sheet that snaps between peek, half and full detents using flick velocity, rubber-bands past its limits, hands off to inner scrolling at full height and scales the page behind it back as it rises.",
+  "blurb": "Bottom sheet with velocity-aware detents and a receding backdrop.",
+  "note": "drag or flick the sheet between peek, half and full; tap a map pin",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "detent-sheet.tsx"
+  ],
+  "demo": "demo.tsx"
+}
