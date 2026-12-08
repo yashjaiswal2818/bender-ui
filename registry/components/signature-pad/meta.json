@@ -1,0 +1,17 @@
+{
+  "name": "signature-pad",
+  "title": "Signature Pad",
+  "category": "Controls",
+  "order": 54,
+  "description": "Smooth Bezier ink canvas with selectable ink colors, nib widths, undo/clear controls, and a verified signature stamp.",
+  "blurb": "Bezier calligraphy signature canvas with ink swatches and verification.",
+  "note": "sign on the paper: speed thins the line; pick an ink and nib, then adopt & sign",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "signature-pad.tsx"
+  ],
+  "demo": "demo.tsx"
+}
