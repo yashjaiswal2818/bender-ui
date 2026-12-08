@@ -1,0 +1,17 @@
+{
+  "name": "morphing-dialog",
+  "title": "Morphing Dialog",
+  "category": "Sections",
+  "order": 59,
+  "description": "Shared-layout card-to-modal dialog that springs seamlessly from trigger card to expanded detail view with backdrop blur and Escape dismissal.",
+  "blurb": "Shared-layout card that morphs smoothly into a full detail modal.",
+  "note": "click the card to morph it into the full modal, press Esc to close",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "morphing-dialog.tsx"
+  ],
+  "demo": "demo.tsx"
+}
