@@ -1,0 +1,17 @@
+{
+  "name": "spring-cursor",
+  "title": "Spring Cursor",
+  "category": "Controls",
+  "order": 63,
+  "description": "Contextual spring-physics custom cursor that scopes to any parent surface and morphs into a tactile badge or preview on hover.",
+  "blurb": "Contextual spring cursor pill scoped to any interactive surface.",
+  "note": "hover the tiles: the cursor morphs between View, Play and a resting dot",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "spring-cursor.tsx"
+  ],
+  "demo": "demo.tsx"
+}
