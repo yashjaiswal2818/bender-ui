@@ -1,0 +1,122 @@
+"use client";
+
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { cn } from "@/lib/utils";
+import { RotaryDial } from "./rotary-dial";
+
+const MODES = ["Bake", "Fan", "Grill"] as const;
+
+function Screw({ className }: { className: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "absolute h-2.5 w-2.5 rounded-full bg-[radial-gradient(circle_at_35%_30%,#71717a,#27272a)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.8),0_1px_0_rgba(255,255,255,0.06)]",
+        className
+      )}
+    >
+      <span className="absolute left-1/2 top-1/2 h-px w-[70%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-black/70" />
+    </span>
+  );
+}
+
+export default function RotaryDialDemo() {
+  const [temp, setTemp] = useState(180);
+  const [timer, setTimer] = useState(25);
+  const [mode, setMode] = useState<(typeof MODES)[number]>("Fan");
+
+  return (
+    <div className="dark flex w-full items-center justify-center px-4 py-10">
+      <div className="relative w-full max-w-[560px] rounded-[26px] bg-[linear-gradient(180deg,#19191c,#0e0e10)] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),inset_0_-1px_0_rgba(0,0,0,0.6),0_0_0_1px_rgba(0,0,0,0.7),0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+        <Screw className="left-3 top-3" />
+        <Screw className="right-3 top-3" />
+        <Screw className="bottom-3 left-3" />
+        <Screw className="bottom-3 right-3" />
+
+        {/* LCD */}
+        <div className="mx-auto mb-2 flex max-w-[400px] items-center justify-between rounded-[12px] bg-[#0a0705] px-4 py-3 shadow-[inset_0_2px_6px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.05)]">
+          <div className="flex items-baseline gap-1 font-mono text-[28px] font-semibold tabular-nums leading-none text-orange-300 [text-shadow:0_0_14px_rgba(251,146,60,0.55)]">
+            {temp}
+            <span className="text-[13px] text-orange-300/70">°C</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex gap-1" role="radiogroup" aria-label="Mode">
+              {MODES.map((m) => {
+                const active = m === mode;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setMode(m)}
+                    className={cn(
+                      "relative cursor-pointer rounded-[5px] px-1.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-1 focus-visible:outline-orange-300",
+                      active ? "text-[#0a0705]" : "text-orange-300/40 hover:text-orange-300/70"
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="dial-mode"
+                        transition={{ type: "spring", bounce: 0.2, visualDuration: 0.3 }}
+                        className="absolute inset-0 rounded-[5px] bg-orange-300 shadow-[0_0_10px_rgba(251,146,60,0.6)]"
+                      />
+                    )}
+                    <span className="relative">{m}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={timer === 0 ? "off" : "on"}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-orange-300/60"
+              >
+                {timer === 0 ? "No timer" : "Ready at 19:" + String(10 + timer).padStart(2, "0").slice(-2)}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <div className="font-mono text-[28px] font-semibold tabular-nums leading-none text-sky-300 [text-shadow:0_0_14px_rgba(125,211,252,0.5)]">
+            {String(Math.floor(timer / 60)).padStart(1, "0")}:{String(timer % 60).padStart(2, "0")}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-end justify-center gap-6 sm:gap-10">
+          <div className="flex flex-col items-center">
+          <RotaryDial
+            label="Temperature"
+            min={50}
+            max={250}
+            step={5}
+            value={temp}
+            onChange={setTemp}
+            format={(v) => `${v}°`}
+            size={230}
+            showValue={false}
+          />
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-zinc-500">Temperature</span>
+          </div>
+          <div className="flex flex-col items-center">
+          <RotaryDial
+            label="Timer"
+            min={0}
+            max={90}
+            step={1}
+            value={timer}
+            onChange={setTimer}
+            format={(v) => `${v} min`}
+            accent="#7dd3fc"
+            size={170}
+            showValue={false}
+          />
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-zinc-500">Timer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

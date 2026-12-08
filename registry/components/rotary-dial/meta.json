@@ -1,0 +1,16 @@
+{
+  "name": "rotary-dial",
+  "title": "Rotary Dial",
+  "category": "Controls",
+  "order": 64,
+  "description": "Machined rotary knob with a knurled skirt, fixed brushed-metal highlights, an LED value ring, detent clicks, flick momentum and rubber-band end stops. A real slider for keyboards and screen readers.",
+  "blurb": "Machined knob with detent clicks, flick momentum and an LED ring.",
+  "note": "turn a knob in a circle or flick it to spin; wheel and arrow keys work too",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "rotary-dial.tsx"
+  ],
+  "demo": "demo.tsx"
+}
