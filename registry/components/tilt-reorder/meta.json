@@ -1,0 +1,17 @@
+{
+  "name": "tilt-reorder",
+  "title": "Tilt Reorder",
+  "category": "Feedback & Data",
+  "order": 67,
+  "description": "Drag-to-reorder list where the held card lifts, tilts with the speed of your hand and squashes slightly on drop while its neighbours part on springs. Fully keyboard-operable with live announcements.",
+  "blurb": "Reorderable cards that lift, tilt with drag velocity and settle on drop.",
+  "note": "drag a card up or down and shake it sideways; or focus a grip and use Space + arrows",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "tilt-reorder.tsx"
+  ],
+  "demo": "demo.tsx"
+}
