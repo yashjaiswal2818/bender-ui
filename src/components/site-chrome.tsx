@@ -9,7 +9,8 @@ import type { ReactNode } from 'react';
  */
 export function SiteChrome({ header, footer, children }: { header: ReactNode; footer: ReactNode; children: ReactNode }) {
   const path = usePathname();
-  const home = path === '/';
+  // The home page and the recording stage (/reel) draw their own screen.
+  const home = path === '/' || path === '/reel';
   const night = path === '/components' || path.startsWith('/components/');
   return (
     <div className={`flex min-h-dvh flex-1 flex-col bg-bg text-ink ${night ? 'night' : ''}`}>
