@@ -5,7 +5,7 @@
   "order": 16,
   "description": "Responsive site header that morphs between a full-width bar and a floating glass pill with gliding active links and a mobile drawer.",
   "blurb": "Responsive header morphing between full bar and floating pill.",
-  "note": "click links to glide the active pill, or switch variants below",
+  "note": "scroll the mini page to condense the bar into a pill; hover and click links",
   "dependencies": [
     "motion",
     "lucide-react"

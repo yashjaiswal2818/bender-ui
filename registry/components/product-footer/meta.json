@@ -7,6 +7,7 @@
   "blurb": "Editorial product footer with newsletter signup and status indicator.",
   "note": "switch between Columns and Compact layouts or test the newsletter bar",
   "dependencies": [
+    "motion",
     "lucide-react"
   ],
   "files": [
