@@ -1,0 +1,17 @@
+{
+  "name": "date-range-picker",
+  "title": "Date Range Picker",
+  "category": "Controls",
+  "order": 81,
+  "description": "A two-month range picker for analytics and bookings. Presets on the left, a band that previews the range as you hover toward the end date, months that slide in the direction you move, and a day count before you apply. Full keyboard support with arrows, Page Up/Down and Escape; no date library.",
+  "blurb": "Two-month range picker with presets, hover preview and keyboard control.",
+  "note": "click a start day, hover toward an end day, then Apply; presets on the left",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "date-range-picker.tsx"
+  ],
+  "demo": "demo.tsx"
+}
