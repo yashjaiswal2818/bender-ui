@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-71 components in four groups. Each name links to its live page.
+74 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -32,7 +32,8 @@ Live at **https://ui.benderai.app**.
 | [Border Trail](https://ui.benderai.app/components/border-trail) | Restrained edge-glint beam gliding along any rounded card border. |
 | [Spring Cursor](https://ui.benderai.app/components/spring-cursor) | Contextual spring cursor pill scoped to any interactive surface. |
 | [Rotary Dial](https://ui.benderai.app/components/rotary-dial) | Machined knob with detent clicks, flick momentum and an LED ring. |
-| [Contact Form](https://ui.benderai.app/components/contact-form) · **New** | Contact form with floating labels, kind validation and a send-to-sent finish. |
+| [Contact Form](https://ui.benderai.app/components/contact-form) | Contact form with floating labels, kind validation and a send-to-sent finish. |
+| [Variant Picker](https://ui.benderai.app/components/variant-picker) · **New** | Product colour picker that washes the stage and slides the product in. |
 
 ### Navigation
 
@@ -76,9 +77,10 @@ Live at **https://ui.benderai.app**.
 | [Feature Tabs](https://ui.benderai.app/components/feature-tabs) | Auto-advancing feature tabs with a progress line and a blur cross-fade preview. |
 | [Testimonial Wall](https://ui.benderai.app/components/testimonial-wall) | Drifting columns of testimonials that ease to a stop on hover. |
 | [Scroll Reveal Text](https://ui.benderai.app/components/scroll-reveal-text) | Words light up one by one as the paragraph scrolls into view. |
-| [Dotted Globe](https://ui.benderai.app/components/dotted-globe) · **New** | Draggable dotted globe with pulsing markers and arcs that carry a light. |
-| [Pointer Grid](https://ui.benderai.app/components/pointer-grid) · **New** | Dot-grid background that parts around the cursor and ripples on click. |
-| [Logo Grid](https://ui.benderai.app/components/logo-grid) · **New** | Customer logo grid where cells swap one at a time with a blur-slide. |
+| [Dotted Globe](https://ui.benderai.app/components/dotted-globe) | Draggable dotted globe with pulsing markers and arcs that carry a light. |
+| [Pointer Grid](https://ui.benderai.app/components/pointer-grid) | Dot-grid background that parts around the cursor and ripples on click. |
+| [Logo Grid](https://ui.benderai.app/components/logo-grid) | Customer logo grid where cells swap one at a time with a blur-slide. |
+| [Mesh Gradient](https://ui.benderai.app/components/mesh-gradient) · **New** | Drifting colour fields with tuned palettes, cursor lean and film grain. |
 
 ### Feedback & Data
 
@@ -97,7 +99,8 @@ Live at **https://ui.benderai.app**.
 | [Swipe Actions](https://ui.benderai.app/components/swipe-actions) | Swipe-to-reveal rows with a full-swipe commit and undo. |
 | [Tilt Reorder](https://ui.benderai.app/components/tilt-reorder) | Reorderable cards that lift, tilt with drag velocity and settle on drop. |
 | [Cookie Consent](https://ui.benderai.app/components/cookie-consent) | Cookie banner that expands into per-category switches and remembers the choice. |
-| [Terminal](https://ui.benderai.app/components/terminal) · **New** | Self-typing terminal with spinners, coloured output, copy and replay. |
+| [Terminal](https://ui.benderai.app/components/terminal) | Self-typing terminal with spinners, coloured output, copy and replay. |
+| [Area Chart](https://ui.benderai.app/components/area-chart) · **New** | Smooth colourful area chart with scrub tooltip and animated legend toggles. |
 
 ## Add a component to your project
 
