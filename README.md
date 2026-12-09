@@ -17,7 +17,6 @@ Live at **https://ui.benderai.app**.
 | [Status Button](https://ui.benderai.app/components/status-button) | Fluid-width async button morphing across idle, loading, success, and error. |
 | [Magnetic Button](https://ui.benderai.app/components/magnetic-button) | Dual-depth magnetic CTA button with spring inertia. |
 | [Slosh Slider](https://ui.benderai.app/components/slosh-slider) | Range slider with edge rubber-banding and velocity-tilted badge. |
-| [Magnetic Select](https://ui.benderai.app/components/magnetic-select) | Tactile tag selector that swells on press and nudges neighbors. |
 | [Filter Combobox](https://ui.benderai.app/components/filter-combobox) | Searchable multi-select filter combobox with animated tag chips. |
 | [Confirm Dialog](https://ui.benderai.app/components/confirm-dialog) | Destructive confirm modal with type-to-unlock phrase safeguard. |
 | [OTP Input](https://ui.benderai.app/components/otp-input) | Segmented verification code input with gliding spring focus ring. |
@@ -33,6 +32,7 @@ Live at **https://ui.benderai.app**.
 | [Border Trail](https://ui.benderai.app/components/border-trail) | Restrained edge-glint beam gliding along any rounded card border. |
 | [Spring Cursor](https://ui.benderai.app/components/spring-cursor) | Contextual spring cursor pill scoped to any interactive surface. |
 | [Rotary Dial](https://ui.benderai.app/components/rotary-dial) | Machined knob with detent clicks, flick momentum and an LED ring. |
+| [Contact Form](https://ui.benderai.app/components/contact-form) · **New** | Contact form with floating labels, kind validation and a send-to-sent finish. |
 
 ### Navigation
 
@@ -41,7 +41,6 @@ Live at **https://ui.benderai.app**.
 | [Floating Navbar](https://ui.benderai.app/components/floating-navbar) | Responsive header morphing between full bar and floating pill. |
 | [Command Palette](https://ui.benderai.app/components/command-palette) | Keyboard-first command menu with gliding highlight and ⌘K trigger. |
 | [Radial Menu](https://ui.benderai.app/components/radial-menu) | Circular pop-out action menu with polar spring bloom. |
-| [Expandable Toolbar](https://ui.benderai.app/components/expandable-toolbar) | Floating toolbar that expands contextual trays inline above the bar. |
 | [Step Pager](https://ui.benderai.app/components/step-pager) | Multi-step setup wizard with morphing pills and directional slides. |
 | [Elastic Tabs](https://ui.benderai.app/components/elastic-tabs) | Segmented tab bar with ghost hover pill and spring indicator. |
 | [Magnetic Dock](https://ui.benderai.app/components/magnetic-dock) | Floating dock with proximity magnification and spring lift. |
@@ -67,7 +66,6 @@ Live at **https://ui.benderai.app**.
 | [Card Swap](https://ui.benderai.app/components/card-swap) | Flingable 3D card deck that cycles front cards to the back. |
 | [Compare Slider](https://ui.benderai.app/components/compare-slider) | Before-and-after split comparison slider with spring clip-path drag. |
 | [Folder Preview](https://ui.benderai.app/components/folder-preview) | Layered folder pocket that fans out selectable file sheets on hover. |
-| [Avatar Stack](https://ui.benderai.app/components/avatar-stack) | Overlapping avatar rail that fans out with tilted spring tooltips. |
 | [Lift Pricing](https://ui.benderai.app/components/lift-pricing) | Pricing plans that lift open to show what's inside. |
 | [Stir Features](https://ui.benderai.app/components/stir-features) | Feature cards that are small working products. |
 | [Rise Testimonials](https://ui.benderai.app/components/rise-testimonials) | Quotes that open into the story behind them. |
@@ -75,9 +73,12 @@ Live at **https://ui.benderai.app**.
 | [Week Planner](https://ui.benderai.app/components/week-planner) | Color-coded workspace week calendar with live time line and inspector. |
 | [Fan Gallery](https://ui.benderai.app/components/fan-gallery) | Spring-fanned matte photo deck with hover-parting and keyboard navigation. |
 | [Morphing Dialog](https://ui.benderai.app/components/morphing-dialog) | Shared-layout card that morphs smoothly into a full detail modal. |
-| [Feature Tabs](https://ui.benderai.app/components/feature-tabs) · **New** | Auto-advancing feature tabs with a progress line and a blur cross-fade preview. |
-| [Testimonial Wall](https://ui.benderai.app/components/testimonial-wall) · **New** | Drifting columns of testimonials that ease to a stop on hover. |
-| [Scroll Reveal Text](https://ui.benderai.app/components/scroll-reveal-text) · **New** | Words light up one by one as the paragraph scrolls into view. |
+| [Feature Tabs](https://ui.benderai.app/components/feature-tabs) | Auto-advancing feature tabs with a progress line and a blur cross-fade preview. |
+| [Testimonial Wall](https://ui.benderai.app/components/testimonial-wall) | Drifting columns of testimonials that ease to a stop on hover. |
+| [Scroll Reveal Text](https://ui.benderai.app/components/scroll-reveal-text) | Words light up one by one as the paragraph scrolls into view. |
+| [Dotted Globe](https://ui.benderai.app/components/dotted-globe) · **New** | Draggable dotted globe with pulsing markers and arcs that carry a light. |
+| [Pointer Grid](https://ui.benderai.app/components/pointer-grid) · **New** | Dot-grid background that parts around the cursor and ripples on click. |
+| [Logo Grid](https://ui.benderai.app/components/logo-grid) · **New** | Customer logo grid where cells swap one at a time with a blur-slide. |
 
 ### Feedback & Data
 
@@ -88,8 +89,6 @@ Live at **https://ui.benderai.app**.
 | [Inbox Popover](https://ui.benderai.app/components/inbox-popover) | Header notification center with All/Unread tabs and animated archive. |
 | [Toast Stack](https://ui.benderai.app/components/toast-stack) | Expandable depth-stacked notifications that fan out on hover. |
 | [Scrub Ruler](https://ui.benderai.app/components/scrub-ruler) | Precision horizontal tick-mark dial with mechanical watch detents. |
-| [Copy Snippet](https://ui.benderai.app/components/copy-snippet) | Tabbed CLI command and secret key bar with one-click copy. |
-| [Reel Text](https://ui.benderai.app/components/reel-text) | Mechanical slot-reel typography that spins and locks letter by letter. |
 | [Number Ticker](https://ui.benderai.app/components/number-ticker) | Mechanical per-digit odometer with spring-rolling numeral columns. |
 | [Tally Morph](https://ui.benderai.app/components/tally-morph) | A zero-reflow spatial morph between fixed-order columns and a ranked ledger. |
 | [Sky Orb](https://ui.benderai.app/components/sky-orb) | A living optical micro-sky porthole and team timezone presence orb. |
@@ -97,7 +96,8 @@ Live at **https://ui.benderai.app**.
 | [Activity Heatmap](https://ui.benderai.app/components/activity-heatmap) | 16-week telemetry heatmap with four chromatic palettes and streak stats. |
 | [Swipe Actions](https://ui.benderai.app/components/swipe-actions) | Swipe-to-reveal rows with a full-swipe commit and undo. |
 | [Tilt Reorder](https://ui.benderai.app/components/tilt-reorder) | Reorderable cards that lift, tilt with drag velocity and settle on drop. |
-| [Cookie Consent](https://ui.benderai.app/components/cookie-consent) · **New** | Cookie banner that expands into per-category switches and remembers the choice. |
+| [Cookie Consent](https://ui.benderai.app/components/cookie-consent) | Cookie banner that expands into per-category switches and remembers the choice. |
+| [Terminal](https://ui.benderai.app/components/terminal) · **New** | Self-typing terminal with spinners, coloured output, copy and replay. |
 
 ## Add a component to your project
 
