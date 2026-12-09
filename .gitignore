@@ -19,6 +19,13 @@ npm-debug.log*
 /public/r/
 /src/generated/
 
-# local design-review screenshots
-/.impeccable/review/
-/.impeccable/mocks/
+# local AI / design-tool context (regenerated locally, not part of the library)
+/.claude/
+/.impeccable/
+/AGENTS.md
+/CLAUDE.md
+/PRODUCT.md
+
+# private launch-video recording stage
+/src/app/reel/
+/src/components/reel/
