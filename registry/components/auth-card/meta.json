@@ -1,0 +1,17 @@
+{
+  "name": "auth-card",
+  "title": "Auth Card",
+  "category": "Controls",
+  "order": 83,
+  "description": "Sign in and sign up in one card: a sliding tab between modes, social buttons, a password field with show and hide, a strength meter on sign-up, and a magic-link path that ends on a calm Check your inbox state with a resend countdown. Errors are written for people, and a failed submit keeps everything typed.",
+  "blurb": "Sign-in and sign-up card with social buttons, strength meter and magic link.",
+  "note": "switch tabs, try a wrong password, or choose Email me a sign-in link instead",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "auth-card.tsx"
+  ],
+  "demo": "demo.tsx"
+}
