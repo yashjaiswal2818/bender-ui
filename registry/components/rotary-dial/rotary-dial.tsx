@@ -124,6 +124,7 @@ export function RotaryDial({
     });
   }, []);
   const drag = useRef<{ prev: number; raw: number; samples: { a: number; t: number }[] } | null>(null);
+  const [pressed, setPressed] = useState(false);
 
   // Controlled updates from outside.
   useEffect(() => {
@@ -161,6 +162,7 @@ export function RotaryDial({
     (e.currentTarget as HTMLElement).focus({ preventScroll: true });
     angle.stop();
     busy.current = true;
+    setPressed(true);
     const a = pointerAngle(e);
     drag.current = { prev: a, raw: angle.get(), samples: [{ a: angle.get(), t: performance.now() }] };
   };
@@ -191,6 +193,7 @@ export function RotaryDial({
     const d = drag.current;
     if (!d) return;
     drag.current = null;
+    setPressed(false);
     const s = d.samples;
     // Held still before letting go: no throw.
     if (performance.now() - s[s.length - 1].t > 80) s.splice(0, s.length - 1);
@@ -271,7 +274,7 @@ export function RotaryDial({
   const lit = Math.round(((val - min) / (max - min)) * (LEDS - 1));
   const shadow = useTransform(
     angle,
-    (a) => `${-Math.cos(((a - 90) * Math.PI) / 180) * 2}px 10px 18px -4px rgba(0,0,0,0.9), 0 2px 3px rgba(0,0,0,0.6)`
+    (a) => `${(-Math.cos(((a - 90) * Math.PI) / 180) * 2).toFixed(2)}px 10px 18px -4px rgba(0,0,0,0.9), 0 2px 3px rgba(0,0,0,0.6)`
   );
 
   return (
@@ -281,8 +284,9 @@ export function RotaryDial({
         <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0" aria-hidden="true">
           {Array.from({ length: LEDS }).map((_, i) => {
             const a = ((START + (i / (LEDS - 1)) * SWEEP - 90) * Math.PI) / 180;
-            const cx = size / 2 + Math.cos(a) * ledR;
-            const cy = size / 2 + Math.sin(a) * ledR;
+            // Rounded so server and browser trig agree to the digit (avoids hydration mismatches).
+            const cx = Math.round((size / 2 + Math.cos(a) * ledR) * 100) / 100;
+            const cy = Math.round((size / 2 + Math.sin(a) * ledR) * 100) / 100;
             const on = i <= lit;
             const head = i === lit;
             return (
@@ -334,7 +338,13 @@ export function RotaryDial({
             style={{ boxShadow: shadow }}
           />
           {/* Rotating body: knurled skirt + indicator */}
-          <motion.div aria-hidden="true" className="absolute inset-0 rounded-full" style={{ rotate: angle }}>
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full"
+            style={{ rotate: angle }}
+            animate={{ scale: pressed && !reduce ? 0.975 : 1 }}
+            transition={{ type: "spring", stiffness: 600, damping: 30 }}
+          >
             <div
               className="absolute inset-0 rounded-full"
               style={{
@@ -345,9 +355,11 @@ export function RotaryDial({
             <div className="absolute inset-[7%] rounded-full bg-[#1c1c1f] shadow-[0_0_0_1px_rgba(0,0,0,0.7)]" />
           </motion.div>
           {/* Static brushed-metal cap: highlights stay put while the knob turns, like real light */}
-          <div
+          <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[16%] rounded-full"
+            animate={{ scale: pressed && !reduce ? 0.97 : 1 }}
+            transition={{ type: "spring", stiffness: 600, damping: 30 }}
             style={{
               background:
                 "conic-gradient(from 210deg, #52525b, #a1a1aa 12%, #3f3f46 25%, #71717a 38%, #27272a 50%, #a1a1aa 62%, #3f3f46 75%, #d4d4d8 88%, #52525b)",
@@ -357,9 +369,15 @@ export function RotaryDial({
           >
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.35),transparent_55%)] opacity-70" />
             <div className="absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.04)_0_1px,transparent_1px_3px)]" />
-          </div>
+          </motion.div>
           {/* Indicator: a recessed LED pip riding on the cap */}
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-[16%] rounded-full" style={{ rotate: angle }}>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[16%] rounded-full"
+            style={{ rotate: angle }}
+            animate={{ scale: pressed && !reduce ? 0.97 : 1 }}
+            transition={{ type: "spring", stiffness: 600, damping: 30 }}
+          >
             <span
               className="absolute left-1/2 top-[9%] h-[11%] w-[11%] min-h-[6px] min-w-[6px] -translate-x-1/2 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.9)] bg-[#0a0a0b]"
             >

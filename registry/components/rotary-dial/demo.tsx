@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Play, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RotaryDial } from "./rotary-dial";
 
@@ -25,6 +26,17 @@ export default function RotaryDialDemo() {
   const [temp, setTemp] = useState(180);
   const [timer, setTimer] = useState(25);
   const [mode, setMode] = useState<(typeof MODES)[number]>("Fan");
+  const [running, setRunning] = useState(false);
+
+  // Demo clock: one minute per second, so the timer knob visibly winds itself back.
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => setTimer((t) => Math.max(0, t - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [running]);
+  useEffect(() => {
+    if (running && timer === 0) setRunning(false);
+  }, [running, timer]);
 
   return (
     <div className="dark flex w-full items-center justify-center px-4 py-10">
@@ -70,18 +82,20 @@ export default function RotaryDialDemo() {
             </div>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
-                key={timer === 0 ? "off" : "on"}
+                key={running ? "run" : timer === 0 ? "off" : "on"}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-orange-300/60"
               >
-                {timer === 0 ? "No timer" : "Ready at 19:" + String(10 + timer).padStart(2, "0").slice(-2)}
+                {running ? `${mode} · cooking` : timer === 0 ? "No timer" : `Ready at ${19 + Math.floor((10 + timer) / 60)}:${String((10 + timer) % 60).padStart(2, "0")}`}
               </motion.span>
             </AnimatePresence>
           </div>
           <div className="font-mono text-[28px] font-semibold tabular-nums leading-none text-sky-300 [text-shadow:0_0_14px_rgba(125,211,252,0.5)]">
-            {String(Math.floor(timer / 60)).padStart(1, "0")}:{String(timer % 60).padStart(2, "0")}
+            {Math.floor(timer / 60)}
+            <span className={cn(running && "animate-pulse")}>:</span>
+            {String(timer % 60).padStart(2, "0")}
           </div>
         </div>
 
@@ -115,6 +129,26 @@ export default function RotaryDialDemo() {
           />
           <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-zinc-500">Timer</span>
           </div>
+        </div>
+
+        <div className="mt-5 flex justify-center">
+          <motion.button
+            type="button"
+            disabled={timer === 0 && !running}
+            onClick={() => setRunning((r) => !r)}
+            whileTap={{ scale: 0.96 }}
+            className={cn(
+              "inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+              "shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_0_1px_rgba(0,0,0,0.7),0_4px_10px_-2px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300",
+              running ? "bg-[#1f1410] text-orange-300" : "bg-[#1c1c1f] text-zinc-200 hover:text-white"
+            )}
+          >
+            <span
+              className={cn("h-1.5 w-1.5 rounded-full transition-colors", running ? "bg-orange-400 shadow-[0_0_8px_2px_rgba(251,146,60,0.7)]" : "bg-zinc-600")}
+            />
+            {running ? <Square className="h-3 w-3 fill-current" /> : <Play className="h-3 w-3 fill-current" />}
+            {running ? "Stop" : "Start"}
+          </motion.button>
         </div>
       </div>
     </div>
