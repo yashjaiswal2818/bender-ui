@@ -1,0 +1,16 @@
+{
+  "name": "scroll-reveal-text",
+  "title": "Scroll Reveal Text",
+  "category": "Sections",
+  "order": 70,
+  "description": "Mission-statement text that lights up word by word as it scrolls through the viewport, with a soft three-word edge, an optional un-blur, and accent colour on the words you choose. Tracks the page or any scroll container, and shows plain text for reduced motion.",
+  "blurb": "Words light up one by one as the paragraph scrolls into view.",
+  "note": "scroll inside the window and watch the paragraph light up",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "scroll-reveal-text.tsx"
+  ],
+  "demo": "demo.tsx"
+}
