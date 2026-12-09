@@ -1,0 +1,17 @@
+{
+  "name": "versus-table",
+  "title": "Versus Table",
+  "category": "Sections",
+  "order": 87,
+  "description": "An honest us-versus-them comparison for landing pages. Your column is highlighted and marked Recommended; switch competitor and their cells re-settle one by one. Ticks, crosses, Limited and short text values, collapsible groups, coverage bars that slide to the new score, and a call to action under your column.",
+  "blurb": "Us-vs-them comparison with competitor switcher, groups and coverage bars.",
+  "note": "switch competitors at the top right and collapse a group",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "versus-table.tsx"
+  ],
+  "demo": "demo.tsx"
+}
