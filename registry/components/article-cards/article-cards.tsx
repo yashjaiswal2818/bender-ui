@@ -55,23 +55,38 @@ function Cover({ src, alt, className }: { src: string; alt: string; className?: 
   );
 }
 
-function Meta({ a }: { a: Article }) {
+function Avatar({ a }: { a: Article }) {
+  return a.author.avatar ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={a.author.avatar} alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" />
+  ) : (
+    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-200 text-[9.5px] font-bold text-stone-600 dark:bg-stone-700 dark:text-stone-300">
+      {a.author.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+    </span>
+  );
+}
+
+/** Author on the left, read time on the right: one line at any card width. */
+function Byline({ a }: { a: Article }) {
   return (
-    <div className="flex items-center gap-2 text-[12px] text-stone-500">
-      {a.author.avatar ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={a.author.avatar} alt="" className="h-5 w-5 rounded-full object-cover" />
-      ) : (
-        <span className="grid h-5 w-5 place-items-center rounded-full bg-stone-200 text-[9px] font-bold text-stone-600 dark:bg-stone-700 dark:text-stone-300">
-          {a.author.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
-        </span>
-      )}
-      <span className="font-medium text-stone-700 dark:text-stone-300">{a.author.name}</span>
-      <span aria-hidden="true">·</span>
-      <time>{a.date}</time>
-      <span aria-hidden="true">·</span>
-      <span>{a.minutes} min read</span>
+    <div className="flex items-center justify-between gap-3 text-[12.5px]">
+      <span className="flex min-w-0 items-center gap-2">
+        <Avatar a={a} />
+        <span className="truncate font-medium text-stone-700 dark:text-stone-300">{a.author.name}</span>
+      </span>
+      <span className="shrink-0 whitespace-nowrap tabular-nums text-stone-500">{a.minutes} min read</span>
     </div>
+  );
+}
+
+/** Category in the accent, date beside it in a quieter tone. */
+function Kicker({ a, featured }: { a: Article; featured?: boolean }) {
+  return (
+    <p className="flex items-center gap-2 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.12em]">
+      <span className="text-[var(--accent)]">{featured ? `Featured · ${a.category}` : a.category}</span>
+      <span aria-hidden="true" className="h-[3px] w-[3px] rounded-full bg-stone-300 dark:bg-stone-600" />
+      <time className="font-medium normal-case tracking-normal text-stone-500">{a.date}</time>
+    </p>
   );
 }
 
@@ -124,14 +139,16 @@ export function ArticleCards({ articles, featuredId, filters = true, accent = "#
             >
               <Cover src={featured.cover} alt={featured.coverAlt ?? ""} className="aspect-[16/10] rounded-[18px]" />
               <div>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Featured · {featured.category}</p>
+                <Kicker a={featured} featured />
                 <h3 className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-stone-900 dark:text-stone-50">
                   <span className={titleLine}>{featured.title}</span>
                 </h3>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-stone-600 dark:text-stone-400">{featured.excerpt}</p>
-                <div className="mt-5 flex items-center justify-between">
-                  <Meta a={featured} />
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-stone-900 text-white transition-transform duration-300 group-hover:rotate-45 dark:bg-stone-100 dark:text-stone-900">
+                <div className="mt-6 flex items-center justify-between gap-4">
+                  <div className="min-w-0 flex-1">
+                    <Byline a={featured} />
+                  </div>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-stone-900 text-white transition-transform duration-300 group-hover:rotate-45 dark:bg-stone-100 dark:text-stone-900">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -150,16 +167,19 @@ export function ArticleCards({ articles, featuredId, filters = true, accent = "#
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
                 transition={spring}
+                className="flex"
               >
-                <a href={a.href ?? "#"} className="group block rounded-[16px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4">
+                <a href={a.href ?? "#"} className="group flex w-full flex-col rounded-[16px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4">
                   <Cover src={a.cover} alt={a.coverAlt ?? ""} className="aspect-[4/3] rounded-[16px]" />
-                  <p className="mt-4 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">{a.category}</p>
+                  <div className="mt-4">
+                    <Kicker a={a} />
+                  </div>
                   <h4 className="mt-2 text-[17px] font-semibold leading-snug tracking-[-0.02em] text-stone-900 dark:text-stone-50">
                     <span className={titleLine}>{a.title}</span>
                   </h4>
-                  <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-400">{a.excerpt}</p>
-                  <div className="mt-4">
-                    <Meta a={a} />
+                  <p className="mb-5 mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-stone-600 dark:text-stone-400">{a.excerpt}</p>
+                  <div className="mt-auto border-t border-stone-200/80 pt-3.5 dark:border-white/[0.07]">
+                    <Byline a={a} />
                   </div>
                 </a>
               </motion.li>
