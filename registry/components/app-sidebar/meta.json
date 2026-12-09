@@ -1,0 +1,17 @@
+{
+  "name": "app-sidebar",
+  "title": "App Sidebar",
+  "category": "Navigation",
+  "order": 82,
+  "description": "The left rail of a SaaS app: workspace switcher, grouped sections with a gliding active pill and accent bar, nested items that unfold, unread badges, a usage meter and the signed-in person. Collapses on a spring to an icon rail with tooltips. Warm neutrals, one brand colour, full dark styles.",
+  "blurb": "Collapsible app sidebar with workspace switcher, nested items and usage meter.",
+  "note": "switch workspaces, open Projects, then collapse it with the button at the bottom",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "app-sidebar.tsx"
+  ],
+  "demo": "demo.tsx"
+}
