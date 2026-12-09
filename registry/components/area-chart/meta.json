@@ -1,0 +1,16 @@
+{
+  "name": "area-chart",
+  "title": "Area Chart",
+  "category": "Feedback & Data",
+  "order": 79,
+  "description": "A smooth, colourful area chart for dashboards and pricing pages. Monotone curves never overshoot the data, the plot reveals left to right when it scrolls in, a scrub line with springy dots and a tooltip follows the pointer or arrow keys, and legend toggles flatten a series while the scale re-fits. Stacked or overlapping.",
+  "blurb": "Smooth colourful area chart with scrub tooltip and animated legend toggles.",
+  "note": "move across the chart or use the arrow keys; toggle plans in the legend",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "area-chart.tsx"
+  ],
+  "demo": "demo.tsx"
+}
