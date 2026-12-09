@@ -1,0 +1,16 @@
+{
+  "name": "pointer-grid",
+  "title": "Pointer Grid",
+  "category": "Sections",
+  "order": 73,
+  "description": "A dot-grid background for heroes and CTAs. Dots part around the cursor on springs and warm to your accent colour, a click sends a ripple through the field, and the edges fade out. Canvas-drawn, sleeps when idle or off screen, and stays still for reduced motion.",
+  "blurb": "Dot-grid background that parts around the cursor and ripples on click.",
+  "note": "move the cursor over the grid, then click anywhere to send a ripple",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "pointer-grid.tsx"
+  ],
+  "demo": "demo.tsx"
+}
