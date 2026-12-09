@@ -28,6 +28,8 @@ export interface SwipeRowProps {
   actionWidth?: number;
   /** Fraction of the row width past which a full swipe commits */
   commitAt?: number;
+  /** Peek the actions once when the row first scrolls into view, to teach the gesture */
+  hint?: boolean;
   /** Additional classes for the sliding surface */
   className?: string;
 }
@@ -44,15 +46,20 @@ function ActionTray({
   side,
   width,
   committing,
+  actionWidth,
   onPress,
 }: {
   actions: SwipeAction[];
   side: "leading" | "trailing";
   width: MotionValue<number>;
   committing: boolean;
+  actionWidth: number;
   onPress: (a: SwipeAction) => void;
 }) {
   const n = actions.length;
+  // Labels fade and grow in as their slot opens, instead of sliding in already formed.
+  const reveal = useTransform(width, [actionWidth * 0.25, actionWidth * n * 0.85], [0, 1], { clamp: true });
+  const contentScale = useTransform(reveal, [0, 1], [0.6, 1]);
   // Outermost action sits against the screen edge.
   const ordered = side === "trailing" ? [...actions].reverse() : actions;
   return (
@@ -78,13 +85,15 @@ function ActionTray({
             )}
             style={{ background: a.color }}
           >
-            <motion.span
-              className="flex flex-col items-center gap-1"
-              animate={{ scale: committing && primary ? 1.12 : 1 }}
-              transition={{ type: "spring", stiffness: 700, damping: 18 }}
-            >
-              <span className="grid h-5 w-5 place-items-center">{a.icon}</span>
-              <span className="whitespace-nowrap text-[10.5px] font-semibold tracking-[-0.01em]">{a.label}</span>
+            <motion.span className="flex" style={{ opacity: reveal, scale: contentScale }}>
+              <motion.span
+                className="flex flex-col items-center gap-1"
+                animate={{ scale: committing && primary ? 1.12 : 1 }}
+                transition={{ type: "spring", stiffness: 700, damping: 18 }}
+              >
+                <span className="grid h-5 w-5 place-items-center">{a.icon}</span>
+                <span className="whitespace-nowrap text-[10.5px] font-semibold tracking-[-0.01em]">{a.label}</span>
+              </motion.span>
             </motion.span>
           </motion.button>
         );
@@ -100,6 +109,7 @@ export function SwipeRow({
   onAction,
   actionWidth = 76,
   commitAt = 0.55,
+  hint = false,
   className,
 }: SwipeRowProps) {
   const reduce = Boolean(useReducedMotion());
@@ -126,6 +136,32 @@ export function SwipeRow({
     setCommitting(null);
     void snapTo(0);
   };
+
+  // One-time peek so people discover the gesture.
+  useEffect(() => {
+    if (!hint || reduce || !rootRef.current) return;
+    const side = trailing.length ? -1 : leading.length ? 1 : 0;
+    if (!side) return;
+    let cancelled = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        window.setTimeout(async () => {
+          if (cancelled || drag.current || x.get() !== 0) return;
+          await animate(x, side * actionWidth * 0.9, { type: "spring", stiffness: 300, damping: 26 });
+          await new Promise((r) => window.setTimeout(r, 380));
+          if (!cancelled && !drag.current) void animate(x, 0, { type: "spring", stiffness: 360, damping: 22 });
+        }, 650);
+      },
+      { threshold: 0.9 }
+    );
+    io.observe(rootRef.current);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only one row open at a time.
   useEffect(() => {
@@ -244,10 +280,10 @@ export function SwipeRow({
       }}
     >
       {leading.length > 0 && (
-        <ActionTray actions={leading} side="leading" width={leadWidth} committing={committing === "leading"} onPress={(a) => void fire(a, "leading")} />
+        <ActionTray actions={leading} side="leading" width={leadWidth} committing={committing === "leading"} actionWidth={actionWidth} onPress={(a) => void fire(a, "leading")} />
       )}
       {trailing.length > 0 && (
-        <ActionTray actions={trailing} side="trailing" width={trailWidth} committing={committing === "trailing"} onPress={(a) => void fire(a, "trailing")} />
+        <ActionTray actions={trailing} side="trailing" width={trailWidth} committing={committing === "trailing"} actionWidth={actionWidth} onPress={(a) => void fire(a, "trailing")} />
       )}
 
       <motion.div

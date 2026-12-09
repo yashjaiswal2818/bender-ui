@@ -68,9 +68,9 @@ export default function SwipeActionsDemo() {
           </button>
         </header>
 
-        <ul className="h-[408px] overflow-y-auto border-t border-white/[0.05] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="h-[408px] overflow-y-auto pb-12 border-t [mask-image:linear-gradient(to_bottom,#000_86%,transparent)] border-white/[0.05] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <AnimatePresence initial={false}>
-            {mails.map((m) => (
+            {mails.map((m, i) => (
               <motion.li
                 key={m.id}
                 layout
@@ -81,6 +81,7 @@ export default function SwipeActionsDemo() {
                 className="overflow-hidden border-b border-white/[0.05]"
               >
                 <SwipeRow
+                  hint={i === 0}
                   leading={[
                     {
                       id: "pin",
