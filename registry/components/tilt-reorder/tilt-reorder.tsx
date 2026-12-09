@@ -27,6 +27,8 @@ export interface TiltReorderProps<T> {
   renderItem: (item: T, state: { dragging: boolean; grabbed: boolean }) => ReactNode;
   /** Maximum tilt in degrees while dragging */
   maxTilt?: number;
+  /** Classes for each card surface. The lifted card gets `data-dragging`, so `data-[dragging]:bg-…` restyles it. */
+  cardClassName?: string;
   /** Additional classes for the list */
   className?: string;
 }
@@ -43,6 +45,7 @@ function TiltCard<T>({
   onDrop,
   onCancel,
   maxTilt,
+  cardClassName,
   children,
 }: {
   item: T;
@@ -56,6 +59,7 @@ function TiltCard<T>({
   onDrop: () => void;
   onCancel: () => void;
   maxTilt: number;
+  cardClassName?: string;
   children: (dragging: boolean) => ReactNode;
 }) {
   const reduce = Boolean(useReducedMotion());
@@ -95,12 +99,14 @@ function TiltCard<T>({
     >
       <motion.div
         animate={body}
+        data-dragging={dragging || grabbed ? "" : undefined}
         style={{ rotate: reduce ? 0 : rotate, transformOrigin: "50% 20%" }}
         className={cn(
-          "relative cursor-grab rounded-[14px] transition-shadow duration-300 active:cursor-grabbing",
+          "group/card relative cursor-grab overflow-hidden rounded-[14px] bg-white transition-[box-shadow,background-color] duration-300 active:cursor-grabbing dark:bg-zinc-900",
           dragging || grabbed
-            ? "shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_24px_50px_-12px_rgba(0,0,0,0.9),0_8px_16px_-6px_rgba(0,0,0,0.6)]"
-            : "shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_1px_2px_rgba(0,0,0,0.5)]"
+            ? "shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_24px_50px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.12),inset_0_1px_0_rgba(255,255,255,0.08),0_24px_50px_-12px_rgba(0,0,0,0.9),0_8px_16px_-6px_rgba(0,0,0,0.6)]"
+            : "shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.06),inset_0_1px_0_rgba(255,255,255,0.03),0_1px_2px_rgba(0,0,0,0.5)]",
+          cardClassName
         )}
       >
         <div className="flex items-stretch">
@@ -127,8 +133,8 @@ function TiltCard<T>({
               }
             }}
             className={cn(
-              "grid w-7 shrink-0 cursor-grab place-items-center rounded-l-[14px] text-zinc-600 transition-colors hover:text-zinc-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-400",
-              grabbed && "text-sky-300"
+              "grid w-7 shrink-0 cursor-grab place-items-center rounded-l-[14px] text-zinc-400 opacity-60 transition-[color,opacity] group-hover/card:opacity-100 hover:text-zinc-700 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-400 dark:text-zinc-600 dark:hover:text-zinc-300",
+              (grabbed || dragging) && "text-sky-500 opacity-100 dark:text-sky-300"
             )}
           >
             <GripVertical className="h-3.5 w-3.5" />
@@ -150,6 +156,7 @@ export function TiltReorder<T>({
   getLabel = getKey,
   renderItem,
   maxTilt = 7,
+  cardClassName,
   className,
 }: TiltReorderProps<T>) {
   const [grabbedId, setGrabbedId] = useState<string | null>(null);
@@ -178,6 +185,7 @@ export function TiltReorder<T>({
                 count={items.length}
                 grabbed={grabbedId === id}
                 maxTilt={maxTilt}
+                cardClassName={cardClassName}
                 onGrab={() => {
                   original.current = items;
                   setGrabbedId(id);

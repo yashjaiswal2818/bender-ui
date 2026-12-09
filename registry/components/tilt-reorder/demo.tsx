@@ -22,9 +22,17 @@ const TASKS: Task[] = [
   { id: "t1", title: "Ship onboarding v3 to 10% of signups", tag: { label: "Growth", tone: "text-emerald-300 bg-emerald-400/10" }, priority: "urgent", who: "MC", due: "Today", comments: 4 },
   { id: "t2", title: "Fix flaky payout webhook retries", tag: { label: "Billing", tone: "text-sky-300 bg-sky-400/10" }, priority: "high", who: "DK", due: "Today", files: 2 },
   { id: "t3", title: "Review Rin's type specimen, round two", tag: { label: "Design", tone: "text-violet-300 bg-violet-400/10" }, priority: "normal", who: "RS", due: "Tue", comments: 7 },
-  { id: "t4", title: "Draft Q1 hiring plan for platform team", tag: { label: "Ops", tone: "text-amber-300 bg-amber-400/10" }, priority: "normal", who: "TP", due: "Wed" },
+  { id: "t4", title: "Draft Q1 hiring plan for platform team", tag: { label: "Ops", tone: "text-amber-300 bg-amber-400/10" }, priority: "normal", who: "TP", due: "Wed", done: true },
   { id: "t5", title: "Record Loom walkthrough of the new editor", tag: { label: "Docs", tone: "text-rose-300 bg-rose-400/10" }, priority: "high", who: "LB", due: "Thu", files: 1 },
 ];
+
+const AVATAR: Record<string, string> = {
+  MC: "bg-emerald-400/15 text-emerald-200",
+  DK: "bg-sky-400/15 text-sky-200",
+  RS: "bg-violet-400/15 text-violet-200",
+  TP: "bg-amber-400/15 text-amber-200",
+  LB: "bg-rose-400/15 text-rose-200",
+};
 
 const PRIORITY: Record<Task["priority"], string> = {
   urgent: "bg-rose-400",
@@ -63,8 +71,9 @@ export default function TiltReorderDemo() {
           onReorder={setTasks}
           getKey={(t) => t.id}
           getLabel={(t) => t.title}
-          renderItem={(t, { dragging }) => (
-            <div className={cn("flex gap-3 rounded-r-[14px] py-3 pr-3.5 transition-colors", dragging ? "bg-[#1a1a1e]" : "bg-[#141417]")}>
+          cardClassName="dark:bg-[#141417] dark:data-[dragging]:bg-[#1c1c20]"
+          renderItem={(t) => (
+            <div className="flex gap-3 py-3 pr-3.5">
               <button
                 type="button"
                 role="checkbox"
@@ -116,7 +125,7 @@ export default function TiltReorderDemo() {
                       {t.files}
                     </span>
                   ) : null}
-                  <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-white/[0.07] text-[8px] font-bold text-zinc-300">{t.who}</span>
+                  <span className={cn("ml-auto grid h-5 w-5 place-items-center rounded-full text-[8px] font-bold", AVATAR[t.who] ?? "bg-white/[0.07] text-zinc-300")}>{t.who}</span>
                 </div>
               </div>
             </div>
