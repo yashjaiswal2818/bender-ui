@@ -1,0 +1,16 @@
+{
+  "name": "dotted-globe",
+  "title": "Dotted Globe",
+  "category": "Sections",
+  "order": 72,
+  "description": "A canvas globe drawn from evenly spaced land dots, with pulsing markers, labelled pills and great-circle arcs that carry a travelling light. Drag to spin with inertia, arrow keys to nudge, or pass focus to fly to a place. No 3D library: projection and land data are built in.",
+  "blurb": "Draggable dotted globe with pulsing markers and arcs that carry a light.",
+  "note": "drag the globe to spin it, or pick a region to fly there",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "dotted-globe.tsx"
+  ],
+  "demo": "demo.tsx"
+}
