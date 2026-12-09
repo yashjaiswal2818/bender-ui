@@ -1,0 +1,17 @@
+{
+  "name": "stat-cards",
+  "title": "Stat Cards",
+  "category": "Feedback & Data",
+  "order": 84,
+  "description": "The row of numbers at the top of every dashboard. Headlines roll to their new value, change badges use muted sage and brick and understand when lower is better, sparklines morph between 7, 30 and 90 days, and hovering a sparkline scrubs the headline through the trend.",
+  "blurb": "Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing.",
+  "note": "switch between 7d, 30d and 90d, or hover a sparkline to scrub it",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "stat-cards.tsx"
+  ],
+  "demo": "demo.tsx"
+}
