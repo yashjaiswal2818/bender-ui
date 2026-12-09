@@ -1,0 +1,17 @@
+{
+  "name": "cookie-consent",
+  "title": "Cookie Consent",
+  "category": "Feedback & Data",
+  "order": 71,
+  "description": "Cookie banner that rises in on first visit, then grows in place into per-category switches with a locked Strictly necessary row. Accept, reject or save a custom choice, remembered in localStorage. Call openCookieSettings() from a footer link to bring it back.",
+  "blurb": "Cookie banner that expands into per-category switches and remembers the choice.",
+  "note": "choose Customize to open the switches; use Cookie settings in the footer or Replay to bring it back",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "cookie-consent.tsx"
+  ],
+  "demo": "demo.tsx"
+}
