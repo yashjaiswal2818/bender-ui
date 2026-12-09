@@ -1,0 +1,17 @@
+{
+  "name": "integrations-grid",
+  "title": "Integrations Grid",
+  "category": "Sections",
+  "order": 88,
+  "description": "An integrations directory for marketing pages and settings screens: live search, category chips with a sliding pill and a Connected filter, cards that reflow smoothly as the filter changes, app tiles that tilt on hover, and a Connect button that shows progress before settling on Connected.",
+  "blurb": "Searchable integrations directory with category chips and connect buttons.",
+  "note": "search, switch categories, and press Connect on a card",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "integrations-grid.tsx"
+  ],
+  "demo": "demo.tsx"
+}
