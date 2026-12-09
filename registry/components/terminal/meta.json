@@ -1,0 +1,17 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "category": "Feedback & Data",
+  "order": 74,
+  "description": "A macOS-style terminal for install and quick-start sections. Commands type themselves with a little human rhythm and shell highlighting, a braille spinner runs while they execute, then coloured output streams in. Starts when scrolled into view; Copy grabs every command and Replay runs it again.",
+  "blurb": "Self-typing terminal with spinners, coloured output, copy and replay.",
+  "note": "scroll it into view and it starts typing; use Replay or Copy at the top right",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "terminal.tsx"
+  ],
+  "demo": "demo.tsx"
+}
