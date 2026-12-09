@@ -82,7 +82,17 @@ export default function HoldButtonDemo() {
   };
 
   return (
-    <div className="dark flex flex-col items-center justify-center gap-8 px-4 py-10 sm:px-8">
+    <div className="dark flex w-full items-center justify-center px-4 py-8">
+      <div
+        className="relative isolate flex w-full max-w-[560px] flex-col items-center gap-7 overflow-hidden rounded-[28px] px-6 pb-10 pt-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_rgba(0,0,0,0.5),0_30px_80px_-24px_rgba(0,0,0,0.8)] justify-center"
+        style={{ background: "radial-gradient(90% 70% at 50% 0%, rgba(255,90,79,0.30), transparent 70%), linear-gradient(180deg, #4a1117, #170507)" }}
+      >
+        {/* Film grain keeps the colour from looking flat */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.18] mix-blend-overlay" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }} />
+        <header className="w-full text-center">
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em]" style={{ color: "rgba(255,90,79,0.85)" }}>Danger zone</p>
+          <h3 className="mt-1.5 font-display text-[20px] font-semibold tracking-[-0.025em] text-white">Hold to make it count</h3>
+        </header>
       <div className="flex min-h-[78px] items-center justify-center">
         <HoldButton
           key={`${preset.id}-${duration}-${runKey}`}
@@ -101,7 +111,7 @@ export default function HoldButtonDemo() {
         <div
           role="group"
           aria-label="Button tone"
-          className="inline-flex items-center rounded-xl border border-line bg-tile p-1"
+          className="inline-flex items-center rounded-full bg-black/25 p-1 ring-1 ring-white/10 backdrop-blur"
         >
           {PRESETS.map((item) => {
             const active = item.id === preset.id;
@@ -111,10 +121,10 @@ export default function HoldButtonDemo() {
                 type="button"
                 onClick={() => selectPreset(item.id)}
                 className={cn(
-                  "cursor-pointer rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition-colors",
+                  "cursor-pointer rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors",
                   active
-                    ? "bg-surface text-ink ring-1 ring-line-2"
-                    : "text-ink-3 hover:text-ink"
+                    ? "bg-white text-zinc-900 shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
+                    : "text-white/65 hover:text-white"
                 )}
               >
                 {item.name}
@@ -126,7 +136,7 @@ export default function HoldButtonDemo() {
         <div
           role="group"
           aria-label="Hold duration"
-          className="inline-flex items-center rounded-xl border border-line bg-tile p-1"
+          className="inline-flex items-center rounded-full bg-black/25 p-1 ring-1 ring-white/10 backdrop-blur"
         >
           {DURATIONS.map((d) => (
             <button
@@ -137,10 +147,10 @@ export default function HoldButtonDemo() {
                 setRunKey((k) => k + 1);
               }}
               className={cn(
-                "cursor-pointer rounded-lg px-2.5 py-1.5 text-[12px] font-medium tabular-nums transition-colors",
+                "cursor-pointer rounded-full px-2.5 py-1.5 text-[12px] font-medium tabular-nums transition-colors",
                 duration === d.ms
-                  ? "bg-surface text-ink ring-1 ring-line-2"
-                  : "text-ink-3 hover:text-ink"
+                  ? "bg-white text-zinc-900 shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
+                  : "text-white/65 hover:text-white"
               )}
             >
               {d.label}
@@ -153,15 +163,16 @@ export default function HoldButtonDemo() {
           aria-label={sound ? "Mute sound" : "Enable sound"}
           aria-pressed={sound}
           onClick={() => setSound((s) => !s)}
-          className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-tile px-3 text-[12.5px] font-medium text-ink-2 transition-colors hover:text-ink"
+          className="inline-flex h-[34px] cursor-pointer items-center gap-1.5 rounded-full bg-black/25 px-3.5 ring-1 ring-white/10 backdrop-blur text-[12.5px] font-medium text-white/80 transition-colors hover:text-white"
         >
           {sound ? (
             <Volume2 className="h-3.5 w-3.5" />
           ) : (
-            <VolumeX className="h-3.5 w-3.5 text-ink-3" />
+            <VolumeX className="h-3.5 w-3.5 text-white/60" />
           )}
           Sound
         </button>
+      </div>
       </div>
     </div>
   );
