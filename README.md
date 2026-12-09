@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-67 components in four groups. Each name links to its live page.
+71 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -32,7 +32,7 @@ Live at **https://ui.benderai.app**.
 | [Text Morph](https://ui.benderai.app/components/text-morph) | Character-level spring morphing where shared letters glide smoothly. |
 | [Border Trail](https://ui.benderai.app/components/border-trail) | Restrained edge-glint beam gliding along any rounded card border. |
 | [Spring Cursor](https://ui.benderai.app/components/spring-cursor) | Contextual spring cursor pill scoped to any interactive surface. |
-| [Rotary Dial](https://ui.benderai.app/components/rotary-dial) · **New** | Machined knob with detent clicks, flick momentum and an LED ring. |
+| [Rotary Dial](https://ui.benderai.app/components/rotary-dial) | Machined knob with detent clicks, flick momentum and an LED ring. |
 
 ### Navigation
 
@@ -49,7 +49,7 @@ Live at **https://ui.benderai.app**.
 | [Bloom Menu](https://ui.benderai.app/components/bloom-menu) | A nav bar that grows into whatever you point at. |
 | [Tuck Menu](https://ui.benderai.app/components/tuck-menu) | The whole page tucks away to show the menu that was underneath. |
 | [Dynamic Toolbar](https://ui.benderai.app/components/dynamic-toolbar) | Compact floating toolbar that springs smoothly into a search bar. |
-| [Detent Sheet](https://ui.benderai.app/components/detent-sheet) · **New** | Bottom sheet with velocity-aware detents and a receding backdrop. |
+| [Detent Sheet](https://ui.benderai.app/components/detent-sheet) | Bottom sheet with velocity-aware detents and a receding backdrop. |
 
 ### Sections
 
@@ -75,6 +75,9 @@ Live at **https://ui.benderai.app**.
 | [Week Planner](https://ui.benderai.app/components/week-planner) | Color-coded workspace week calendar with live time line and inspector. |
 | [Fan Gallery](https://ui.benderai.app/components/fan-gallery) | Spring-fanned matte photo deck with hover-parting and keyboard navigation. |
 | [Morphing Dialog](https://ui.benderai.app/components/morphing-dialog) | Shared-layout card that morphs smoothly into a full detail modal. |
+| [Feature Tabs](https://ui.benderai.app/components/feature-tabs) · **New** | Auto-advancing feature tabs with a progress line and a blur cross-fade preview. |
+| [Testimonial Wall](https://ui.benderai.app/components/testimonial-wall) · **New** | Drifting columns of testimonials that ease to a stop on hover. |
+| [Scroll Reveal Text](https://ui.benderai.app/components/scroll-reveal-text) · **New** | Words light up one by one as the paragraph scrolls into view. |
 
 ### Feedback & Data
 
@@ -92,8 +95,9 @@ Live at **https://ui.benderai.app**.
 | [Sky Orb](https://ui.benderai.app/components/sky-orb) | A living optical micro-sky porthole and team timezone presence orb. |
 | [Scatter Prints](https://ui.benderai.app/components/scatter-prints) | A trail of photo prints behind your cursor. Stop for a second and they gather into a stack. |
 | [Activity Heatmap](https://ui.benderai.app/components/activity-heatmap) | 16-week telemetry heatmap with four chromatic palettes and streak stats. |
-| [Swipe Actions](https://ui.benderai.app/components/swipe-actions) · **New** | Swipe-to-reveal rows with a full-swipe commit and undo. |
-| [Tilt Reorder](https://ui.benderai.app/components/tilt-reorder) · **New** | Reorderable cards that lift, tilt with drag velocity and settle on drop. |
+| [Swipe Actions](https://ui.benderai.app/components/swipe-actions) | Swipe-to-reveal rows with a full-swipe commit and undo. |
+| [Tilt Reorder](https://ui.benderai.app/components/tilt-reorder) | Reorderable cards that lift, tilt with drag velocity and settle on drop. |
+| [Cookie Consent](https://ui.benderai.app/components/cookie-consent) · **New** | Cookie banner that expands into per-category switches and remembers the choice. |
 
 ## Add a component to your project
 
