@@ -1,0 +1,17 @@
+{
+  "name": "site-footer",
+  "title": "Site Footer",
+  "category": "Sections",
+  "order": 85,
+  "description": "An editorial site footer: brand and newsletter signup beside four link columns that fold into accordions on phones, link underlines that draw on hover, a live status pill, your office's local time, social links and back to top, all closed by a large wordmark that rises in and fades into the page edge.",
+  "blurb": "Editorial footer with newsletter, link columns, live status and a big wordmark.",
+  "note": "subscribe with any email, hover the links, and scroll to see the wordmark rise",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "site-footer.tsx"
+  ],
+  "demo": "demo.tsx"
+}
