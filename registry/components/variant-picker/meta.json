@@ -1,0 +1,16 @@
+{
+  "name": "variant-picker",
+  "title": "Variant Picker",
+  "category": "Controls",
+  "order": 78,
+  "description": "A product card for stores where colour is the hero. Picking a swatch washes the stage in that colour, slides the product in from the side you moved toward, rolls the price if it changes and recolours the add button with readable text. Sold-out swatches are crossed out and skipped by the arrow keys.",
+  "blurb": "Product colour picker that washes the stage and slides the product in.",
+  "note": "pick a colour, or arrow through the swatches; Chalk is sold out",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "variant-picker.tsx"
+  ],
+  "demo": "demo.tsx"
+}
