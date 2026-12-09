@@ -1,0 +1,17 @@
+{
+  "name": "cta-section",
+  "title": "CTA Section",
+  "category": "Sections",
+  "order": 86,
+  "description": "The closing call to action of a landing page: a hairline grid that fades from the centre, a soft accent glow behind a headline that tints one phrase, primary and secondary buttons, a copyable install command, a rating with faces, and a slow ticker of trust points along the bottom. Each piece rises in as it scrolls into view.",
+  "blurb": "Closing CTA with dual buttons, copyable command, rating row and trust ticker.",
+  "note": "click the command to copy it; scroll the section in to see it rise",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "cta-section.tsx"
+  ],
+  "demo": "demo.tsx"
+}
