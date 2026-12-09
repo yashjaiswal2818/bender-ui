@@ -1,0 +1,17 @@
+{
+  "name": "feature-tabs",
+  "title": "Feature Tabs",
+  "category": "Sections",
+  "order": 68,
+  "description": "Landing-page feature section: a vertical tab list whose progress line fills and advances on its own, with the active description sliding open and the preview panel cross-fading through a soft blur. Pauses on hover, focus and when off screen, and has a Pause control.",
+  "blurb": "Auto-advancing feature tabs with a progress line and a blur cross-fade preview.",
+  "note": "let it play, hover to pause, or click and arrow through the tabs",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "feature-tabs.tsx"
+  ],
+  "demo": "demo.tsx"
+}
