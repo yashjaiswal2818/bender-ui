@@ -1,0 +1,17 @@
+{
+  "name": "contact-form",
+  "title": "Contact Form",
+  "category": "Controls",
+  "order": 76,
+  "description": "A contact section form with sliding topic chips, floating labels, errors that only appear after you leave a field, a character counter that warms near the limit, a send button that turns into a spinner, and a success panel. Invalid submits shake and focus the first problem; a failed send keeps the message.",
+  "blurb": "Contact form with floating labels, kind validation and a send-to-sent finish.",
+  "note": "try sending it empty, then fill it in and press Send message",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "contact-form.tsx"
+  ],
+  "demo": "demo.tsx"
+}
