@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-74 components in four groups. Each name links to its live page.
+79 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -33,7 +33,9 @@ Live at **https://ui.benderai.app**.
 | [Spring Cursor](https://ui.benderai.app/components/spring-cursor) | Contextual spring cursor pill scoped to any interactive surface. |
 | [Rotary Dial](https://ui.benderai.app/components/rotary-dial) | Machined knob with detent clicks, flick momentum and an LED ring. |
 | [Contact Form](https://ui.benderai.app/components/contact-form) | Contact form with floating labels, kind validation and a send-to-sent finish. |
-| [Variant Picker](https://ui.benderai.app/components/variant-picker) · **New** | Product colour picker that washes the stage and slides the product in. |
+| [Variant Picker](https://ui.benderai.app/components/variant-picker) | Product colour picker that washes the stage and slides the product in. |
+| [Date Range Picker](https://ui.benderai.app/components/date-range-picker) · **New** | Two-month range picker with presets, hover preview and keyboard control. |
+| [Auth Card](https://ui.benderai.app/components/auth-card) · **New** | Sign-in and sign-up card with social buttons, strength meter and magic link. |
 
 ### Navigation
 
@@ -50,6 +52,7 @@ Live at **https://ui.benderai.app**.
 | [Tuck Menu](https://ui.benderai.app/components/tuck-menu) | The whole page tucks away to show the menu that was underneath. |
 | [Dynamic Toolbar](https://ui.benderai.app/components/dynamic-toolbar) | Compact floating toolbar that springs smoothly into a search bar. |
 | [Detent Sheet](https://ui.benderai.app/components/detent-sheet) | Bottom sheet with velocity-aware detents and a receding backdrop. |
+| [App Sidebar](https://ui.benderai.app/components/app-sidebar) · **New** | Collapsible app sidebar with workspace switcher, nested items and usage meter. |
 
 ### Sections
 
@@ -80,7 +83,7 @@ Live at **https://ui.benderai.app**.
 | [Dotted Globe](https://ui.benderai.app/components/dotted-globe) | Draggable dotted globe with pulsing markers and arcs that carry a light. |
 | [Pointer Grid](https://ui.benderai.app/components/pointer-grid) | Dot-grid background that parts around the cursor and ripples on click. |
 | [Logo Grid](https://ui.benderai.app/components/logo-grid) | Customer logo grid where cells swap one at a time with a blur-slide. |
-| [Mesh Gradient](https://ui.benderai.app/components/mesh-gradient) · **New** | Drifting colour fields with tuned palettes, cursor lean and film grain. |
+| [Mesh Gradient](https://ui.benderai.app/components/mesh-gradient) | Drifting colour fields with tuned palettes, cursor lean and film grain. |
 
 ### Feedback & Data
 
@@ -100,7 +103,9 @@ Live at **https://ui.benderai.app**.
 | [Tilt Reorder](https://ui.benderai.app/components/tilt-reorder) | Reorderable cards that lift, tilt with drag velocity and settle on drop. |
 | [Cookie Consent](https://ui.benderai.app/components/cookie-consent) | Cookie banner that expands into per-category switches and remembers the choice. |
 | [Terminal](https://ui.benderai.app/components/terminal) | Self-typing terminal with spinners, coloured output, copy and replay. |
-| [Area Chart](https://ui.benderai.app/components/area-chart) · **New** | Smooth colourful area chart with scrub tooltip and animated legend toggles. |
+| [Area Chart](https://ui.benderai.app/components/area-chart) | Smooth colourful area chart with scrub tooltip and animated legend toggles. |
+| [Data Table](https://ui.benderai.app/components/data-table) · **New** | Sortable, selectable table with a rising bulk-action bar and row menus. |
+| [Stat Cards](https://ui.benderai.app/components/stat-cards) · **New** | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
 
 ## Add a component to your project
 
