@@ -1,0 +1,17 @@
+{
+  "name": "data-table",
+  "title": "Data Table",
+  "category": "Feedback & Data",
+  "order": 80,
+  "description": "The table dashboards actually need: sortable columns with a turning arrow, row selection with a tri-state header and a bulk-action bar that rises from the bottom, per-row menus, muted status pills and paging that slides in the direction you move. Warm neutrals, one accent, and full dark styles.",
+  "blurb": "Sortable, selectable table with a rising bulk-action bar and row menus.",
+  "note": "sort a column, select a few rows for the bulk bar, or open a row's ⋯ menu",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "data-table.tsx"
+  ],
+  "demo": "demo.tsx"
+}
