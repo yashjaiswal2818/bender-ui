@@ -1,0 +1,17 @@
+{
+  "name": "article-cards",
+  "title": "Article Cards",
+  "category": "Sections",
+  "order": 89,
+  "description": "A blog or changelog index: one featured story beside its cover, then a grid of cards. Covers blur up as they load and drift closer on hover, titles get an underline that draws across every wrapped line, the arrow turns, and category chips reflow the grid smoothly.",
+  "blurb": "Blog index with a featured story, hover-zoom covers and drawn underlines.",
+  "note": "hover a card, then filter by category",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "article-cards.tsx"
+  ],
+  "demo": "demo.tsx"
+}
