@@ -195,7 +195,7 @@ export function DetentSheet({
       {height > 0 && (
         <motion.section
           aria-label={label}
-          className="absolute inset-x-0 z-10 touch-none bg-white/95 shadow-[0_-1px_0_rgba(0,0,0,0.04),0_-12px_40px_-8px_rgba(0,0,0,0.25)] backdrop-blur-2xl backdrop-saturate-150 dark:bg-zinc-900/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_-16px_50px_-10px_rgba(0,0,0,0.8)]"
+          className="absolute inset-x-0 z-10 touch-none bg-white/95 shadow-[0_-1px_0_rgba(0,0,0,0.04),0_-12px_40px_-8px_rgba(0,0,0,0.25)] backdrop-blur-2xl backdrop-saturate-150 dark:bg-zinc-900/[0.97] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_-16px_50px_-10px_rgba(0,0,0,0.8)]"
           style={{ height: maxH + height, y, borderTopLeftRadius: sheetRadius, borderTopRightRadius: sheetRadius, top: height - maxH }}
           onPointerDown={onPointerDown}
           onClickCapture={(e) => {

@@ -6,67 +6,142 @@ import { Coffee, Footprints, Navigation, Search, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DetentSheet } from "./detent-sheet";
 
+// Map coordinates live in a 100 × 180 viewBox that is twice the phone's width and 1.8× its height,
+// so the map can pan to any café without showing an edge.
 const PLACES = [
-  { id: "a", name: "Kaffebrenneriet", area: "Grünerløkka", walk: 4, rating: 4.8, open: "Open until 18:00", x: 34, y: 30, tone: "from-amber-200 to-orange-300" },
-  { id: "b", name: "Tim Wendelboe", area: "Grüners gate", walk: 7, rating: 4.9, open: "Open until 17:00", x: 66, y: 22, tone: "from-stone-200 to-stone-400" },
-  { id: "c", name: "Supreme Roastworks", area: "Thorvald Meyers", walk: 11, rating: 4.7, open: "Closes soon", x: 72, y: 46, tone: "from-rose-200 to-rose-300" },
-  { id: "d", name: "Hendrix Ibsen", area: "Vulkan", walk: 14, rating: 4.6, open: "Open until 22:00", x: 22, y: 52, tone: "from-emerald-200 to-teal-300" },
-  { id: "e", name: "Fuglen", area: "Universitetsgata", walk: 19, rating: 4.7, open: "Open until 23:00", x: 52, y: 60, tone: "from-sky-200 to-indigo-300" },
+  { id: "a", name: "Kaffebrenneriet", area: "Grünerløkka", walk: 4, rating: 4.8, open: "Open until 18:00", vx: 40, vy: 66, tone: "from-amber-200 to-orange-300" },
+  { id: "b", name: "Tim Wendelboe", area: "Grüners gate", walk: 7, rating: 4.9, open: "Open until 17:00", vx: 62, vy: 60, tone: "from-stone-200 to-stone-400" },
+  { id: "c", name: "Supreme Roastworks", area: "Thorvald Meyers", walk: 11, rating: 4.7, open: "Closes soon", vx: 64, vy: 93, tone: "from-rose-200 to-rose-300" },
+  { id: "d", name: "Hendrix Ibsen", area: "Vulkan", walk: 14, rating: 4.6, open: "Open until 22:00", vx: 33, vy: 96, tone: "from-emerald-200 to-teal-300" },
+  { id: "e", name: "Fuglen", area: "Universitetsgata", walk: 19, rating: 4.7, open: "Open until 23:00", vx: 53, vy: 106, tone: "from-sky-200 to-indigo-300" },
 ];
+const YOU = { vx: 48, vy: 81 };
+const pct = (vx: number, vy: number) => ({ left: `${vx}%`, top: `${vy / 1.8}%` });
 
 function MapBehind({ selected, onPin }: { selected: string; onPin: (id: string) => void }) {
+  const sel = PLACES.find((p) => p.id === selected)!;
+  // Walk along the streets: across, then up or down.
+  const route = `M ${YOU.vx} ${YOU.vy} L ${sel.vx} ${YOU.vy} L ${sel.vx} ${sel.vy}`;
   return (
-    <div className="absolute inset-0 bg-[#e8e4da]">
-      <svg viewBox="0 0 100 180" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        {/* water */}
-        <path d="M-5 120 C 20 110, 30 135, 55 128 S 90 140, 110 125 L 110 190 L -5 190 Z" fill="#b9d3e0" />
-        {/* park */}
-        <path d="M8 62 L 30 58 L 36 76 L 14 84 Z" fill="#c8dbb4" />
-        <path d="M60 78 L 84 72 L 90 92 L 64 96 Z" fill="#c8dbb4" />
-        {/* blocks */}
-        {Array.from({ length: 9 }).map((_, r) =>
-          Array.from({ length: 6 }).map((__, c) => (
-            <rect key={`${r}-${c}`} x={c * 17 + 2} y={r * 13 + 2} width={13} height={9.5} rx={1.2} fill="#ddd8cc" opacity={(r * 7 + c * 3) % 5 === 0 ? 0 : 1} />
-          ))
-        )}
-        {/* main roads */}
-        <path d="M-5 40 L 105 28" stroke="#fff" strokeWidth="3.2" />
-        <path d="M40 -5 L 52 190" stroke="#fff" strokeWidth="3.2" />
-        <path d="M-5 100 C 30 92, 60 104, 105 90" stroke="#f6e3a8" strokeWidth="3.6" />
-        <path d="M-5 40 L 105 28" stroke="#e5e0d4" strokeWidth="0.4" strokeDasharray="2 2" />
-      </svg>
+    <div className="absolute inset-0 overflow-hidden bg-[#ece7df]">
+      <motion.div
+        className="absolute left-[-50%] top-[-40%] h-[180%] w-[200%]"
+        initial={false}
+        animate={{ x: `${50 - sel.vx}%`, y: `${38.9 - sel.vy / 1.8}%` }}
+        transition={{ type: "spring", stiffness: 120, damping: 22 }}
+      >
+        <svg viewBox="0 0 100 180" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+          <rect width="100" height="180" fill="#ece7df" />
+          {/* side streets */}
+          <g stroke="#fbf9f5" strokeWidth="0.9">
+            {Array.from({ length: 17 }).map((_, i) => (
+              <path key={`h${i}`} d={`M -5 ${i * 11 + 3} L 105 ${i * 11 + 1}`} />
+            ))}
+            {Array.from({ length: 10 }).map((_, i) => (
+              <path key={`v${i}`} d={`M ${i * 11 + 4} -5 L ${i * 11 + 6} 185`} />
+            ))}
+          </g>
+          {/* parks */}
+          <path d="M 14 50 L 30 47 L 33 62 L 17 66 Z" fill="#cfe3bd" />
+          <path d="M 72 100 L 90 97 L 93 116 L 75 119 Z" fill="#cfe3bd" />
+          <circle cx="24" cy="57" r="1.4" fill="#b9d6a3" />
+          <circle cx="82" cy="108" r="1.6" fill="#b9d6a3" />
+          {/* river */}
+          <path d="M -5 136 C 20 124, 40 148, 62 136 S 92 142, 105 130 L 105 146 C 90 156, 70 150, 60 152 S 20 140, -5 152 Z" fill="#a9d0e0" />
+          {/* main roads */}
+          <g strokeLinecap="round" fill="none">
+            <path d="M -5 44 L 105 38" stroke="#e2dccf" strokeWidth="3.4" />
+            <path d="M -5 44 L 105 38" stroke="#fff" strokeWidth="2.6" />
+            <path d="M 45 -5 L 51 185" stroke="#e2dccf" strokeWidth="3.4" />
+            <path d="M 45 -5 L 51 185" stroke="#fff" strokeWidth="2.6" />
+            <path d="M -5 116 L 105 122" stroke="#e2dccf" strokeWidth="3.4" />
+            <path d="M -5 116 L 105 122" stroke="#fff" strokeWidth="2.6" />
+            <path d="M -5 78 C 30 70, 62 88, 105 74" stroke="#e8cf7a" strokeWidth="3.8" />
+            <path d="M -5 78 C 30 70, 62 88, 105 74" stroke="#fbe6a0" strokeWidth="3" />
+          </g>
+          {/* labels */}
+          <g fontFamily="ui-sans-serif, system-ui" fontWeight="600" fill="#9b9488" fontSize="1.9" letterSpacing="0.05">
+            <text x="49.6" y="92" transform="rotate(88 49.6 92)">MARKVEIEN</text>
+            <text x="58" y="40.2" transform="rotate(-3 58 40.2)">THORVALD MEYERS GATE</text>
+            <text x="70" y="119.8" transform="rotate(3 70 119.8)">STORGATA</text>
+            <text x="18" y="58.5" fill="#7fa36a" fontSize="1.7">BIRKELUNDEN</text>
+          </g>
+          <text x="26" y="143" fontFamily="ui-serif, Georgia" fontStyle="italic" fontSize="2.4" fill="#5f93aa">Akerselva</text>
+          {/* route */}
+          <motion.path
+            key={sel.id}
+            d={route}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+          />
+          <motion.path
+            key={`${sel.id}-line`}
+            d={route}
+            fill="none"
+            stroke="#3b82f6"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+          />
+        </svg>
 
-      {/* You */}
-      <div className="absolute left-[46%] top-[40%]">
-        <span className="absolute -inset-4 animate-ping rounded-full bg-blue-500/20 [animation-duration:2.4s] motion-reduce:hidden" />
-        <span className="relative block h-3.5 w-3.5 rounded-full border-[2.5px] border-white bg-blue-500 shadow-[0_2px_6px_rgba(0,0,0,0.35)]" />
-      </div>
+        {/* You */}
+        <div className="absolute" style={pct(YOU.vx, YOU.vy)}>
+          <span className="absolute -left-5 -top-5 h-10 w-10 animate-ping rounded-full bg-blue-500/20 [animation-duration:2.4s] motion-reduce:hidden" />
+          <span className="absolute -left-[7px] -top-[7px] block h-3.5 w-3.5 rounded-full border-[2.5px] border-white bg-blue-500 shadow-[0_2px_6px_rgba(0,0,0,0.35)]" />
+        </div>
 
-      {PLACES.map((p, i) => {
-        const active = p.id === selected;
-        return (
-          <motion.button
-            key={p.id}
-            type="button"
-            aria-label={p.name}
-            onClick={() => onPin(p.id)}
-            initial={{ y: -14, opacity: 0 }}
-            animate={{ y: 0, opacity: 1, scale: active ? 1.18 : 1 }}
-            transition={{ type: "spring", bounce: 0.5, visualDuration: 0.45, delay: 0.15 + i * 0.06 }}
-            className="absolute -translate-x-1/2 -translate-y-full cursor-pointer"
-            style={{ left: `${p.x}%`, top: `${p.y}%`, zIndex: active ? 2 : 1 }}
-          >
-            <span
-              className={cn(
-                "flex h-8 w-8 items-center justify-center rounded-full rounded-br-none rotate-45 shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors",
-                active ? "bg-zinc-900" : "bg-white"
-              )}
+        {PLACES.map((p, i) => {
+          const active = p.id === selected;
+          return (
+            <motion.button
+              key={p.id}
+              type="button"
+              aria-label={p.name}
+              aria-pressed={active}
+              onClick={() => onPin(p.id)}
+              initial={{ y: -14, opacity: 0 }}
+              animate={{ y: 0, opacity: 1, scale: active ? 1.15 : 1 }}
+              transition={{ type: "spring", bounce: 0.5, visualDuration: 0.45, delay: 0.15 + i * 0.06 }}
+              className="absolute -ml-4 -mt-[38px] cursor-pointer origin-bottom"
+              style={{ ...pct(p.vx, p.vy), zIndex: active ? 2 : 1 }}
             >
-              <Coffee className={cn("h-3.5 w-3.5 -rotate-45", active ? "text-amber-300" : "text-zinc-700")} />
-            </span>
-          </motion.button>
-        );
-      })}
+              <span
+                className={cn(
+                  "flex h-8 w-8 rotate-45 items-center justify-center rounded-full rounded-br-none shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors duration-300",
+                  active ? "bg-zinc-900" : "bg-white"
+                )}
+              >
+                <Coffee className={cn("h-3.5 w-3.5 -rotate-45 transition-colors duration-300", active ? "text-amber-300" : "text-zinc-700")} />
+              </span>
+            </motion.button>
+          );
+        })}
+      </motion.div>
+
+      {/* Status bar */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex h-12 items-center justify-between bg-gradient-to-b from-[#ece7df] via-[#ece7df]/70 to-transparent px-7 pb-1 text-[12px] font-semibold tracking-tight text-zinc-900">
+        <span>9:41</span>
+        <span className="flex items-center gap-1">
+          <span className="flex items-end gap-[1.5px]">
+            {[4, 6, 8, 10].map((h) => (
+              <span key={h} className="w-[2.5px] rounded-[1px] bg-zinc-900" style={{ height: h }} />
+            ))}
+          </span>
+          <span className="ml-1 h-[10px] w-[20px] rounded-[3px] border border-zinc-900/50 p-px">
+            <span className="block h-full w-[72%] rounded-[1.5px] bg-zinc-900" />
+          </span>
+        </span>
+      </div>
     </div>
   );
 }
@@ -82,6 +157,7 @@ export default function DetentSheetDemo() {
       <div className="rounded-[46px] bg-[linear-gradient(160deg,#3f3f46,#18181b)] p-[9px] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_0_0_1px_rgba(0,0,0,0.8),0_40px_80px_-20px_rgba(0,0,0,0.9)]">
         <div className="relative overflow-hidden rounded-[38px]">
           <div className="pointer-events-none absolute left-1/2 top-2.5 z-30 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black" />
+          <div className="pointer-events-none absolute bottom-2 left-1/2 z-30 h-[5px] w-[110px] -translate-x-1/2 rounded-full bg-white/80" />
           <DetentSheet
             className="h-[600px] w-[300px]"
             label="Nearby coffee"
