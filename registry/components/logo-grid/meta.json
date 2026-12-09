@@ -1,0 +1,16 @@
+{
+  "name": "logo-grid",
+  "title": "Logo Grid",
+  "category": "Sections",
+  "order": 75,
+  "description": "A hairline grid of customer logos where one cell at a time swaps to the next logo with a soft blur-slide, never repeating one that's already showing. Pauses on hover and off screen, brightens the hovered mark, and stays still for reduced motion.",
+  "blurb": "Customer logo grid where cells swap one at a time with a blur-slide.",
+  "note": "watch the cells swap; hover the grid to pause it",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "logo-grid.tsx"
+  ],
+  "demo": "demo.tsx"
+}
