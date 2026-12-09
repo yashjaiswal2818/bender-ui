@@ -1,0 +1,16 @@
+{
+  "name": "testimonial-wall",
+  "title": "Testimonial Wall",
+  "category": "Sections",
+  "order": 69,
+  "description": "Masonry wall of testimonial cards in columns that drift up and down at slightly different speeds, fade at the edges and ease to a stop under the pointer. Highlight phrases with <mark>, swap in your own card, and it sits still for reduced motion.",
+  "blurb": "Drifting columns of testimonials that ease to a stop on hover.",
+  "note": "hover a column and it slows to a stop; move away and it drifts again",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "testimonial-wall.tsx"
+  ],
+  "demo": "demo.tsx"
+}
