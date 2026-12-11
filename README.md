@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-84 components in four groups. Each name links to its live page.
+86 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -36,6 +36,7 @@ Live at **https://ui.benderai.app**.
 | [Variant Picker](https://ui.benderai.app/components/variant-picker) | Product colour picker that washes the stage and slides the product in. |
 | [Date Range Picker](https://ui.benderai.app/components/date-range-picker) | Two-month range picker with presets, hover preview and keyboard control. |
 | [Auth Card](https://ui.benderai.app/components/auth-card) | Sign-in and sign-up card with social buttons, strength meter and magic link. |
+| [AI Prompt Box](https://ui.benderai.app/components/ai-prompt-box) · **New** | Chat composer with attachments, model picker, search toggle and Send-to-Stop button. |
 
 ### Navigation
 
@@ -84,11 +85,12 @@ Live at **https://ui.benderai.app**.
 | [Pointer Grid](https://ui.benderai.app/components/pointer-grid) | Dot-grid background that parts around the cursor and ripples on click. |
 | [Logo Grid](https://ui.benderai.app/components/logo-grid) | Customer logo grid where cells swap one at a time with a blur-slide. |
 | [Mesh Gradient](https://ui.benderai.app/components/mesh-gradient) | Drifting colour fields with tuned palettes, cursor lean and film grain. |
-| [Site Footer](https://ui.benderai.app/components/site-footer) · **New** | Editorial footer with newsletter, link columns, live status and a big wordmark. |
-| [CTA Section](https://ui.benderai.app/components/cta-section) · **New** | Closing CTA with dual buttons, copyable command, rating row and trust ticker. |
-| [Versus Table](https://ui.benderai.app/components/versus-table) · **New** | Us-vs-them comparison with competitor switcher, groups and coverage bars. |
-| [Integrations Grid](https://ui.benderai.app/components/integrations-grid) · **New** | Searchable integrations directory with category chips and connect buttons. |
-| [Article Cards](https://ui.benderai.app/components/article-cards) · **New** | Blog index with a featured story, hover-zoom covers and drawn underlines. |
+| [Site Footer](https://ui.benderai.app/components/site-footer) | Editorial footer with newsletter, link columns, live status and a big wordmark. |
+| [CTA Section](https://ui.benderai.app/components/cta-section) | Closing CTA with dual buttons, copyable command, rating row and trust ticker. |
+| [Versus Table](https://ui.benderai.app/components/versus-table) | Us-vs-them comparison with competitor switcher, groups and coverage bars. |
+| [Integrations Grid](https://ui.benderai.app/components/integrations-grid) | Searchable integrations directory with category chips and connect buttons. |
+| [Article Cards](https://ui.benderai.app/components/article-cards) | Blog index with a featured story, hover-zoom covers and drawn underlines. |
+| [Scroll Showcase](https://ui.benderai.app/components/scroll-showcase) · **New** | Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear. |
 
 ### Feedback & Data
 
