@@ -1,0 +1,17 @@
+{
+  "name": "tag-input",
+  "title": "Tag Input",
+  "category": "Controls",
+  "order": 97,
+  "description": "A field that turns what you type into tags, shown here inviting people by email. Enter, comma or Tab makes a tag, and pasting a list splits it into many. Backspace in an empty field selects the last tag and a second Backspace removes it; the arrow keys walk between tags. Duplicates are refused with a small shake of the existing tag, invalid entries are added in red with the reason shown, and suggestions filter as you type.",
+  "blurb": "Chip input with paste-to-split, validation, duplicate shake and suggestions.",
+  "note": "type an email and press Enter, or paste a comma-separated list",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "tag-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}
