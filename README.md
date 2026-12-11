@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-89 components in four groups. Each name links to its live page.
+94 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -36,8 +36,12 @@ Live at **https://ui.benderai.app**.
 | [Variant Picker](https://ui.benderai.app/components/variant-picker) | Product colour picker that washes the stage and slides the product in. |
 | [Date Range Picker](https://ui.benderai.app/components/date-range-picker) | Two-month range picker with presets, hover preview and keyboard control. |
 | [Auth Card](https://ui.benderai.app/components/auth-card) | Sign-in and sign-up card with social buttons, strength meter and magic link. |
-| [AI Prompt Box](https://ui.benderai.app/components/ai-prompt-box) · **New** | Chat composer with attachments, model picker, search toggle and Send-to-Stop button. |
-| [Filter Bar](https://ui.benderai.app/components/filter-bar) · **New** | Linear-style filter chips: pick a field, pick values, flip operators inline. |
+| [AI Prompt Box](https://ui.benderai.app/components/ai-prompt-box) | Chat composer with attachments, model picker, search toggle and Send-to-Stop button. |
+| [Filter Bar](https://ui.benderai.app/components/filter-bar) | Linear-style filter chips: pick a field, pick values, flip operators inline. |
+| [Range Histogram](https://ui.benderai.app/components/range-histogram) · **New** | Dual-thumb price filter with a live histogram and typed min/max fields. |
+| [Mention Input](https://ui.benderai.app/components/mention-input) · **New** | Comment box with @mention suggestions at the caret and atomic mention tokens. |
+| [Tag Input](https://ui.benderai.app/components/tag-input) · **New** | Chip input with paste-to-split, validation, duplicate shake and suggestions. |
+| [Wheel Picker](https://ui.benderai.app/components/wheel-picker) · **New** | iOS-style drum picker with flick momentum, snapping and keyboard steps. |
 
 ### Navigation
 
@@ -85,14 +89,15 @@ Live at **https://ui.benderai.app**.
 | [Dotted Globe](https://ui.benderai.app/components/dotted-globe) | Draggable dotted globe with pulsing markers and arcs that carry a light. |
 | [Pointer Grid](https://ui.benderai.app/components/pointer-grid) | Dot-grid background that parts around the cursor and ripples on click. |
 | [Logo Grid](https://ui.benderai.app/components/logo-grid) | Customer logo grid where cells swap one at a time with a blur-slide. |
-| [Ambient Light](https://ui.benderai.app/components/ambient-light) · **New** | Hero backdrop lit by one soft light through blinds, with tonal presets and grain. |
+| [Ambient Light](https://ui.benderai.app/components/ambient-light) | Hero backdrop lit by one soft light through blinds, with tonal presets and grain. |
 | [Site Footer](https://ui.benderai.app/components/site-footer) | Editorial footer with newsletter, link columns, live status and a big wordmark. |
 | [CTA Section](https://ui.benderai.app/components/cta-section) | Closing CTA with dual buttons, copyable command, rating row and trust ticker. |
 | [Versus Table](https://ui.benderai.app/components/versus-table) | Us-vs-them comparison with competitor switcher, groups and coverage bars. |
 | [Integrations Grid](https://ui.benderai.app/components/integrations-grid) | Searchable integrations directory with category chips and connect buttons. |
 | [Article Cards](https://ui.benderai.app/components/article-cards) | Blog index with a featured story, hover-zoom covers and drawn underlines. |
-| [Scroll Showcase](https://ui.benderai.app/components/scroll-showcase) · **New** | Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear. |
-| [Hover Reveal List](https://ui.benderai.app/components/hover-reveal-list) · **New** | Project index where a cursor-following image wipes in as you hover each row. |
+| [Scroll Showcase](https://ui.benderai.app/components/scroll-showcase) | Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear. |
+| [Hover Reveal List](https://ui.benderai.app/components/hover-reveal-list) | Project index where a cursor-following image wipes in as you hover each row. |
+| [Snap Carousel](https://ui.benderai.app/components/snap-carousel) · **New** | Scroll-snap carousel with focus easing, mouse flick, buttons and position bar. |
 
 ### Feedback & Data
 
@@ -115,7 +120,7 @@ Live at **https://ui.benderai.app**.
 | [Area Chart](https://ui.benderai.app/components/area-chart) | Smooth colourful area chart with scrub tooltip and animated legend toggles. |
 | [Data Table](https://ui.benderai.app/components/data-table) | Sortable, selectable table with a rising bulk-action bar and row menus. |
 | [Stat Cards](https://ui.benderai.app/components/stat-cards) | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
-| [Kanban Board](https://ui.benderai.app/components/kanban-board) · **New** | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
+| [Kanban Board](https://ui.benderai.app/components/kanban-board) | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
 
 ## Add a component to your project
 
