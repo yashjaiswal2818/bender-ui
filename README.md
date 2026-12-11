@@ -122,6 +122,14 @@ Live at **https://ui.benderai.app**.
 | [Stat Cards](https://ui.benderai.app/components/stat-cards) | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
 | [Kanban Board](https://ui.benderai.app/components/kanban-board) | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
 
+## Templates
+
+Whole pages built from the components above. Preview each one live at desktop, tablet and phone sizes at [ui.benderai.app/templates](https://ui.benderai.app/templates). The source lives in `registry/templates/`.
+
+| Template | What it is |
+| --- | --- |
+| [Whorl](https://ui.benderai.app/templates/whorl) · **New** | Bold studio site: drag-to-spin photo wheel, stacking project cards, colour service columns. |
+
 ## Add a component to your project
 
 You need React 18+ and Tailwind CSS v4. In a project with a `components.json` (shadcn/ui):

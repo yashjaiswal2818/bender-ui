@@ -1,0 +1,12 @@
+{
+  "name": "whorl",
+  "title": "Whorl",
+  "category": "Studio & agency",
+  "order": 1,
+  "description": "A loud, colourful one-page site for an independent creative studio. The hero is a wheel of photos around the wordmark that drifts on its own and spins when you drag and flick it. Then a headline with photo pills set between the words, selected work as full-bleed cards that stack as you scroll, services as colour columns that open into photos on hover, a pile of quote cards you can flick or swipe through, and a footer built from two counter-turning rings of text around a Start a project button. Every name, project and quote is made up; photos are from Unsplash.",
+  "blurb": "Bold studio site: drag-to-spin photo wheel, stacking project cards, colour service columns.",
+  "pages": ["Home"],
+  "components": [],
+  "dependencies": ["motion", "lucide-react"],
+  "files": ["whorl.tsx"]
+}
