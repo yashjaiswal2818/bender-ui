@@ -10,7 +10,7 @@ const TABS = [
   { value: 'code', label: 'Code' },
 ] as const;
 
-/** Unified studio canvas: toolbar + dot-grid live stage, with source one tab over. */
+/** Studio canvas: a toolbar over a plain stage that matches the grid's preview tiles, with the source one tab over. */
 export function Showcase({
   note,
   demo,
@@ -52,12 +52,9 @@ export function Showcase({
         role="tabpanel"
         aria-label="Preview"
         hidden={tab !== 'preview'}
-        className="relative flex min-h-[400px] w-full items-center justify-center bg-[radial-gradient(rgba(255,255,255,0.055)_1px,transparent_1px)] [background-size:20px_20px] p-5 sm:min-h-[460px] sm:p-8"
+        data-stage
+        className="relative flex min-h-[400px] w-full items-center justify-center bg-tile p-5 sm:min-h-[460px] sm:p-8"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(255,255,255,0.04),transparent_70%)]"
-        />
         <div className="relative z-10 w-full">{children}</div>
       </div>
 

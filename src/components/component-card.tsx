@@ -12,7 +12,7 @@ export function ComponentCard({ c, wide = false, position, priority = false }: {
       transitionTypes={['nav-forward']}
       className={`group flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-line bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-2 ${wide ? 'lg:col-span-2' : ''}`}
     >
-      <div className="relative aspect-square overflow-hidden bg-tile">
+      <div className="relative aspect-[4/3] overflow-hidden bg-tile">
         <img
           src={previewSrc(c.name)}
           width={1000}
@@ -20,7 +20,7 @@ export function ComponentCard({ c, wide = false, position, priority = false }: {
           alt={`${c.title}: ${c.blurb}`}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          className="absolute inset-0 size-full object-cover transition-transform duration-[700ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+          className="absolute inset-0 size-full object-cover transition-transform duration-[700ms] ease-[var(--ease-out)] group-hover:scale-[1.015]"
           style={{ objectPosition: position }}
         />
       </div>
