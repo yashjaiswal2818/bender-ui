@@ -1,0 +1,16 @@
+{
+  "name": "kanban-board",
+  "title": "Kanban Board",
+  "category": "Feedback & Data",
+  "order": 93,
+  "description": "A kanban board with drag that feels physical. Pick up a card by any part of it and it lifts and leans with your movement; the other cards slide aside to open a slot, and on release it settles into place. Columns show a count and an optional work-in-progress limit that turns amber when exceeded. From the keyboard, Space picks a card up, the arrow keys move it between positions and columns, and Space drops it, with every move announced to screen readers. You render the card body; the board handles the rest.",
+  "blurb": "Drag-and-drop board with lifting cards, WIP limits and full keyboard moves.",
+  "note": "drag a card to another column, or focus one and press Space then the arrows",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "kanban-board.tsx"
+  ],
+  "demo": "demo.tsx"
+}
