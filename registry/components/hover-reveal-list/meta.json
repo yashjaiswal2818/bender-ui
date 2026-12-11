@@ -1,0 +1,17 @@
+{
+  "name": "hover-reveal-list",
+  "title": "Hover Reveal List",
+  "category": "Sections",
+  "order": 94,
+  "description": "An editorial index for portfolios, case studies or articles. Hovering a row brings up its image, which follows the cursor on a soft spring and leans with your movement; moving to another row wipes the next image in from below while the other rows dim. Keyboard focus shows the preview beside the focused row, and touch screens get a small thumbnail on each row instead. It inherits your text colour, so it fits light and dark pages.",
+  "blurb": "Project index where a cursor-following image wipes in as you hover each row.",
+  "note": "move the cursor down the list",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "hover-reveal-list.tsx"
+  ],
+  "demo": "demo.tsx"
+}
