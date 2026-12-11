@@ -8,6 +8,7 @@ import { Logo } from './logo';
 
 const LINKS = [
   { href: '/components', label: 'Components' },
+  { href: '/templates', label: 'Templates' },
   { href: '/docs', label: 'Docs' },
 ] as const;
 
