@@ -25,10 +25,10 @@ const FOLLOW = { stiffness: 220, damping: 30, mass: 0.7 };
 
 /** The round buttons (GitHub, and the menu's own button), before and after the page has scrolled. */
 const CONTROL_REST = 'bg-white/15 ring-white/25 backdrop-blur-md hover:bg-white/25';
-const CONTROL_SCROLLED = 'bg-[#150c2c]/45 ring-white/15 backdrop-blur-xl shadow-[0_12px_36px_-14px_rgba(10,4,30,0.8)] hover:bg-[#150c2c]/65';
+const CONTROL_SCROLLED = 'bg-[#17161a]/45 ring-white/15 backdrop-blur-xl shadow-[0_12px_36px_-14px_rgba(8,8,10,0.8)] hover:bg-[#17161a]/65';
 /** The same, for the Tuck Menu's button. Only while it is closed, so the paper-white "Close" state is left alone. */
 const TOGGLE_SCROLLED =
-  'aria-[expanded=false]:bg-[#150c2c]/45 aria-[expanded=false]:ring-white/15 aria-[expanded=false]:backdrop-blur-xl aria-[expanded=false]:shadow-[0_12px_36px_-14px_rgba(10,4,30,0.8)] aria-[expanded=false]:hover:bg-[#150c2c]/65';
+  'aria-[expanded=false]:bg-[#17161a]/45 aria-[expanded=false]:ring-white/15 aria-[expanded=false]:backdrop-blur-xl aria-[expanded=false]:shadow-[0_12px_36px_-14px_rgba(8,8,10,0.8)] aria-[expanded=false]:hover:bg-[#17161a]/65';
 
 interface Page {
   label: string;
@@ -130,9 +130,9 @@ function Scene({ items }: { items: Page[] }) {
         initial={false}
         animate={{ opacity: open ? 0 : 1 }}
         transition={{ duration: 0.5 }}
-        className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_58%_46%_at_50%_47%,rgba(12,6,32,0.44),transparent_75%)]"
+        className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_58%_46%_at_50%_47%,rgba(14,13,12,0.44),transparent_75%)]"
       />
-      <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_120%_100%_at_50%_45%,transparent_58%,rgba(8,4,24,0.3)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_120%_100%_at_50%_45%,transparent_58%,rgba(10,10,10,0.3)_100%)]" />
       {/* The top keeps the navbar readable; the bottom holds the caption while the menu is open. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-linear-to-b from-black/25 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-linear-to-t from-black/45 to-transparent" />
@@ -170,7 +170,7 @@ function Glass({ p }: { p: MotionValue<number> }) {
     <motion.span
       aria-hidden
       style={{ opacity: p, scaleX }}
-      className="pointer-events-none absolute inset-0 rounded-full bg-[#150c2c]/45 shadow-[0_12px_36px_-14px_rgba(10,4,30,0.8)] ring-1 ring-white/15 backdrop-blur-xl ring-inset"
+      className="pointer-events-none absolute inset-0 rounded-full bg-[#17161a]/45 shadow-[0_12px_36px_-14px_rgba(8,8,10,0.8)] ring-1 ring-white/15 backdrop-blur-xl ring-inset"
     />
   );
 }

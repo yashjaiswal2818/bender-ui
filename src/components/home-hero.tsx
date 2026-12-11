@@ -11,10 +11,10 @@ import { useHomeScroll } from './home-scroll';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** Each one finishes "Premium components …". They describe real components in the library, so the line is a tour of it. */
+/** Each one finishes "Components …". They describe real components in the library, so the line is a tour of it. */
 const PHRASES = ['worth touching.', 'that tuck away.', 'that lift open.', 'that deal photos.', 'that grow as you point.', 'you actually own.'];
 
-const LEAD = ['Premium', 'components'];
+const LEAD = ['Components'];
 
 /** The typing caret. It is part of the line's width, so the invisible sizer below carries one too. */
 function Caret({ blink = false }: { blink?: boolean }) {
@@ -91,8 +91,8 @@ export function HomeHero() {
       >
         <div className="flex max-w-[1180px] flex-col items-center">
           <h1
-            aria-label={`Premium components ${PHRASES[0]}`}
-            className="font-display text-[clamp(2.3rem,7.6vw,7.4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance text-white [text-shadow:0_2px_44px_rgba(14,6,36,0.4)]"
+            aria-label={`Components ${PHRASES[0]}`}
+            className="font-display text-[clamp(2.3rem,7.6vw,7.4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance text-white [text-shadow:0_2px_44px_rgba(12,12,12,0.35)]"
           >
             <span aria-hidden className="block">
               {LEAD.map((w, i) => (
@@ -102,7 +102,7 @@ export function HomeHero() {
               ))}
             </span>
             {/* The invisible full phrase (caret included) gives the line its width, so typed letters never shift or wrap it. */}
-            <span aria-hidden className="mt-[0.02em] block text-[#fcc6ec]">
+            <span aria-hidden className="mt-[0.02em] block text-white/60">
               <span className="relative inline-block text-left">
                 <span className="invisible">
                   {phrase}
@@ -123,7 +123,7 @@ export function HomeHero() {
 
           <motion.p
             {...rise(1.25, 18)}
-            className="mt-7 max-w-[46ch] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-white/85 [text-shadow:0_1px_20px_rgba(14,6,36,0.35)]"
+            className="mt-7 max-w-[46ch] text-[clamp(16px,1.35vw,19px)] leading-[1.6] text-white/85 [text-shadow:0_1px_20px_rgba(12,12,12,0.3)]"
           >
             Open-source React components you can try live on the page, then take with one command.
           </motion.p>
@@ -132,11 +132,11 @@ export function HomeHero() {
             <Link
               href="/components"
               transitionTypes={['nav-forward']}
-              className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[15px] font-medium text-[#1a1230] shadow-[0_14px_34px_-14px_rgba(20,8,50,0.7)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-white"
+              className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[15px] font-medium text-[#161514] shadow-[0_14px_34px_-14px_rgba(10,10,10,0.6)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-white"
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-[#cdb9ff]/55 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-black/[0.06] to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
               />
               <span className="relative">Browse the components</span>
               <ArrowRight size={16} aria-hidden className="relative transition-transform duration-300 group-hover:translate-x-1" />

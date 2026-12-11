@@ -131,7 +131,7 @@ export function ComponentsMarquee({ items }: { items: MarqueeItem[] }) {
   return (
     <section
       aria-labelledby="built"
-      className="relative overflow-hidden rounded-t-[clamp(24px,3.2vw,48px)] border-t border-white/10 bg-[#100e16] text-white shadow-[0_-40px_90px_-30px_rgba(8,4,24,0.7)]"
+      className="relative overflow-hidden rounded-t-[clamp(24px,3.2vw,48px)] border-t border-white/10 bg-[#111113] text-white shadow-[0_-40px_90px_-30px_rgba(8,4,24,0.7)]"
     >
       {/* The sky's last colour spilling onto the sheet, from the top edge and gone by the first row. A plain gradient, not a glow. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[55%] bg-linear-to-b from-[#ee9a90]/[0.16] to-transparent" />
