@@ -1,0 +1,17 @@
+{
+  "name": "mention-input",
+  "title": "Mention Input",
+  "category": "Controls",
+  "order": 96,
+  "description": "A comment box that understands @mentions. Type @ and a list of people opens right at the caret, filtering as you type; arrow keys move, Enter or Tab inserts, Escape closes. Mentions are tinted inside the text and behave as one piece, so Backspace at the end of one removes the whole name. Cmd/Ctrl+Enter submits. It is a real textarea underneath, so undo, selection, spellcheck and screen readers work as normal, and renderMentions turns saved text back into highlighted mentions.",
+  "blurb": "Comment box with @mention suggestions at the caret and atomic mention tokens.",
+  "note": "type @ then a name; Backspace after a mention removes it whole",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "mention-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}
