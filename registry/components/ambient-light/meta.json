@@ -1,0 +1,16 @@
+{
+  "name": "ambient-light",
+  "title": "Ambient Light",
+  "category": "Sections",
+  "order": 77,
+  "description": "A hero backdrop lit by one soft light source. Light falls from a corner onto a tonal surface, the far corner sinks into shade, optional blind slats cut across the light, and fine grain makes it read as a photographed surface rather than a digital gradient. The light breathes and the slats drift very slowly, and both hold still for reduced motion and off screen. Five presets (three light, two dark) or your own surface, light and shade colours.",
+  "blurb": "Hero backdrop lit by one soft light through blinds, with tonal presets and grain.",
+  "note": "switch the lighting presets below the hero",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "ambient-light.tsx"
+  ],
+  "demo": "demo.tsx"
+}

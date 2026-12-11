@@ -84,7 +84,7 @@ Live at **https://ui.benderai.app**.
 | [Dotted Globe](https://ui.benderai.app/components/dotted-globe) | Draggable dotted globe with pulsing markers and arcs that carry a light. |
 | [Pointer Grid](https://ui.benderai.app/components/pointer-grid) | Dot-grid background that parts around the cursor and ripples on click. |
 | [Logo Grid](https://ui.benderai.app/components/logo-grid) | Customer logo grid where cells swap one at a time with a blur-slide. |
-| [Mesh Gradient](https://ui.benderai.app/components/mesh-gradient) | Drifting colour fields with tuned palettes, cursor lean and film grain. |
+| [Ambient Light](https://ui.benderai.app/components/ambient-light) · **New** | Hero backdrop lit by one soft light through blinds, with tonal presets and grain. |
 | [Site Footer](https://ui.benderai.app/components/site-footer) | Editorial footer with newsletter, link columns, live status and a big wordmark. |
 | [CTA Section](https://ui.benderai.app/components/cta-section) | Closing CTA with dual buttons, copyable command, rating row and trust ticker. |
 | [Versus Table](https://ui.benderai.app/components/versus-table) | Us-vs-them comparison with competitor switcher, groups and coverage bars. |
