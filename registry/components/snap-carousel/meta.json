@@ -1,0 +1,17 @@
+{
+  "name": "snap-carousel",
+  "title": "Snap Carousel",
+  "category": "Sections",
+  "order": 99,
+  "description": "A horizontal carousel built on native scroll snapping, so trackpads, touch and scroll wheels all feel right. Cards line up from the left like a shelf, or centre one at a time, and ease back slightly as they slide out of view. On desktop you can also drag it with the mouse and flick it, and it settles on the nearest card without registering a click. Arrow buttons, a position bar and the arrow keys on the focused track move one card at a time, and nothing ever moves on its own.",
+  "blurb": "Scroll-snap carousel with focus easing, mouse flick, buttons and position bar.",
+  "note": "scroll, swipe or drag the cards; use the arrows or the dots",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "snap-carousel.tsx"
+  ],
+  "demo": "demo.tsx"
+}
