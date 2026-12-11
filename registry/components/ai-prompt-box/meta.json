@@ -1,0 +1,17 @@
+{
+  "name": "ai-prompt-box",
+  "title": "AI Prompt Box",
+  "category": "Controls",
+  "order": 91,
+  "description": "The chat composer every AI product needs. The input grows as you type, files attach by button, drag-and-drop or paste (images show thumbnails), a model picker opens a keyboard-friendly list with descriptions and badges, and a web search toggle sits beside it. The Send button turns into Stop with a spinning ring while a reply is written. Enter sends, Shift+Enter adds a line, Escape stops. Suggestion chips fill the box while it is empty, and a counter appears near the character limit.",
+  "blurb": "Chat composer with attachments, model picker, search toggle and Send-to-Stop button.",
+  "note": "pick a suggestion and press Enter; press Stop while it answers",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "ai-prompt-box.tsx"
+  ],
+  "demo": "demo.tsx"
+}
