@@ -1,0 +1,16 @@
+{
+  "name": "range-histogram",
+  "title": "Range Histogram",
+  "category": "Controls",
+  "order": 95,
+  "description": "A range filter with the shape of the data drawn above it, like the price filter on a booking site. Bars inside the range take the accent so you can see how much you are including. Drag either thumb, click the track to send the nearer thumb there, or type exact values in the fields below. Thumbs never cross, and both work from the keyboard with arrows, Page Up/Down, Home and End.",
+  "blurb": "Dual-thumb price filter with a live histogram and typed min/max fields.",
+  "note": "drag a thumb or click the track; the bars inside the range light up",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "range-histogram.tsx"
+  ],
+  "demo": "demo.tsx"
+}
