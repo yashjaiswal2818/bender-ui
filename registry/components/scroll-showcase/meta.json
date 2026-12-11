@@ -1,0 +1,17 @@
+{
+  "name": "scroll-showcase",
+  "title": "Scroll Showcase",
+  "category": "Sections",
+  "order": 90,
+  "description": "A product reveal for landing pages. The section pins while you scroll: the headline drifts up and blurs away while a browser window holding your product screen tips forward from a tilted, receding pose, settles flat, and grows slightly as feature callouts appear over it one by one. Works with the page or any scrolling container, and shows a plain, flat layout for people who prefer reduced motion.",
+  "blurb": "Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear.",
+  "note": "scroll inside the window to play the reveal",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "scroll-showcase.tsx"
+  ],
+  "demo": "demo.tsx"
+}
