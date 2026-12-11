@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-86 components in four groups. Each name links to its live page.
+89 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -37,6 +37,7 @@ Live at **https://ui.benderai.app**.
 | [Date Range Picker](https://ui.benderai.app/components/date-range-picker) | Two-month range picker with presets, hover preview and keyboard control. |
 | [Auth Card](https://ui.benderai.app/components/auth-card) | Sign-in and sign-up card with social buttons, strength meter and magic link. |
 | [AI Prompt Box](https://ui.benderai.app/components/ai-prompt-box) · **New** | Chat composer with attachments, model picker, search toggle and Send-to-Stop button. |
+| [Filter Bar](https://ui.benderai.app/components/filter-bar) · **New** | Linear-style filter chips: pick a field, pick values, flip operators inline. |
 
 ### Navigation
 
@@ -91,6 +92,7 @@ Live at **https://ui.benderai.app**.
 | [Integrations Grid](https://ui.benderai.app/components/integrations-grid) | Searchable integrations directory with category chips and connect buttons. |
 | [Article Cards](https://ui.benderai.app/components/article-cards) | Blog index with a featured story, hover-zoom covers and drawn underlines. |
 | [Scroll Showcase](https://ui.benderai.app/components/scroll-showcase) · **New** | Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear. |
+| [Hover Reveal List](https://ui.benderai.app/components/hover-reveal-list) · **New** | Project index where a cursor-following image wipes in as you hover each row. |
 
 ### Feedback & Data
 
@@ -113,6 +115,7 @@ Live at **https://ui.benderai.app**.
 | [Area Chart](https://ui.benderai.app/components/area-chart) | Smooth colourful area chart with scrub tooltip and animated legend toggles. |
 | [Data Table](https://ui.benderai.app/components/data-table) | Sortable, selectable table with a rising bulk-action bar and row menus. |
 | [Stat Cards](https://ui.benderai.app/components/stat-cards) | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
+| [Kanban Board](https://ui.benderai.app/components/kanban-board) · **New** | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
 
 ## Add a component to your project
 
