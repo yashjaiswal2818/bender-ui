@@ -1,0 +1,17 @@
+{
+  "name": "wheel-picker",
+  "title": "Wheel Picker",
+  "category": "Controls",
+  "order": 98,
+  "description": "An iOS-style wheel for picking from short lists, such as a day and time. Drag a column and flick it: it coasts, rubber-bands at the ends and settles on the nearest row with a spring. The mouse wheel and arrow keys step one row at a time, Page Up/Down step five, and clicking a row brings it to the centre. Rows tilt and fade away from the centre band like a drum, and each column is announced as a spin button.",
+  "blurb": "iOS-style drum picker with flick momentum, snapping and keyboard steps.",
+  "note": "drag or flick a column, scroll over it, or use the arrow keys",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "wheel-picker.tsx"
+  ],
+  "demo": "demo.tsx"
+}
