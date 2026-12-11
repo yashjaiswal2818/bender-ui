@@ -1,0 +1,17 @@
+{
+  "name": "filter-bar",
+  "title": "Filter Bar",
+  "category": "Controls",
+  "order": 92,
+  "description": "Linear-style filters for tables and lists. Filter opens a searchable list of fields; picking one goes straight to its values, and each filter becomes an editable chip: click the operator to flip it (is / is not, contains / does not contain), click the value to change the selection, or remove it. Multi-value chips name their values and read as \"is any of\". Ships with an applyFilters helper, works fully from the keyboard, and Backspace in an empty search steps back to the field list.",
+  "blurb": "Linear-style filter chips: pick a field, pick values, flip operators inline.",
+  "note": "click Add, pick a field, then click a chip's operator to flip it",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "filter-bar.tsx"
+  ],
+  "demo": "demo.tsx"
+}
