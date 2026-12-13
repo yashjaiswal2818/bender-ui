@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { COMPONENTS, getComponent } from '@/lib/catalog';
 import { DEMOS } from '@/lib/demos';
-import { componentHref } from '@/lib/site';
+import { SITE, componentHref } from '@/lib/site';
 import { CN_UTILS, CODE_PALETTE, getSource } from '@/lib/source';
 import { Showcase } from '@/components/showcase';
 import { Install } from '@/components/install';
@@ -23,7 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
   const c = getComponent(name);
   if (!c) return { title: 'Component not found' };
-  return { title: c.title, description: c.description };
+  const card = { url: `/og/${c.name}.jpg`, width: 1200, height: 630, alt: `${c.title}, a Bender UI component` };
+  return {
+    title: c.title,
+    description: c.description,
+    openGraph: { siteName: SITE.name, type: 'website', images: [card] },
+    twitter: { card: 'summary_large_image', images: [card.url] },
+  };
 }
 
 export default async function ComponentPage({ params }: Props) {

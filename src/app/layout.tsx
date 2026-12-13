@@ -11,13 +11,16 @@ const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-hanken', dis
 const display = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-bricolage', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains', display: 'swap' });
 
+// Share card for links pasted into X, LinkedIn, Slack. One per component lives in public/og/<name>.jpg.
+const OG_DEFAULT = { url: '/og/default.jpg', width: 1200, height: 630, alt: `${SITE.name}: React components worth touching` };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name}: React components worth touching`, template: `%s · ${SITE.name}` },
   description:
     'Open-source React components you can try live on the page, then take with one command. Each one comes with its code, its props and a prompt for your AI.',
-  openGraph: { siteName: SITE.name, type: 'website' },
-  twitter: { card: 'summary_large_image' },
+  openGraph: { siteName: SITE.name, type: 'website', images: [OG_DEFAULT] },
+  twitter: { card: 'summary_large_image', images: [OG_DEFAULT.url] },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
