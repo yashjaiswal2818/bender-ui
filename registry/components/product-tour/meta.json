@@ -1,0 +1,17 @@
+{
+  "name": "product-tour",
+  "title": "Product Tour",
+  "category": "Navigation",
+  "order": 107,
+  "description": "An onboarding tour that points at the real thing, in one file with no tour package. Give it a list of steps, each with a CSS selector or a function that finds the element, and a spotlight cuts out that element while the rest of the page dims. Between steps the spotlight glides to the next target and the card follows, choosing the side with room for it and flipping when it would run off the screen. It scrolls a target into view if needed and keeps tracking it through scrolling, resizing and layout shifts. A step with no target becomes a centred welcome or finish. The keyboard works: the arrow keys move between steps, Escape leaves, Tab stays inside the card, and focus goes back to where it was when the tour ends. The card is a labelled dialog, and with Reduce Motion on, the spotlight jumps instead of gliding.",
+  "blurb": "Spotlight that glides between real elements, with a card that picks its side, plus keyboard and screen reader support.",
+  "note": "press Take the tour, then use the arrow keys or the Next button",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "product-tour.tsx"
+  ],
+  "demo": "demo.tsx"
+}

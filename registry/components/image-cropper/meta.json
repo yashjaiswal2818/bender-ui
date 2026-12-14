@@ -1,0 +1,17 @@
+{
+  "name": "image-cropper",
+  "title": "Image Cropper",
+  "category": "Controls",
+  "order": 106,
+  "description": "Crop a picture without installing a cropping package. Give it an image and a ratio, and the visitor drags the photo under a fixed frame, zooms with a slider, the plus and minus buttons, a trackpad pinch, two fingers on a phone or Command-scroll (a plain scroll still scrolls the page), and moves it with the arrow keys. The frame can be square, round for an avatar, or any ratio, and it morphs smoothly when the ratio changes. It never lets the frame leave the picture. It reports the crop as pixels of the original image, so you can preview it live, and the exported cropToBlob helper cuts exactly that area out at a size you choose, as PNG, JPEG or WebP, with see-through corners for a round avatar. The picture never leaves the browser.",
+  "blurb": "Drag, zoom and pinch under a fixed frame, then export the exact crop as a PNG, JPEG or WebP.",
+  "note": "drag the photo, zoom with the slider, switch the shape, then Save crop",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "image-cropper.tsx"
+  ],
+  "demo": "demo.tsx"
+}

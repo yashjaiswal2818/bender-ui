@@ -1,0 +1,17 @@
+{
+  "name": "color-picker",
+  "title": "Color Picker",
+  "category": "Controls",
+  "order": 105,
+  "description": "A colour picker you can own as one file, with no package behind it. Drag in the field for saturation and brightness, slide for hue and opacity, or type a value: hex, rgb or hsl, with the arrow keys nudging numbers and a bad hex shown as an error without losing what you typed. It reads and writes #rgb, #rgba, #rrggbb and #rrggbbaa, hands you the colour in every format on each change, and keeps the hue steady when you drag through grey or black. Where the browser has an eyedropper you can sample any pixel on screen. It also shows how readable white and black text are on the colour you chose, scored against WCAG, so a brand colour is checked while you pick it.",
+  "blurb": "Saturation field, hue and opacity sliders, hex/rgb/hsl fields, eyedropper and a built-in WCAG contrast check.",
+  "note": "drag in the field, then type a hex like #0ea5e9 and watch the text contrast change",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "color-picker.tsx"
+  ],
+  "demo": "demo.tsx"
+}

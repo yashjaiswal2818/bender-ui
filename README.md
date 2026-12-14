@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-99 components in four groups. Each name links to its live page.
+104 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -44,6 +44,9 @@ Live at **https://ui.benderai.app**.
 | [Wheel Picker](https://ui.benderai.app/components/wheel-picker) · **New** | iOS-style drum picker with flick momentum, snapping and keyboard steps. |
 | [Payment Card](https://ui.benderai.app/components/payment-card) · **New** | Checkout form with a live card that tilts, flips to the CVC and validates as you type. |
 | [Split Pane](https://ui.benderai.app/components/split-pane) · **New** | Resizable panels with snap guides, a live size readout, collapsing and full keyboard control. |
+| [Color Picker](https://ui.benderai.app/components/color-picker) · **New** | Saturation field, hue and opacity sliders, hex/rgb/hsl fields, eyedropper and a built-in WCAG contrast check. |
+| [Image Cropper](https://ui.benderai.app/components/image-cropper) · **New** | Drag, zoom and pinch under a fixed frame, then export the exact crop as a PNG, JPEG or WebP. |
+| [Time Picker](https://ui.benderai.app/components/time-picker) · **New** | Segmented field you can type into, plus a draggable dial with min and max, 12 or 24 hour and quick picks. |
 
 ### Navigation
 
@@ -62,6 +65,8 @@ Live at **https://ui.benderai.app**.
 | [Detent Sheet](https://ui.benderai.app/components/detent-sheet) | Bottom sheet with velocity-aware detents and a receding backdrop. |
 | [App Sidebar](https://ui.benderai.app/components/app-sidebar) | Collapsible app sidebar with workspace switcher, nested items and usage meter. |
 | [Dropdown Menu](https://ui.benderai.app/components/dropdown-menu) · **New** | Menu with a gliding highlight, submenus, checkboxes, radios, typeahead and full keyboard support. |
+| [Product Tour](https://ui.benderai.app/components/product-tour) · **New** | Spotlight that glides between real elements, with a card that picks its side, plus keyboard and screen reader support. |
+| [Tree View](https://ui.benderai.app/components/tree-view) · **New** | Keyboard-first tree with tri-state checkboxes, rename in place, filter with highlights and range selection. |
 
 ### Sections
 

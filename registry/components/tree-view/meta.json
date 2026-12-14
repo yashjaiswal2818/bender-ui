@@ -1,0 +1,17 @@
+{
+  "name": "tree-view",
+  "title": "Tree View",
+  "category": "Navigation",
+  "order": 108,
+  "description": "A tree for file explorers, nested filters and permission pickers, built the way screen readers and keyboards expect. Folders open and close with the rows cascading in and out, and every row carries its level, position and open state. The keyboard works as in a desktop file browser: arrows move, Right opens a folder or steps into it, Left closes it or steps out to the parent, Home and End jump to the ends, typing a letter jumps to a label, an asterisk opens all siblings, and F2 renames in place. Select one row or many, with Ctrl or Command-click, Shift-click and Shift with the arrows. Turn on checkboxes and a folder works out its own tick or dash from what is inside it. A filter keeps only the matching rows and their parents, highlights the match and opens the folders that hold it. Icons follow file extensions and can be replaced. Describe the tree as plain nested data.",
+  "blurb": "Keyboard-first tree with tri-state checkboxes, rename in place, filter with highlights and range selection.",
+  "note": "click a folder, press the arrow keys, F2 to rename, or switch to Pick files and tick a folder",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "tree-view.tsx"
+  ],
+  "demo": "demo.tsx"
+}

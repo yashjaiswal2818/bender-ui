@@ -1,0 +1,17 @@
+{
+  "name": "time-picker",
+  "title": "Time Picker",
+  "category": "Controls",
+  "order": 109,
+  "description": "A time field you can type into or drag. The field is split into hours, minutes and AM/PM, each a real spin button: type digits and it jumps ahead when the number is complete, use the arrow keys, clear a part with Backspace, press a or p for AM and PM, or paste text like 2:30 pm, 14:05 or 930. A clock button opens a dial where you drag a hand to the hour, which then moves on to the minutes, snapping to the step you choose, with the hand taking the short way round. It works on a 12 or 24 hour clock, with a second ring of afternoon hours in 24-hour mode. Set an earliest and a latest time and the dial greys out what is out of range while the field explains it. Quick-pick buttons, a hidden input for forms, controlled or uncontrolled use, and the popover flips above the field when there is no room below. With Reduce Motion on, the hand jumps.",
+  "blurb": "Segmented field you can type into, plus a draggable dial with min and max, 12 or 24 hour and quick picks.",
+  "note": "type a time, press an arrow key, or open the clock and drag the hand",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "time-picker.tsx"
+  ],
+  "demo": "demo.tsx"
+}
