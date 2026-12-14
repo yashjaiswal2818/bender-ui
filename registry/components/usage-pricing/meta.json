@@ -1,0 +1,17 @@
+{
+  "name": "usage-pricing",
+  "title": "Usage Pricing",
+  "category": "Sections",
+  "order": 102,
+  "description": "A pricing calculator for usage-based products. The slider is cut into one slice per pricing tier, so the shape of your pricing is visible before anyone reads a table: drag through the slices and the track warms from amber to red, a bubble follows the thumb, and the monthly price counts to its new value. Type a number, or 250k or 2.4M, to jump straight to it. A line-by-line breakdown shows what each tier costs, and a yearly switch shows the discount and what it saves. Built on a real range input, so keyboard, touch and screen readers work.",
+  "blurb": "Usage-based pricing calculator with a tiered slider, live breakdown and a yearly switch.",
+  "note": "drag the slider through the tiers, type 5M, or switch to yearly",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "usage-pricing.tsx"
+  ],
+  "demo": "demo.tsx"
+}

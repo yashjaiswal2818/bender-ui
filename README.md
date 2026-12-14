@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-94 components in four groups. Each name links to its live page.
+99 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -42,6 +42,8 @@ Live at **https://ui.benderai.app**.
 | [Mention Input](https://ui.benderai.app/components/mention-input) · **New** | Comment box with @mention suggestions at the caret and atomic mention tokens. |
 | [Tag Input](https://ui.benderai.app/components/tag-input) · **New** | Chip input with paste-to-split, validation, duplicate shake and suggestions. |
 | [Wheel Picker](https://ui.benderai.app/components/wheel-picker) · **New** | iOS-style drum picker with flick momentum, snapping and keyboard steps. |
+| [Payment Card](https://ui.benderai.app/components/payment-card) · **New** | Checkout form with a live card that tilts, flips to the CVC and validates as you type. |
+| [Split Pane](https://ui.benderai.app/components/split-pane) · **New** | Resizable panels with snap guides, a live size readout, collapsing and full keyboard control. |
 
 ### Navigation
 
@@ -59,6 +61,7 @@ Live at **https://ui.benderai.app**.
 | [Dynamic Toolbar](https://ui.benderai.app/components/dynamic-toolbar) | Compact floating toolbar that springs smoothly into a search bar. |
 | [Detent Sheet](https://ui.benderai.app/components/detent-sheet) | Bottom sheet with velocity-aware detents and a receding backdrop. |
 | [App Sidebar](https://ui.benderai.app/components/app-sidebar) | Collapsible app sidebar with workspace switcher, nested items and usage meter. |
+| [Dropdown Menu](https://ui.benderai.app/components/dropdown-menu) · **New** | Menu with a gliding highlight, submenus, checkboxes, radios, typeahead and full keyboard support. |
 
 ### Sections
 
@@ -98,6 +101,7 @@ Live at **https://ui.benderai.app**.
 | [Scroll Showcase](https://ui.benderai.app/components/scroll-showcase) | Pinned product reveal: a tilted window tips flat as you scroll, then callouts appear. |
 | [Hover Reveal List](https://ui.benderai.app/components/hover-reveal-list) | Project index where a cursor-following image wipes in as you hover each row. |
 | [Snap Carousel](https://ui.benderai.app/components/snap-carousel) · **New** | Scroll-snap carousel with focus easing, mouse flick, buttons and position bar. |
+| [Usage Pricing](https://ui.benderai.app/components/usage-pricing) · **New** | Usage-based pricing calculator with a tiered slider, live breakdown and a yearly switch. |
 
 ### Feedback & Data
 
@@ -121,6 +125,7 @@ Live at **https://ui.benderai.app**.
 | [Data Table](https://ui.benderai.app/components/data-table) | Sortable, selectable table with a rising bulk-action bar and row menus. |
 | [Stat Cards](https://ui.benderai.app/components/stat-cards) | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
 | [Kanban Board](https://ui.benderai.app/components/kanban-board) | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
+| [Bar Chart](https://ui.benderai.app/components/bar-chart) · **New** | Dashboard bar chart with a gliding tooltip, previous-period markers and springy data changes. |
 
 ## Templates
 

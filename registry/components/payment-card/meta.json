@@ -1,0 +1,17 @@
+{
+  "name": "payment-card",
+  "title": "Payment Card",
+  "category": "Controls",
+  "order": 101,
+  "description": "A card checkout form with a live card above it. The card tilts toward the pointer with a soft light, shows each digit as you type it, glides a highlight to the field you are in, and flips to its back when you reach the CVC. The number groups itself by network (4-6-5 for American Express), keeps the caret where you are typing, and is checked with the Luhn sum. Expiry is formatted as you type, mistakes are named after you leave a field, and the pay button runs from idle to processing to paid. Built on real inputs with autofill attributes, so password managers and browsers fill it. It never sends the details anywhere: you get them in onSubmit.",
+  "blurb": "Checkout form with a live card that tilts, flips to the CVC and validates as you type.",
+  "note": "type an expiry, then the CVC: the card flips; or tap Pay to see the checks",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "payment-card.tsx"
+  ],
+  "demo": "demo.tsx"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "split-pane",
+  "title": "Split Pane",
+  "category": "Controls",
+  "order": 103,
+  "description": "Resizable panels for editors, inboxes and dashboards. Drag a handle and a size readout follows it, dashed guides appear at 25, 33, 50, 67 and 75 percent and the handle snaps to them; drag past a pane's minimum and it tucks away. Double-click or press Enter on a handle to collapse and restore its pane with a spring. Each handle is a keyboard-focusable separator that follows the window splitter pattern: arrows move it, Shift moves it faster, Home and End jump to the limits. Panes can be side by side or stacked, and a split pane can sit inside another.",
+  "blurb": "Resizable panels with snap guides, a live size readout, collapsing and full keyboard control.",
+  "note": "drag a handle toward 50%, drag a pane shut, or focus a handle and use the arrow keys",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "split-pane.tsx"
+  ],
+  "demo": "demo.tsx"
+}

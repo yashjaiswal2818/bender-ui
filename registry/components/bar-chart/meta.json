@@ -1,0 +1,17 @@
+{
+  "name": "bar-chart",
+  "title": "Bar Chart",
+  "category": "Feedback & Data",
+  "order": 100,
+  "description": "A dashboard bar chart that feels finished. The bars spring up one after another when the chart scrolls into view, then follow the data with a spring whenever it changes. One bar stays lit and the rest dim as you move, a tooltip glides from bar to bar and shows the change against the previous period, and a thin marker on every bar shows where that period was. Arrow keys, Home and End step through the bars, and screen readers hear each value. Optional average line.",
+  "blurb": "Dashboard bar chart with a gliding tooltip, previous-period markers and springy data changes.",
+  "note": "move across the bars or use the arrow keys, then switch the range",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "bar-chart.tsx"
+  ],
+  "demo": "demo.tsx"
+}

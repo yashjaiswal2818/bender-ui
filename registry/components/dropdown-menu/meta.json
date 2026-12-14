@@ -1,0 +1,17 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "category": "Navigation",
+  "order": 104,
+  "description": "A menu with the details done. The panel springs open from its trigger, the rows settle in one after another, and a single highlight pill glides from item to item as you hover or arrow through them. It holds items with icons and shortcut hints, destructive actions, checkboxes, radio groups, labels, separators and nested submenus that flip to the other side when they would run off the screen. The keyboard works the way people expect: arrows, Home and End move, typing a letter jumps to a label, Right and Left open and close submenus, Enter chooses, Escape closes and hands focus back. Each row carries the right menu roles for screen readers. Describe it with data, with no wrapper components.",
+  "blurb": "Menu with a gliding highlight, submenus, checkboxes, radios, typeahead and full keyboard support.",
+  "note": "open it, then use the arrow keys, type a letter, or point at Invite people",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "dropdown-menu.tsx"
+  ],
+  "demo": "demo.tsx"
+}
