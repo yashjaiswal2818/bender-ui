@@ -1,0 +1,16 @@
+{
+  "name": "virtual-list",
+  "title": "Virtual List",
+  "category": "Feedback & Data",
+  "order": 115,
+  "description": "A list that stays fast at a hundred thousand rows. Only the rows you can see, plus a few either side, are on the page, and every row can be any height: rows are measured as they appear, and when one above the viewport changes size the list moves the scroll position so what you are reading does not jump. Day or section headers can pin to the top and get pushed out by the next one, like a phone's contacts list. Jump to any row with a ref, followOutput keeps a log pinned to the bottom until you scroll up, and onEndReached with hasMore and loading gives you infinite scrolling. A row that holds keyboard focus stays mounted even when it scrolls out of view, so tabbing never loses its place. The size table is a Fenwick tree, so finding a row from a scroll position or changing a row's height takes about twenty steps even with a million rows.",
+  "blurb": "100,000 rows of any height, pinned section headers, jump-to-row and a log that follows its tail.",
+  "note": "open a row to change its height, jump to event 52,000, or switch to the live tail and scroll up",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "virtual-list.tsx"
+  ],
+  "demo": "demo.tsx"
+}
