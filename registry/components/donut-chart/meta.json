@@ -1,0 +1,16 @@
+{
+  "name": "donut-chart",
+  "title": "Donut Chart",
+  "category": "Feedback & Data",
+  "order": 119,
+  "description": "A donut chart for the part of a dashboard that shows how a total splits up. The slices sweep in clockwise from the top, glide to their new sizes when the data changes, and the total in the middle counts up or down to its new value. Hover a slice, or focus the chart and use the arrow keys, and it grows while the others dim; the middle swaps to that slice's name, value and share. The legend is also the control: click a channel and it leaves the ring, the rest share it, and their percentages are recalculated. Percentages are rounded so that they always add up to exactly 100, which most chart code does not guarantee. Give a slice any colour or let the built-in palette choose, change the ring's size, thickness and gaps, and draw the centre yourself with the center prop. A slice too small to see is still drawn as a 2px sliver, so no category quietly disappears, a single slice becomes a whole ring, and a chart with nothing to show says so. Screen readers get a plain list of every slice with its value and share.",
+  "blurb": "Sweeping slices, a counting total, hover and arrow-key focus, a legend that toggles slices and percentages that sum to 100.",
+  "note": "hover a slice, click a channel in the legend to remove it, then switch the period",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "donut-chart.tsx"
+  ],
+  "demo": "demo.tsx"
+}
