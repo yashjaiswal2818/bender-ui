@@ -1,0 +1,16 @@
+{
+  "name": "number-input",
+  "title": "Number Input",
+  "category": "Controls",
+  "order": 111,
+  "description": "A number field that behaves like the ones in design tools and banking apps. It formats as you type, with the right grouping and decimal mark for the locale, so 1,249.50 becomes ₹12,49,950.50 or 1.249,50 € just by changing a prop, and the caret stays where you left it. Pasted text is read in that locale, a currency or unit sits in the right place, and typing past the limits is allowed until you leave the field, when it snaps back. Arrow keys step, Shift goes ten times further, Alt ten times finer, Page Up and Down take big steps, and the wheel works only while the field has focus. Hold the minus or plus to repeat, or grab the label and drag it sideways to scrub the value, with a little pill showing how far you have moved. Steps are decimal-safe, so 0.1 + 0.2 is 0.3.",
+  "blurb": "Locale-aware formatting as you type, caret-safe editing, hold-to-repeat buttons and a drag-to-scrub label.",
+  "note": "drag the Seats label sideways, then switch to India or Germany and watch the price reformat",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "number-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}
