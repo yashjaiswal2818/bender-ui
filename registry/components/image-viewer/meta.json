@@ -1,0 +1,17 @@
+{
+  "name": "image-viewer",
+  "title": "Image Viewer",
+  "category": "Sections",
+  "order": 117,
+  "description": "Two ways to look closely at a picture, in one file. ImageViewer is a surface you can zoom and move around: pinch on a phone or trackpad, hold Ctrl or ⌘ and scroll, drag to pan and let go to glide, double-click or double-tap to jump in on a spot. A zoom that stays pinned under your cursor, a pan that never lets the image leave a gap, and a small map of the whole picture that you can drag. The keyboard works too: plus, minus, 0 for fit, 1 for actual size and the arrows to move. At 300% and beyond a bitmap is drawn as crisp squares so you can see pixels. ZoomImage is the thumbnail that opens it: click and the photo lifts out of the page and flies to the middle of the screen over a dimmed, blurred backdrop, then closes the same way back to where it came from. Escape or a tap on the backdrop closes it, focus is kept inside and returned afterwards, and the page behind does not scroll. With Reduce Motion on, everything happens without the movement.",
+  "blurb": "Pan, pinch and double-tap zoom with momentum and a minimap, plus a thumbnail that lifts into a full-screen viewer.",
+  "note": "hold ⌘ or Ctrl and scroll over the photo, drag it, then click a thumbnail to open it full screen",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "image-viewer.tsx"
+  ],
+  "demo": "demo.tsx"
+}
