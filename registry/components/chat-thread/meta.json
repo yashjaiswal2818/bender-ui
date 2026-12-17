@@ -1,0 +1,17 @@
+{
+  "name": "chat-thread",
+  "title": "Chat Thread",
+  "category": "Sections",
+  "order": 113,
+  "description": "The chat window every AI app ends up building, with the hard part done: markdown that renders properly while it is still arriving. The parser is in the file (headings, lists with nesting and tasks, tables, quotes, code fences, bold, italic, links) and it tidies unfinished text as it streams, so an open code block, a half-typed **bold** or a link whose address has not arrived yet never flashes as raw symbols. Code blocks are highlighted and have a copy button; links are checked, and anything that is not http, mail, phone or a page path is shown as plain text. Nothing is injected as HTML. The thread keeps the newest words in view while it writes, stops following when you scroll up and offers a jump back, the composer grows with your text and ignores Enter while an input method is composing, and a stop button replaces send while a reply is streaming. Feed it messages and handle onSend; the demo replays prepared answers so you can see it work without a key.",
+  "blurb": "Streaming markdown that never flashes raw symbols, highlighted code, scroll that follows or lets go, stop and regenerate.",
+  "note": "ask one of the suggestions, then scroll up mid-answer and use the jump button",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "chat-thread.tsx"
+  ],
+  "demo": "demo.tsx"
+}
