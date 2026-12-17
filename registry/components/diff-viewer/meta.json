@@ -1,0 +1,16 @@
+{
+  "name": "diff-viewer",
+  "title": "Diff Viewer",
+  "category": "Feedback & Data",
+  "order": 116,
+  "description": "A diff the way a code review shows it, without a diff library. Give it two strings and it finds the fewest possible changes between them (the same algorithm git uses), shows them side by side or in one column, and marks the exact words that changed inside a line, not just the whole line. Long unchanged stretches fold into a row you can open sixty lines at a time or all at once, so a three-thousand-line file with five edits is a screen of content. Next and previous change buttons, or the N and P keys, walk through the changes and keep your place. A switch ignores whitespace, so a reformat disappears and the real edits remain. Copy patch puts a standard unified diff on the clipboard that patch and git apply accept; that output was checked against the real patch tool. Added and removed lines carry a plus or minus as well as a colour, the layout can follow the width of its container, and renderLine lets you draw each line with your own syntax highlighter.",
+  "blurb": "Split or unified diffs with word-level marks, folding, change navigation and a copy-patch button that really applies.",
+  "note": "open the 3,000 lines example, press N to step through changes, or turn on Ignore whitespace on the code example",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    "diff-viewer.tsx"
+  ],
+  "demo": "demo.tsx"
+}
