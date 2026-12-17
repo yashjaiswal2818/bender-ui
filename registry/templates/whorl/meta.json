@@ -3,10 +3,17 @@
   "title": "Whorl",
   "category": "Studio & agency",
   "order": 1,
-  "description": "A loud, colourful one-page site for an independent creative studio. The hero is a wheel of photos around the wordmark that drifts on its own and spins when you drag and flick it. Then a headline with photo pills set between the words, selected work as full-bleed cards that stack as you scroll, services as colour columns that open into photos on hover, a pile of quote cards you can flick or swipe through, and a footer built from two counter-turning rings of text around a Start a project button. Every name, project and quote is made up; photos are from Unsplash.",
-  "blurb": "Bold studio site: drag-to-spin photo wheel, stacking project cards, colour service columns.",
-  "pages": ["Home"],
+  "description": "A full studio landing page built around a twisted figure-eight ribbon of portrait cards that weaves in front of and behind the giant wordmark and responds to pointer drag. A scroll-aware navbar marks the section you are in, shows a progress line and turns into a menu on phones. Below the hero are a client strip, a numbers band that counts up, per-character blur-up headings, spring-popped inline photo pills, tilted sticky project prints, a four-pillar horizontal discipline accordion, a sticky-heading process section, a flickable five-card testimonial pile, an FAQ and a curtain-reveal dark footer with a full sitemap, a cursor photo trail and a looping infinity text knot. It has a skip link, visible focus states and a calmer version for people who ask for less motion.",
+  "blurb": "Full studio landing page: smart navbar with mobile menu, hero with CTAs, client strip, stats, process, FAQ and a curtain footer with sitemap.",
+  "pages": [
+    "Home"
+  ],
   "components": [],
-  "dependencies": ["motion", "lucide-react"],
-  "files": ["whorl.tsx"]
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "whorl.tsx"
+  ]
 }
