@@ -1,0 +1,16 @@
+{
+  "name": "qr-code",
+  "title": "QR Code",
+  "category": "Controls",
+  "order": 110,
+  "description": "A QR code you can own as one file, with no package behind it. The encoder is in the file: it picks numeric, alphanumeric or text mode on its own, handles every size up to version 40 and all four error-correction levels, and raises the level for free when the text is short. Draw it with square, round or soft modules in a flat colour or a gradient, with rounded corner eyes, and drop a logo in the middle: the modules underneath are cleared and error correction is lifted so the code still scans. It exports the same drawing as a standalone SVG or a 1024-pixel PNG, and when the text changes the new code sweeps in with a scan line. Built for the things people actually print: a link, a Wi-Fi login, a UPI payment request.",
+  "blurb": "Square, dots or soft modules, gradient ink, a centre logo, and SVG or PNG export, from one file with no package.",
+  "note": "switch to Pay, change the amount, then turn the logo on and off",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    "qr-code.tsx"
+  ],
+  "demo": "demo.tsx"
+}
