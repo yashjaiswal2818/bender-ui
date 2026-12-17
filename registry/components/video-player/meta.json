@@ -1,0 +1,17 @@
+{
+  "name": "video-player",
+  "title": "Video Player",
+  "category": "Sections",
+  "order": 114,
+  "description": "A video player that looks like the rest of your product and works like the ones people already know. A thin timeline that thickens on hover, shows the time and the chapter name under your pointer, marks chapters with small gaps and shows how much has buffered. Controls fade away while it plays and come back on any movement or key. Click to play, double-click for fullscreen, drag the timeline to scrub. Volume, playback speed, picture-in-picture and captions are all there, and every one of them works from the keyboard: Space or K, arrows to skip, J and L for ten seconds, M, F, C, and the number keys to jump through the video. Captions are WebVTT files whose cues the player draws itself, so they rise above the controls instead of hiding under them. A spinner appears when it is buffering, and a failed load offers to try again. It is a plain video element underneath, with a ref to play, pause and seek it from your own buttons.",
+  "blurb": "Chapter-aware timeline, hover time and buffered range, speed, captions, picture-in-picture and a full keyboard map.",
+  "note": "hover the timeline, then press C for scene notes and use the chapter chips below",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "video-player.tsx"
+  ],
+  "demo": "demo.tsx"
+}
