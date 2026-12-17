@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-104 components in four groups. Each name links to its live page.
+114 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -47,6 +47,9 @@ Live at **https://ui.benderai.app**.
 | [Color Picker](https://ui.benderai.app/components/color-picker) · **New** | Saturation field, hue and opacity sliders, hex/rgb/hsl fields, eyedropper and a built-in WCAG contrast check. |
 | [Image Cropper](https://ui.benderai.app/components/image-cropper) · **New** | Drag, zoom and pinch under a fixed frame, then export the exact crop as a PNG, JPEG or WebP. |
 | [Time Picker](https://ui.benderai.app/components/time-picker) · **New** | Segmented field you can type into, plus a draggable dial with min and max, 12 or 24 hour and quick picks. |
+| [QR Code](https://ui.benderai.app/components/qr-code) · **New** | Square, dots or soft modules, gradient ink, a centre logo, and SVG or PNG export, from one file with no package. |
+| [Number Input](https://ui.benderai.app/components/number-input) · **New** | Locale-aware formatting as you type, caret-safe editing, hold-to-repeat buttons and a drag-to-scrub label. |
+| [Phone Input](https://ui.benderai.app/components/phone-input) · **New** | Country picker with search, paste-a-number detection, live grouping and E.164 output, from one file with no phone library. |
 
 ### Navigation
 
@@ -107,6 +110,10 @@ Live at **https://ui.benderai.app**.
 | [Hover Reveal List](https://ui.benderai.app/components/hover-reveal-list) | Project index where a cursor-following image wipes in as you hover each row. |
 | [Snap Carousel](https://ui.benderai.app/components/snap-carousel) · **New** | Scroll-snap carousel with focus easing, mouse flick, buttons and position bar. |
 | [Usage Pricing](https://ui.benderai.app/components/usage-pricing) · **New** | Usage-based pricing calculator with a tiered slider, live breakdown and a yearly switch. |
+| [Event Calendar](https://ui.benderai.app/components/event-calendar) · **New** | Month grid with multi-day bars, +N more, drag to move, full keyboard control and no date library. |
+| [Chat Thread](https://ui.benderai.app/components/chat-thread) · **New** | Streaming markdown that never flashes raw symbols, highlighted code, scroll that follows or lets go, stop and regenerate. |
+| [Video Player](https://ui.benderai.app/components/video-player) · **New** | Chapter-aware timeline, hover time and buffered range, speed, captions, picture-in-picture and a full keyboard map. |
+| [Image Viewer](https://ui.benderai.app/components/image-viewer) · **New** | Pan, pinch and double-tap zoom with momentum and a minimap, plus a thumbnail that lifts into a full-screen viewer. |
 
 ### Feedback & Data
 
@@ -131,6 +138,9 @@ Live at **https://ui.benderai.app**.
 | [Stat Cards](https://ui.benderai.app/components/stat-cards) | Dashboard stat cards with rolling numbers, morphing sparklines and scrubbing. |
 | [Kanban Board](https://ui.benderai.app/components/kanban-board) | Drag-and-drop board with lifting cards, WIP limits and full keyboard moves. |
 | [Bar Chart](https://ui.benderai.app/components/bar-chart) · **New** | Dashboard bar chart with a gliding tooltip, previous-period markers and springy data changes. |
+| [Virtual List](https://ui.benderai.app/components/virtual-list) · **New** | 100,000 rows of any height, pinned section headers, jump-to-row and a log that follows its tail. |
+| [Diff Viewer](https://ui.benderai.app/components/diff-viewer) · **New** | Split or unified diffs with word-level marks, folding, change navigation and a copy-patch button that really applies. |
+| [Donut Chart](https://ui.benderai.app/components/donut-chart) · **New** | Sweeping slices, a counting total, hover and arrow-key focus, a legend that toggles slices and percentages that sum to 100. |
 
 ## Templates
 
