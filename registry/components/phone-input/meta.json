@@ -1,0 +1,17 @@
+{
+  "name": "phone-input",
+  "title": "Phone Input",
+  "category": "Controls",
+  "order": 118,
+  "description": "A phone field that knows about countries, in one file with no phone library. Pick a country from a searchable list (type a name, an ISO code or a calling code like 91) or paste a number with its country code and the country switches by itself. Digits are grouped as you type, following the layout each country uses for its mobile numbers, and the caret stays where you were editing. A leading 0 that people dial inside their own country is dropped, so what you store is always E.164, such as +919876543210. The value is controlled or uncontrolled, onChange gives you the E.164 string, the country and whether the length is one a number there can have, and a name prop sends it with a form. The 245 countries (calling codes, allowed lengths, grouping and an example number each) come from Google's libphonenumber data and were checked country by country against libphonenumber-js: every calling code, every length from 1 to 20 digits and every example number agree. Honest limits: grouping can differ from local habit for landlines and special numbers in some countries (the digits and the E.164 value are never affected), a few dialling quirks such as Argentine mobiles and Belarus only work from the international form, and \"possible\" means the length fits, not that the number exists, so use a full validator before you rely on one. Flags are emoji, which Windows shows as two letters.",
+  "blurb": "Country picker with search, paste-a-number detection, live grouping and E.164 output.",
+  "note": "paste +49 30 901820, or pick India and type 0 98765 43210",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "phone-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}
