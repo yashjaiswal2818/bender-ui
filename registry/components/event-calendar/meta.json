@@ -1,0 +1,17 @@
+{
+  "name": "event-calendar",
+  "title": "Event Calendar",
+  "category": "Sections",
+  "order": 112,
+  "description": "A month calendar for the things that actually fill one: events that run across several days, days with too many events, and moving things around. Multi-day events are drawn as bars that carry across week rows and stack into lanes without overlapping; a crowded day shows \"+N more\" instead of spilling over. Drag an event to another day and it follows the pointer cell by cell, keeping its length, then calls you once on drop. It works without a mouse too: arrow keys move between days (Page Up and Down change month), Space picks an event up, the arrows move it a day or a week, Space drops it and Escape puts it back, with each step announced to screen readers. Dates are whole day numbers, so there are no time zones or daylight-saving bugs, and month and weekday names come from Intl in any locale.",
+  "blurb": "Month grid with multi-day bars, +N more, drag to move, full keyboard control and no date library.",
+  "note": "drag Launch week or any event to another day, or focus one and press Space",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    "event-calendar.tsx"
+  ],
+  "demo": "demo.tsx"
+}
