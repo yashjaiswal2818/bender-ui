@@ -6,7 +6,7 @@ Live at **https://ui.benderai.app**.
 
 ## Components
 
-114 components in four groups. Each name links to its live page.
+117 components in four groups. Each name links to its live page.
 
 ### Controls
 
@@ -50,6 +50,7 @@ Live at **https://ui.benderai.app**.
 | [QR Code](https://ui.benderai.app/components/qr-code) · **New** | Square, dots or soft modules, gradient ink, a centre logo, and SVG or PNG export, from one file with no package. |
 | [Number Input](https://ui.benderai.app/components/number-input) · **New** | Locale-aware formatting as you type, caret-safe editing, hold-to-repeat buttons and a drag-to-scrub label. |
 | [Phone Input](https://ui.benderai.app/components/phone-input) · **New** | Country picker with search, paste-a-number detection, live grouping and E.164 output, from one file with no phone library. |
+| [Date Input](https://ui.benderai.app/components/date-input) · **New** | Type tomorrow, next friday or dec 25, see the exact day it understood, then fine-tune it in a keyboard-friendly calendar. |
 
 ### Navigation
 
@@ -141,6 +142,8 @@ Live at **https://ui.benderai.app**.
 | [Virtual List](https://ui.benderai.app/components/virtual-list) · **New** | 100,000 rows of any height, pinned section headers, jump-to-row and a log that follows its tail. |
 | [Diff Viewer](https://ui.benderai.app/components/diff-viewer) · **New** | Split or unified diffs with word-level marks, folding, change navigation and a copy-patch button that really applies. |
 | [Donut Chart](https://ui.benderai.app/components/donut-chart) · **New** | Sweeping slices, a counting total, hover and arrow-key focus, a legend that toggles slices and percentages that sum to 100. |
+| [Confetti](https://ui.benderai.app/components/confetti) · **New** | Four patterns, bursts from any element, frame-rate-independent physics and a still version for reduced motion. |
+| [JSON Viewer](https://ui.benderai.app/components/json-viewer) · **New** | A JSON tree that stays fast on 20,000 items, with search, keyboard navigation and copy-as-path. |
 
 ## Templates
 
