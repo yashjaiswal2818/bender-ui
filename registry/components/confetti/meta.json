@@ -1,0 +1,14 @@
+{
+  "name": "confetti",
+  "title": "Confetti",
+  "category": "Feedback & Data",
+  "order": 120,
+  "description": "A confetti layer for the moment something goes right: a payment clears, a form is sent, a goal is reached. Call fire() and pieces leave from the middle, from a button you pass in, or from the corners as cannons. The four patterns are a single burst, two cannons in two waves, fireworks that bloom in the upper half and rain that falls from the top. Pieces are squares, ribbons, dots or stars that flip and sway as they fall, fade out at the end of their life, and move by exact physics, so they land in the same place on a 30 Hz and a 144 Hz screen. One canvas does all the drawing, it only runs while pieces exist, and a layer never holds more than 900 at once. A seed makes the same pattern every time, which is handy for tests. When the system asks for reduced motion, pieces appear around the origin, hold still and fade away instead of flying. The layer can cover the whole window or just the card it sits in, ignores the pointer, and is hidden from screen readers, so say what happened in text too. No dependencies.",
+  "blurb": "A canvas confetti layer with four patterns, bursts from any element, frame-rate-independent physics and a still version for reduced motion.",
+  "note": "press Pay, click a pattern, or click anywhere on the card to launch a burst there",
+  "dependencies": [],
+  "files": [
+    "confetti.tsx"
+  ],
+  "demo": "demo.tsx"
+}
