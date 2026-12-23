@@ -1,0 +1,14 @@
+{
+  "name": "date-input",
+  "title": "Date Input",
+  "category": "Controls",
+  "order": 121,
+  "description": "A date field you can type into the way you would say it. Write tomorrow, next friday, in 2 weeks, 3 days ago, dec 25, 25 dec 2027, 2027-03-04, 3/4 or end of month, and a line under the field shows the exact day it understood, with how far away it is, before anything is saved. Enter or leaving the field commits it; Escape puts back what was there; the arrow keys step the day, and Shift steps a week. A calendar button opens a month grid with a roving keyboard cursor (arrows, Home, End, Page Up and Down, Shift for a year), months that slide the way you move, today ringed and the pick glued to a spring. Rule days out with min, max or isDateDisabled and they are refused when typed and crossed out in the grid. Words are English; the rules are written down: a bare weekday is the next one on or after today, next friday is the Friday of next week, last friday is the most recent Friday before today, a missing year is the next one (or the past or closest one, with prefer), and 3/4 follows the order of the locale unless only the other reading is a real day (25/12 is always 25 December). 31 Feb and the like are rejected, and 31 Jan plus a month is 28 Feb. Month plus year on its own (march 2027) is not guessed. It needs only motion and lucide-react, adds an optional hidden input for plain forms, and works with a value you control or one it keeps. The few interface strings (Today, Clear, the hints) are plain English in the file, so translate them there.",
+  "blurb": "A date field that reads tomorrow, next friday and dec 25, shows the day it understood, and opens a keyboard-friendly calendar.",
+  "note": "type a phrase, press Enter, then try the arrow keys and the calendar button",
+  "dependencies": ["motion", "lucide-react"],
+  "files": [
+    "date-input.tsx"
+  ],
+  "demo": "demo.tsx"
+}
