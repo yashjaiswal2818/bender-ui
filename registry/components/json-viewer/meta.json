@@ -1,0 +1,14 @@
+{
+  "name": "json-viewer",
+  "title": "JSON Viewer",
+  "category": "Feedback & Data",
+  "order": 122,
+  "description": "A viewer for the JSON you actually look at: API responses, webhook payloads, config and logs. Branches open and close with a turning arrow, a shut branch previews its first keys, and a badge says how many keys or items are inside. Only the lines on screen are drawn, so a 20,000-item array scrolls as smoothly as a small object, and a shut branch costs one line however big it is. Search looks through property names and values, opens the branches that hold a hit and walks through them with Enter and Shift+Enter, counting n of m. The keyboard works like a file tree: arrows move, Right opens a branch or steps into it, Left closes it or steps out, Home and End jump, Enter or Space toggles, and c copies the value, p the path ($.items[0].sku) and / jumps to the search box. Choosing a row shows its path and type at the bottom with copy buttons. Web links become links, hex colours get a swatch, and Dates, bigint, undefined, functions and circular references are shown instead of crashing (a loop reads [Circular]; nesting past 400 levels is cut off). It only needs lucide-react, follows light and dark styles, and starts afresh when you pass a new object, so keep the data reference stable.",
+  "blurb": "A JSON tree that stays fast on 20,000 items, with search, keyboard navigation and copy-as-path.",
+  "note": "switch to 20,000 users, then search user-19999, or click a row and press c or p",
+  "dependencies": ["lucide-react"],
+  "files": [
+    "json-viewer.tsx"
+  ],
+  "demo": "demo.tsx"
+}
